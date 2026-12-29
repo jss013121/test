@@ -1,0 +1,179 @@
+﻿<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PLAY MOVING | Cart</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Pretendard:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/png" href="img/favi1.png">
+  <link rel="apple-touch-icon" href="img/favi1.png?v=1">
+  <style>
+    *{box-sizing:border-box;margin:0;padding:0}
+    :root{--bg:#fbfaf8;--line:#111;--muted:#666;--soft:#f2f0ed;--card:#f7f5f2;--black:#030303}
+    body{font-family:"Pretendard", sans-serif;background:var(--bg);color:#050505;line-height:1.5}
+    a{text-decoration:none;color:inherit}button{font:inherit;background:none;border:0;color:inherit;cursor:pointer}.wrap{width:min(1760px,calc(100% - 96px));margin:0 auto}
+    header{height:104px;border-bottom:1px solid rgba(0,0,0,.32);display:flex;align-items:center}.header-inner{width:min(1760px,calc(100% - 96px));margin:0 auto;display:grid;grid-template-columns:1fr auto 1fr;align-items:center}.logo{font-size:28px;font-weight:700;letter-spacing:-.04em}.nav{display:flex;gap:74px;font-size:15px;font-weight:600}.nav a.active{border-bottom:2px solid #000;padding-bottom:8px}.right-menu{justify-self:end;display:flex;align-items:center;gap:34px;font-size:16px;font-weight:600}.search{width:25px;height:25px;border:2px solid #111;border-radius:50%;position:relative}.search:after{content:"";position:absolute;width:10px;height:2px;background:#111;right:-7px;bottom:1px;transform:rotate(45deg)}.hamb{width:31px;height:24px;display:flex;flex-direction:column;justify-content:space-between}.hamb span{height:2px;background:#111;width:100%}
+    main{padding:62px 0 70px}.page-title{margin-left:72px;margin-bottom:36px}.page-title h1{font-family:"Pretendard", sans-serif;font-size:64px;font-weight:400;letter-spacing:-.065em;line-height:1}.page-title p{margin-top:20px;font-size:17px;color:#171717}.cart-grid{display:grid;grid-template-columns:1fr 480px;gap:88px;align-items:start;margin-left:72px}.cart-head,.cart-row{display:grid;grid-template-columns:190px 1.35fr 210px 210px 92px;align-items:center}.cart-head{font-size:16px;font-weight:700;padding-bottom:14px;border-bottom:1px solid rgba(0,0,0,.62)}.cart-row{min-height:172px;border-bottom:1px solid rgba(0,0,0,.28)}.empty-cart{padding:54px 0;border-bottom:1px solid rgba(0,0,0,.2);color:#555;font-size:18px;font-weight:700}.thumb{width:132px;height:132px;background:#f0eeeb;border-radius:8px;display:flex;align-items:center;justify-content:center;overflow:hidden}.thumb img{width:100%;height:100%;object-fit:contain;padding:10px;display:block}.deck{width:42px;height:118px;border-radius:22px;background:linear-gradient(180deg,#0c6d6b,#b36c32);box-shadow:inset 0 0 0 2px rgba(0,0,0,.35),0 8px 18px rgba(0,0,0,.18);position:relative}.deck:before,.deck:after{content:"";position:absolute;left:50%;transform:translateX(-50%);width:22px;height:22px;border-radius:50%;background:#d88438;border:3px solid #0b5452}.deck:before{top:20px}.deck:after{bottom:20px}.keyring{width:58px;height:88px;border:2px solid #888;border-radius:7px;background:#c5bcae;transform:rotate(-13deg);position:relative;box-shadow:0 7px 14px rgba(0,0,0,.2)}.keyring:before{content:"";position:absolute;top:-42px;left:10px;width:35px;height:35px;border:3px solid #888;border-radius:50%;background:transparent}.keyring:after{content:"PM";position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:"Pretendard", sans-serif;color:#71685e;font-size:22px}.shirt{width:110px;height:98px;background:#070707;clip-path:polygon(22% 0,38% 0,44% 8%,56% 8%,62% 0,78% 0,100% 22%,84% 40%,84% 100%,16% 100%,16% 40%,0 22%);position:relative}.shirt:after{content:"PM";position:absolute;right:24px;top:28px;color:#fff;font-size:9px}.coaster{width:84px;height:84px;border-radius:50%;background:radial-gradient(circle,#fff 0 24px,#111 25px 36px,#d8a44e 37px 50px);box-shadow:0 8px 18px rgba(0,0,0,.16)}.name{font-size:20px;font-weight:700;margin-bottom:10px}.cat{font-size:13px;color:#333;margin-bottom:6px}.opt{font-size:14px;color:#333}.qty{justify-self:center;display:inline-flex;align-items:center;gap:17px;border:1px solid rgba(0,0,0,.65);border-radius:30px;height:40px;padding:0 18px;font-size:20px}.qty button{font-size:23px;line-height:1}.price{font-size:19px;font-weight:600}.del{justify-self:center;width:24px;height:24px;position:relative}.del:before,.del:after{content:"";position:absolute;top:11px;left:1px;width:23px;height:1px;background:#111}.del:before{transform:rotate(45deg)}.del:after{transform:rotate(-45deg)}.continue{margin-top:20px;width:276px;height:54px;border:1px solid #111;display:inline-flex;align-items:center;justify-content:center;gap:20px;font-size:15px;font-weight:700}.continue span{font-size:28px;font-weight:400;line-height:1}.side{padding-top:0}.summary{border:1px solid rgba(0,0,0,.38);padding:31px 37px 37px;background:rgba(255,255,255,.18)}.summary h2{text-align:center;font-size:22px;margin-bottom:32px}.sum-row{display:flex;justify-content:space-between;gap:20px;margin-bottom:26px;font-size:16px}.sum-row b{font-size:18px}.small{display:block;margin-top:6px;color:#333;font-size:13px}.total{border-top:1px solid rgba(0,0,0,.55);padding-top:32px;margin-top:28px;display:flex;justify-content:space-between;align-items:center;font-size:23px}.total strong{font-size:30px}.checkout{width:100%;height:55px;background:#000;color:white;margin-top:25px;font-size:17px;font-weight:700;letter-spacing:.02em}.checkout:disabled{opacity:.35;cursor:not-allowed}.benefit{margin-top:32px;height:112px;background:#f3f0eb;display:flex;align-items:center;gap:29px;padding:0 35px}.truck-icon{width:62px;height:62px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;flex:none}.truck-icon svg{width:34px}.benefit p{font-size:15px;line-height:1.65}footer{border-top:1px solid rgba(0,0,0,.32);padding:48px 0 58px}.foot-grid{display:grid;grid-template-columns:1.8fr .7fr .85fr 1fr 1fr;gap:60px}.foot-logo{font-size:24px;font-weight:700;margin-bottom:28px}.foot-desc,.copy,.foot a,.foot p{font-size:13px;color:#333}.copy{margin-top:26px}.foot h3{font-size:14px;margin-bottom:22px}.foot ul{list-style:none;display:grid;gap:12px}.social{display:flex;gap:28px}.social i{width:24px;height:24px;border:2px solid #111;border-radius:7px;display:block;position:relative}.social i:nth-child(2){border-radius:4px}.social i:nth-child(3){border-radius:50%}.social i:after{content:"";position:absolute;inset:7px;border:2px solid #111;border-radius:50%}@media(max-width:1180px){.wrap,.header-inner{width:calc(100% - 40px)}.nav{display:none}.cart-grid{grid-template-columns:1fr;margin-left:0}.page-title{margin-left:0}.cart-head{display:none}.cart-row{grid-template-columns:120px 1fr;gap:20px;padding:22px 0;position:relative}.thumb{width:110px;height:110px}.thumb img{width:100%;height:100%;object-fit:contain;padding:10px;display:block}.qty,.price{justify-self:start;margin-top:12px}.del{position:absolute;right:0;top:28px}.cart-row{align-items:start}.cart-row>.qty,.cart-row>.price{grid-column:2}.side{max-width:560px}.foot-grid{grid-template-columns:1fr 1fr}}@media(max-width:640px){header{height:78px}.logo{font-size:22px}.right-menu{gap:18px}.page-title h1{font-size:52px}.cart-grid{gap:45px}.summary{padding:28px 22px}.foot-grid{grid-template-columns:1fr}.cart-row{grid-template-columns:96px 1fr}.thumb{width:90px;height:90px}.thumb img{width:100%;height:100%;object-fit:contain;padding:10px;display:block}.deck{height:82px;width:30px}.shirt{width:82px;height:74px}.keyring{width:42px;height:64px}.continue{width:100%}}
+  </style>
+  <style>
+    .thumb .custom-cart-preview{position:relative;width:122px;aspect-ratio:16/9;--cart-deck-width:104%;--cart-wheel-width:38%;--cart-wheel-y:49%}
+    .thumb .custom-cart-preview img{position:absolute;left:50%;height:auto;object-fit:contain;padding:0;display:block;max-width:none}
+    .thumb .custom-cart-preview img.cart-deck{top:50%;width:var(--cart-deck-width);transform:translate(-50%,-50%);z-index:1}
+    .thumb .custom-cart-preview img.cart-wheel{top:var(--cart-wheel-y);width:var(--cart-wheel-width);transform:translate(-50%,-50%);z-index:2}
+    @media(max-width:1180px){.thumb .custom-cart-preview{width:104px}}
+    @media(max-width:640px){.thumb .custom-cart-preview{width:86px}}
+  </style>
+<link rel="stylesheet" href="css/common.css?v=cleanup-1">
+</head>
+<body>
+  <header class="pm-site-header">
+  <div class="header-inner">
+  <a class="pm-site-logo" href="index.html#video" aria-label="PLAY MOVING home">
+  </a>
+  <nav class="pm-site-nav" aria-label="Main menu">
+    <a href="campaign.html">LOOKBOOK</a>
+    <a href="shop_collection.html">SHOP</a>
+    <a href="about.html">ABOUT</a>
+  </nav>
+  <a class="pm-cart-link" href="cart.html" aria-label="Go to cart">
+    <img src="img/shopping.webp" alt="">
+  </a>
+  <button class="mobile-menu-toggle" type="button" aria-label="Open menu" aria-expanded="false">
+    <img src="img/closemenu.webp" alt="">
+  </button>
+  </div>
+</header>
+<main class="wrap"><section class="page-title"><h1>Your Bag</h1><p>장바구니에 담긴 상품을 확인하세요.</p></section><section class="cart-grid"><div><div class="cart-head"><span>Products</span><span>Description</span><span>Quantity</span><span>Price</span><span>Delete</span></div><div id="cartList"></div><a class="continue" href="shop_collection.html"><span>←</span> CONTINUE SHOPPING</a></div><aside class="side"><div class="summary"><h2>ORDER SUMMARY</h2><div class="sum-row"><span>Products (<em id="itemTotal">3</em>)</span><b id="productPrice">₩264,000</b></div><div class="sum-row"><span>Shipping<small class="small">전국 배송</small></span><b id="shippingPrice">₩3,000</b></div><div class="total"><span>Total</span><strong id="totalPrice">₩267,000</strong></div><button class="checkout" id="checkoutBtn">CHECKOUT</button></div><div class="benefit"><div class="truck-icon"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 14h25v20H5z"/><path d="M30 22h7l6 6v6H30z"/><circle cx="15" cy="36" r="4"/><circle cx="36" cy="36" r="4"/></svg></div><p><b>10만원 이상 구매 시</b><br>무료 배송 혜택을 드립니다.</p></div></aside></section></main>
+  <footer class="pm-site-footer">
+  <div class="pm-footer-inner">
+    <div class="pm-footer-produced">
+      <img src="img/team_logo.webp" alt="FIVE:PM">
+      <div class="pm-footer-credit">
+        <p>Designed &amp; Produced by</p>
+        <small>포트폴리오용으로 제작된 사이트입니다.</small>
+      </div>
+    </div>
+    <div class="pm-footer-copy">
+      <p>&copy; 2026 PLAY MOVING All rights reserved.</p>
+    </div>
+  </div>
+</footer>
+  <script src="js/goods-data.js"></script>
+  <script>
+    const CART_KEY='pmCartItems';
+    let items=readCart();
+    const won=n=>'₩'+n.toLocaleString('ko-KR');
+    const list=document.querySelector('#cartList');
+    const collectionImages = {
+      "signature-dancheong":"img/set_danchung.webp",
+      "signature-gisaeng":"img/set_woman.webp",
+      "signature-tiger":"img/tiger_set.webp",
+      "collection-basic-ilwol":"img/sc_1sun_1.webp",
+      "collection-graffiti-ilwol":"img/sc_1sun_2.webp",
+      "collection-nacre-ilwol":"img/sc_1sun_3.webp",
+      "collection-basic-dancheong-1":"img/sc_danchung1.webp",
+      "collection-basic-dancheong-2":"img/sc_danchung2.webp",
+      "collection-nacre-dancheong-1":"img/sc_danchung3.webp",
+      "collection-graffiti-dancheong-1":"img/sc_danchung4.webp",
+      "collection-graffiti-dancheong-2":"img/sc_danchung5.webp",
+      "collection-basic-dokkebi-1":"img/sc_dokkebi1.webp",
+      "collection-graffiti-dokkebi":"img/sc_dokkebi2.webp",
+      "collection-nacre-dokkebi":"img/sc_dokkebi3.webp",
+      "collection-basic-gisaeng":"img/sc_gisaeng1.webp",
+      "collection-graffiti-gisaeng":"img/sc_gisaeng2.webp",
+      "collection-nacre-gisaeng":"img/sc_gisaeng3.webp",
+      "collection-basic-tiger":"img/sc_tiger_1.webp",
+      "collection-graffiti-tiger":"img/sc_tiger_2.webp",
+      "collection-nacre-tiger":"img/sc_tiger_3.webp"
+    };
+    const customDeckImages = {
+      basic:"img/deck_d1.webp",
+      dancheong:"img/deck_d2.webp",
+      ilwol:"img/deck_d4.webp",
+      dokkebi:"img/deck_bokkebi.webp",
+      horangi:"img/deck_d3.webp",
+      gisaeng:"img/deck_giseang.webp"
+    };
+    const customWheelImages = {
+      basic:"img/preview_wheel_1sun_basic.webp",
+      "ilwol-nacre":"img/preview_wheel_1sun_nacer.webp",
+      dokkebi:"img/preview_wheel_dokkebi.webp",
+      horangi:"img/preview_wheel_tiger.webp",
+      "tiger-graffiti":"img/preview_wheel_tiger_graffiti.webp",
+      "tiger-nacre":"img/preview_wheel_tiger_nacre.webp"
+    };
+    const escapeHtml = value => String(value ?? '').replace(/[&<>"']/g, char => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
+    const baseCartId = id => String(id || '').replace(/-(signature-set|complete-set|deck-only|premium-package)$/,'');
+    function getGoodsProduct(item){
+      const products = window.goodsProducts || [];
+      return products.find(product =>
+        item.id === product.id ||
+        String(item.id || '').startsWith(`${product.id}-`) ||
+        item.title === product.name ||
+        item.opt === product.eng
+      );
+    }
+    function getCartImage(item){
+      if(item.image) return item.image;
+      const goods = getGoodsProduct(item);
+      if(goods) return goods.image;
+      const baseId = baseCartId(item.id);
+      if(collectionImages[baseId]) return collectionImages[baseId];
+      if(item.activeDeck && customDeckImages[item.activeDeck]) return customDeckImages[item.activeDeck];
+      if(baseId.startsWith('custom-')) return 'img/skateboard_preview.webp';
+      return '';
+    }
+    function getCartFallbackImage(item){
+      const goods = getGoodsProduct(item);
+      if(goods?.image && goods.image !== item.image) return goods.image;
+      const baseId = baseCartId(item.id);
+      if(collectionImages[baseId] && collectionImages[baseId] !== item.image) return collectionImages[baseId];
+      return '';
+    }
+    function cartImage(primary, fallback, alt, className=''){
+      const classAttr = className ? ` class="${escapeHtml(className)}"` : '';
+      const fallbackAttr = fallback ? ` data-fallback="${escapeHtml(fallback)}"` : '';
+      return `<img${classAttr} src="${escapeHtml(primary)}" alt="${escapeHtml(alt)}"${fallbackAttr} onerror="if(this.dataset.fallback){this.src=this.dataset.fallback;this.removeAttribute('data-fallback')}else{this.style.display='none'}">`;
+    }
+    function isCustomBoard(item){
+      return String(item.id || '').startsWith('custom-') || (item.activeDeck && item.activeWheel);
+    }
+    function customBoardThumb(item){
+      const deckImage = item.deckImage || customDeckImages[item.activeDeck] || getCartImage(item) || 'img/skateboard_preview.webp';
+      const wheelImage = item.wheelImage || customWheelImages[item.activeWheel] || 'img/preview_wheel_1sun_basic.webp';
+      return `<div class="custom-cart-preview" aria-label="${escapeHtml(item.title)}">${cartImage(deckImage,'img/skateboard_preview.webp','', 'cart-deck')}${cartImage(wheelImage,'img/preview_wheel_1sun_basic.webp','', 'cart-wheel')}</div>`;
+    }
+    function itemThumb(item){
+      if(isCustomBoard(item)) return customBoardThumb(item);
+      const image = getCartImage(item);
+      if(image) return cartImage(image, getCartFallbackImage(item), item.title);
+      return `<div class="${escapeHtml(item.type || 'deck')}"></div>`;
+    }
+    function readCart(){try{return JSON.parse(localStorage.getItem(CART_KEY))||[]}catch{return[]}}
+    function writeCart(){localStorage.setItem(CART_KEY,JSON.stringify(items))}
+    function render(){
+      if(!items.length){
+        list.innerHTML='<div class="empty-cart">아직 장바구니에 담긴 상품이 없습니다.</div>';
+      }else{
+        list.innerHTML=items.map((it,i)=>`<article class="cart-row" data-id="${it.id}"><div class="thumb">${itemThumb(it)}</div><div><h3 class="name">${it.title}</h3><p class="cat">${it.cat}</p><p class="opt">${it.opt}</p></div><div class="qty"><button onclick="changeQty(${i},-1)">−</button><span>${it.qty}</span><button onclick="changeQty(${i},1)">+</button></div><div class="price">${won(it.price*it.qty)}</div><button class="del" aria-label="삭제" onclick="removeItem(${i})"></button></article>`).join('');
+      }
+      updateSummary();
+    }
+    function updateSummary(){const count=items.reduce((a,b)=>a+b.qty,0);const sub=items.reduce((a,b)=>a+b.price*b.qty,0);const shipping=sub&&sub<100000?3000:0;document.querySelector('#itemTotal').textContent=count;document.querySelector('#productPrice').textContent=won(sub);document.querySelector('#shippingPrice').textContent=shipping?won(shipping):'FREE';document.querySelector('#totalPrice').textContent=won(sub+shipping);document.querySelector('#checkoutBtn').disabled=!items.length}
+    function changeQty(i,n){items[i].qty=Math.max(1,items[i].qty+n);writeCart();render()}
+    function removeItem(i){items.splice(i,1);writeCart();render()}
+    document.querySelector('#checkoutBtn').addEventListener('click',()=>{writeCart();location.href='checkout.html'});
+    render();
+  </script>
+<script src="js/common.js?v=mobile-header-visible-1"></script>
+</body>
+</html>
+
+
+
+
+
+
+

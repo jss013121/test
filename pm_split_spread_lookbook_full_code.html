@@ -1,0 +1,482 @@
+﻿<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PLAY MOVING Signature Lookbook</title>
+  <link rel="icon" type="image/png" href="img/favi1.png">
+  <link rel="apple-touch-icon" href="img/favi1.png?v=1">
+  <style>
+    * { box-sizing: border-box; }
+    html, body { margin: 0; min-height: 100%; }
+    body {
+      overflow: hidden;
+      font-family: Pretendard, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: #17130d;
+      color: #f2e7d1;
+    }
+    img { display: block; width: 100%; }
+    button { font: inherit; }
+
+    .lookbook-scene {
+      position: relative;
+      width: 100vw;
+      height: 100vh;
+      display: grid;
+      grid-template-rows: auto 1fr auto;
+      padding: clamp(22px, 4vw, 48px);
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 18% 20%, rgba(184, 132, 53, .20), transparent 30%),
+        radial-gradient(circle at 88% 64%, rgba(199, 214, 70, .08), transparent 28%),
+        linear-gradient(135deg, #070706, #17130d 48%, #0b0a08);
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+    }
+
+    .lookbook-scene::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background-image:
+        linear-gradient(rgba(242, 231, 209, .045) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(242, 231, 209, .035) 1px, transparent 1px);
+      background-size: 48px 48px;
+      opacity: .55;
+    }
+
+    .lookbook-scene::after {
+      content: "PLAY MOVING";
+      position: absolute;
+      left: 5vw;
+      bottom: 6vh;
+      pointer-events: none;
+      color: rgba(242, 231, 209, .055);
+      font-size: clamp(58px, 12vw, 176px);
+      font-weight: 900;
+      letter-spacing: -.08em;
+      line-height: .82;
+    }
+
+    .lookbook-top {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 24px;
+    }
+
+    .back-btn {
+      min-height: 40px;
+      padding: 0 20px;
+      border: 1px solid rgba(242, 231, 209, .26);
+      border-radius: 999px;
+      background: rgba(242, 231, 209, .12);
+      color: #f2e7d1;
+      font-size: 11px;
+      font-weight: 900;
+      letter-spacing: .08em;
+      cursor: pointer;
+      backdrop-filter: blur(12px);
+    }
+
+    .lookbook-title {
+      text-align: right;
+      text-transform: uppercase;
+      letter-spacing: .08em;
+      font-size: 12px;
+      font-weight: 900;
+      color: rgba(242, 231, 209, .68);
+    }
+
+    .lookbook-title strong {
+      display: block;
+      margin-top: 6px;
+      color: #f2e7d1;
+      font-size: clamp(18px, 2.4vw, 28px);
+      letter-spacing: .02em;
+    }
+
+    .book-shell {
+      position: relative;
+      z-index: 2;
+      display: grid;
+      place-items: center;
+      min-height: 0;
+    }
+
+    .page-flip-book {
+      width: min(920px, 78vw);
+      height: min(620px, 58vw);
+      filter: drop-shadow(0 38px 54px rgba(0, 0, 0, .52));
+    }
+
+    .book-page {
+      position: relative;
+      overflow: hidden;
+      background: #efe7d2;
+      border: 1px solid rgba(40, 30, 18, .22);
+    }
+
+    .spread-image {
+      position: absolute;
+      top: 0;
+      width: 200%;
+      max-width: none;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+    }
+
+    .spread-left-image {
+      left: 0;
+    }
+
+    .spread-right-image {
+      right: 0;
+    }
+
+    .book-page::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background:
+        linear-gradient(90deg, rgba(255, 255, 255, .16), transparent 18%, transparent 82%, rgba(0, 0, 0, .13)),
+        radial-gradient(circle at 50% 0, rgba(255, 255, 255, .16), transparent 52%);
+      mix-blend-mode: multiply;
+    }
+
+    .book-page.spread-left::before,
+    .book-page.spread-right::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      z-index: 2;
+      width: 36px;
+      pointer-events: none;
+    }
+
+    .book-page.spread-left::before {
+      right: 0;
+      background: linear-gradient(90deg, transparent, rgba(0, 0, 0, .22));
+    }
+
+    .book-page.spread-right::before {
+      left: 0;
+      background: linear-gradient(90deg, rgba(0, 0, 0, .18), transparent);
+    }
+
+    .book-nav {
+      position: absolute;
+      top: 50%;
+      z-index: 4;
+      width: 48px;
+      height: 48px;
+      border: 1px solid rgba(242, 231, 209, .26);
+      border-radius: 50%;
+      background: rgba(242, 231, 209, .12);
+      color: #f2e7d1;
+      font-size: 34px;
+      line-height: 1;
+      cursor: pointer;
+      backdrop-filter: blur(12px);
+    }
+
+    .book-prev { left: max(8px, 3vw); }
+    .book-next { right: max(8px, 3vw); }
+    .book-nav:hover { background: rgba(242, 231, 209, .22); }
+    .book-nav:disabled { opacity: .28; cursor: default; }
+
+    .thumb-bar {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 8px 14px;
+      width: max-content;
+      max-width: 100%;
+      justify-self: center;
+      border-radius: 12px;
+      background: rgba(246, 238, 224, .8);
+      backdrop-filter: blur(14px);
+      box-shadow: 0 10px 28px rgba(0, 0, 0, .24);
+    }
+
+    .thumb-list { display: flex; gap: 7px; }
+    .thumb {
+      width: 54px;
+      height: 36px;
+      border: 0;
+      border-radius: 4px;
+      background-repeat: no-repeat;
+      background-size: cover;
+      background-position: center;
+      cursor: pointer;
+      opacity: .65;
+      box-shadow: inset 0 0 0 1px rgba(80, 58, 28, .15);
+      transition: opacity .2s, box-shadow .2s;
+    }
+    .thumb:hover { opacity: .85; }
+    .thumb.on { opacity: 1; box-shadow: inset 0 0 0 2.5px #b08030; }
+    .buy-link {
+      min-height: 40px;
+      padding: 0 18px;
+      border: 1px solid rgba(80, 58, 28, .18);
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      background: rgba(255, 255, 255, .64);
+      color: #3f2f1b;
+      text-decoration: none;
+      font-size: 12px;
+      line-height: 1;
+      font-weight: 900;
+      letter-spacing: .04em;
+      white-space: nowrap;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, .14);
+      transition: transform .22s ease, background-color .22s ease, color .22s ease;
+    }
+    .buy-link:hover {
+      transform: translateY(-2px);
+      background: #111;
+      color: #fff;
+    }
+    .pg-count {
+      min-width: 36px;
+      color: rgba(0, 0, 0, .52);
+      font-size: 11px;
+      font-weight: 900;
+      letter-spacing: .07em;
+      text-align: right;
+      white-space: nowrap;
+    }
+
+    .fallback-note {
+      display: none;
+      position: relative;
+      z-index: 3;
+      justify-self: center;
+      margin-top: 14px;
+      padding: 10px 14px;
+      border-radius: 8px;
+      background: rgba(248, 242, 230, .82);
+      color: #5c421f;
+      font-size: 12px;
+      font-weight: 900;
+    }
+    .page-flip-missing .fallback-note { display: block; }
+
+    @media (max-width: 780px) {
+      body { overflow: auto; }
+      .lookbook-scene {
+        min-height: 100vh;
+        height: auto;
+        grid-template-rows: auto auto auto;
+        padding: 22px 14px 92px;
+      }
+      .lookbook-top { align-items: flex-start; }
+      .book-shell { min-height: 560px; margin-top: 28px; }
+      .page-flip-book {
+        width: min(360px, 86vw);
+        height: min(520px, 124vw);
+      }
+      .book-prev { left: 4px; }
+      .book-next { right: 4px; }
+      .thumb-bar {
+        position: fixed;
+        left: 14px;
+        right: 14px;
+        bottom: 14px;
+        width: auto;
+      }
+      .buy-link {
+        min-height: 36px;
+        padding: 0 14px;
+        font-size: 11px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="lookbook-scene">
+    <div class="lookbook-top">
+      <button class="back-btn" id="backBtn" type="button">BACK TO STREET</button>
+      <div class="lookbook-title">
+        <span>PLAY MOVING</span>
+        <strong id="bookTitle">SIGNATURE LOOKBOOK</strong>
+      </div>
+    </div>
+
+    <div class="book-shell">
+      <button class="book-nav book-prev" type="button" aria-label="Previous book spread">&lsaquo;</button>
+      <div class="page-flip-book" id="pageFlipBook" aria-label="PLAY MOVING interactive lookbook"></div>
+      <button class="book-nav book-next" type="button" aria-label="Next book spread">&rsaquo;</button>
+    </div>
+
+    <div class="thumb-bar">
+      <div class="thumb-list" id="thumbList"></div>
+      <div class="pg-count" id="pgCount">1/4</div>
+      <a class="buy-link" id="buyLink" href="shop_collection.html">구매하러 가기 <span aria-hidden="true">→</span></a>
+    </div>
+
+    <p class="fallback-note">StPageFlip ?쇱씠釉뚮윭由щ? 遺덈윭?ㅼ? 紐삵뻽?듬땲?? ?명꽣???곌껐 ???덈줈怨좎묠?댁＜?몄슂.</p>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/page-flip@2.0.7/dist/js/page-flip.browser.min.js"></script>
+  <script>
+    const BOOKS = [
+      {
+        title: "TIGER SIGNATURE",
+        product: "signature-tiger",
+        bg: "img/lookbook_sig_tig_bg.webp",
+        spreads: [
+          "img/lookbook_sig_ti_12.webp",
+          "img/lookbook_sig_ti_34.webp",
+          "img/lookbook_sig_ti_56.webp",
+          "img/lookbook_sig_ti_78.webp",
+          "img/lookbook_sig_ti_910.webp"
+        ]
+      },
+      {
+        title: "DANCHEONG SIGNATURE",
+        product: "signature-dancheong",
+        bg: "img/lookbook_sig_dan_bg.webp",
+        spreads: [
+          "img/lookbook_sig_dan_12.webp",
+          "img/lookbook_sig_dan_34.webp",
+          "img/lookbook_sig_dan_56.webp",
+          "img/lookbook_sig_dan_78.webp",
+          "img/lookbook_sig_dan_910.webp"
+        ]
+      },
+      {
+        title: "GISAENG SIGNATURE",
+        product: "signature-gisaeng",
+        bg: "img/lookbook_sig_gi_bg.webp",
+        spreads: [
+          "img/lookbook_sig_gi_12.webp",
+          "img/lookbook_sig_gi_34.webp",
+          "img/lookbook_sig_gi_56.webp",
+          "img/lookbook_sig_gi_78.webp",
+          "img/lookbook_sig_gi_910.webp"
+        ]
+      }
+    ];
+
+    const params = new URLSearchParams(location.search);
+    const activeBook = BOOKS[Number(params.get("book"))] || BOOKS[0];
+    const returnSource = params.get("from");
+    const pageFlipTarget = document.getElementById("pageFlipBook");
+    const thumbList = document.getElementById("thumbList");
+    const pgCount = document.getElementById("pgCount");
+    const buyLink = document.getElementById("buyLink");
+    const prevButton = document.querySelector(".book-prev");
+    const nextButton = document.querySelector(".book-next");
+    const backButton = document.getElementById("backBtn");
+    let pageFlip = null;
+    let activeSpreadIndex = 0;
+
+    document.getElementById("bookTitle").textContent = activeBook.title;
+    backButton.textContent = returnSource === "index" ? "BACK TO COLLECTION" : "BACK TO STREET";
+    buyLink.href = `shop_collection.html#${activeBook.product}`;
+    document.querySelector(".lookbook-scene").style.backgroundImage =
+      `linear-gradient(rgba(7,7,6,.36), rgba(7,7,6,.56)), url('${activeBook.bg}')`;
+
+    pageFlipTarget.innerHTML = activeBook.spreads.map((src, index) => (
+      `<article class="book-page spread-left" aria-label="${activeBook.title} spread ${index + 1} left half">
+         <img class="spread-image spread-left-image" src="${src}" alt="${activeBook.title} spread ${index + 1}">
+       </article>
+       <article class="book-page spread-right" aria-label="${activeBook.title} spread ${index + 1} right half">
+         <img class="spread-image spread-right-image" src="${src}" alt="">
+       </article>`
+    )).join("");
+
+    thumbList.innerHTML = activeBook.spreads.map((src, index) => (
+      `<button class="thumb${index === 0 ? " on" : ""}" type="button" aria-label="Go to spread ${index + 1}" style="background-image:url('${src}')"></button>`
+    )).join("");
+
+    function updateUI(pageIndex = 0) {
+      activeSpreadIndex = Math.min(activeBook.spreads.length - 1, Math.floor(pageIndex / 2));
+      pgCount.textContent = `${activeSpreadIndex + 1}/${activeBook.spreads.length}`;
+      prevButton.disabled = activeSpreadIndex <= 0;
+      nextButton.disabled = activeSpreadIndex >= activeBook.spreads.length - 1;
+      document.querySelectorAll(".thumb").forEach((thumb, thumbIndex) => {
+        thumb.classList.toggle("on", thumbIndex === activeSpreadIndex);
+      });
+    }
+
+    function flipToSpread(spreadIndex) {
+      if (!pageFlip) return;
+      const nextSpread = Math.max(0, Math.min(activeBook.spreads.length - 1, spreadIndex));
+      pageFlip.flip(nextSpread * 2);
+    }
+
+    if (window.St?.PageFlip) {
+      const isSmallScreen = window.matchMedia("(max-width: 780px)").matches;
+      pageFlip = new St.PageFlip(pageFlipTarget, {
+        width: isSmallScreen ? 320 : 460,
+        height: isSmallScreen ? 480 : 620,
+        size: "stretch",
+        minWidth: 280,
+        maxWidth: 460,
+        minHeight: 420,
+        maxHeight: 620,
+        drawShadow: true,
+        flippingTime: 950,
+        usePortrait: isSmallScreen,
+        startZIndex: 2,
+        autoSize: true,
+        maxShadowOpacity: 0.42,
+        showCover: false,
+        mobileScrollSupport: false
+      });
+
+      pageFlip.loadFromHTML(document.querySelectorAll(".book-page"));
+      pageFlip.on("flip", (event) => updateUI(event.data));
+
+      prevButton.addEventListener("click", () => flipToSpread(activeSpreadIndex - 1));
+      nextButton.addEventListener("click", () => flipToSpread(activeSpreadIndex + 1));
+
+      document.querySelectorAll(".thumb").forEach((thumb, index) => {
+        thumb.addEventListener("click", () => flipToSpread(index));
+      });
+
+      updateUI(0);
+    } else {
+      document.body.classList.add("page-flip-missing");
+    }
+
+    backButton.addEventListener("click", () => {
+      if (returnSource === "index") {
+        location.href = "index.html#collection";
+        return;
+      }
+      if (returnSource === "street") {
+        location.href = "street.html#signature-product";
+        return;
+      }
+
+      if (document.referrer.includes("index.html")) {
+        location.href = "index.html#collection";
+        return;
+      }
+      if (document.referrer.includes("street.html")) {
+        location.href = "street.html#signature-product";
+        return;
+      }
+
+      history.length > 1 ? history.back() : location.href = "street.html#signature-product";
+    });
+  </script>
+</body>
+</html>
+

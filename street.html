@@ -1,0 +1,1775 @@
+﻿<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PLAY MOVING - HERITAGE</title>
+    <link rel="icon" type="image/png" href="img/favi1.png">
+  <link rel="apple-touch-icon" href="img/favi1.png?v=1">
+    <style>
+        /* ?렓 ?붿옄???쒖뒪??蹂???뺤쓽 (??以??⑥쐞 ?뺣젹) */
+        :root {
+            --bg-body: #f3f1ed;
+            /* ??而ㅼ뒪? 怨좎쑀????踰좎씠吏 諛곌꼍 */
+            --bg-header: rgba(243, 241, 237, 0.82);
+            /* 諛섑닾紐?釉붾윭 ?ㅻ뜑 諛곌꼍 */
+            --bg-card: #e7e5e0;
+            /* 肄섑뀗痢?移대뱶 諛곌꼍??*/
+            --bg-accent: #777777;
+            /* ??洹몃젅???ъ씤??諛??쇱씤 而щ윭 */
+            --text-main: #252525;
+            /* 硫붿씤 ?띿뒪??而щ윭 */
+            --text-sub: #777777;
+            /* ?쒕툕/硫뷀? ?띿뒪??而щ윭 */
+            --transition-smooth: 0.45s ease;
+            /* 遺?쒕윭???몃쾭 ?좊땲硫붿씠???띾룄 */
+        }
+
+        /* 湲곕낯 珥덇린??*/
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: "Pretendard", sans-serif;
+            color: var(--text-main);
+            background: var(--bg-body);
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        .container {
+            width: 100%;
+            max-width: none;
+            margin: 0;
+            padding: 0;
+        }
+
+        /* ?ㅻ뜑 ?곸뿭 */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 72px;
+            padding: 18px 34px;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            z-index: 100;
+            background: var(--bg-header);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(0, 0, 0, .08);
+        }
+
+        .logo {
+            font-size: 36px;
+            font-weight: 900;
+            font-style: italic;
+            line-height: .75;
+        }
+
+        .logo small {
+            display: block;
+            font-size: 7px;
+            letter-spacing: 2px;
+            font-style: normal;
+            margin-top: 7px;
+        }
+
+        nav ul {
+            display: flex;
+            gap: 58px;
+            font-size: 12px;
+        }
+
+        nav li {
+            cursor: pointer;
+            position: relative;
+        }
+
+        nav li::after {
+            content: "";
+            position: absolute;
+            left: 0;
+            bottom: -8px;
+            width: 0;
+            height: 1px;
+            background: #222;
+            transition: .35s;
+        }
+
+        nav li:hover::after {
+            width: 100%;
+        }
+
+        /* ?덉뼱濡??뱀뀡 */
+        .hero {
+            min-height: 720px;
+            padding: 150px 7vw 80px;
+            display: grid;
+            grid-template-columns: minmax(340px, 38%) minmax(0, 1fr);
+            align-items: center;
+            gap: 5vw;
+            background: #f3f1ed;
+            overflow: hidden;
+        }
+
+        .hero-copy {
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero-video-wrap {
+            position: relative;
+            width: 100%;
+            height: clamp(360px, 58vh, 620px);
+            border-radius: 8px;
+            overflow: hidden;
+            background: #ebe8e1;
+            box-shadow: 0 28px 80px rgba(0, 0, 0, .12);
+        }
+
+        .hero-video-wrap::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(90deg, rgba(243, 241, 237, .18), rgba(243, 241, 237, 0) 44%, rgba(243, 241, 237, .08));
+            pointer-events: none;
+        }
+
+        .hero-video-wrap video {
+            width: 100%;
+            height: 100%;
+            display: block;
+            object-fit: cover;
+            object-position: center;
+        }
+
+        .hero h1 {
+            font-size: 58px;
+            line-height: 1.18;
+            font-weight: 500;
+            margin-bottom: 42px;
+        }
+
+        .hero p {
+            font-size: 24px;
+            line-height: 1.55;
+        }
+
+        /* 硫붿씤 肄섑뀗痢?援ъ“ */
+        main {
+            padding-top: 40px;
+        }
+
+        section {
+            padding: 80px 52px;
+        }
+
+        .section-title {
+            font-size: 34px;
+            margin-bottom: 40px;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+        }
+
+        .line {
+            height: 1px;
+            background: var(--bg-accent);
+            margin-bottom: 45px;
+        }
+
+        /* ?대?吏 而⑦뀒?대꼫 怨듯넻 ?④낵 */
+        .img-wrap {
+            overflow: hidden;
+            background: #ddd;
+            position: relative;
+            cursor: pointer;
+        }
+
+        .img-wrap img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            filter: grayscale(100%) brightness(.92);
+            transition: var(--transition-smooth);
+        }
+
+        .img-wrap:hover img {
+            transform: scale(1.08);
+            filter: grayscale(0%) brightness(1);
+        }
+
+        /* SEOUL CITY ?뱀뀡 Layout */
+        .seoul-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 26px;
+        }
+
+        .seoul-grid .img-wrap {
+            aspect-ratio: 1.12 / 1;
+        }
+
+        /* Signature ?뱀뀡 Layout */
+        .graffiti-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 26px;
+        }
+
+        .graffiti-card {
+            width: 100%;
+            border: 0;
+            color: inherit;
+            text-align: left;
+            font-family: inherit;
+            background-color: var(--bg-card);
+            padding: 25px;
+            display: flex;
+            flex-direction: column;
+            cursor: pointer;
+            transition: transform .35s, box-shadow .35s;
+            text-decoration: none;
+        }
+
+        .graffiti-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .graffiti-card:focus-visible {
+            outline: 2px solid #252525;
+            outline-offset: 4px;
+        }
+
+        .card-meta {
+            font-size: 13px;
+            color: var(--text-sub);
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+
+        .card-title {
+            font-size: 18px;
+            font-weight: 700;
+            margin-bottom: 14px;
+        }
+
+        .graffiti-card .img-wrap {
+            aspect-ratio: 292 / 436;
+            width: min(100%, 360px);
+            margin: 0 auto;
+            background: transparent;
+        }
+
+        .graffiti-card .img-wrap img {
+            object-fit: contain;
+            filter: grayscale(100%) brightness(.96);
+        }
+
+        .graffiti-card .img-wrap:hover img {
+            transform: translateY(-5px) scale(1.015);
+            filter: grayscale(0%) brightness(1);
+        }
+
+        /* ACCESSORIES ?뱀뀡 Layout */
+        .accessories-box {
+            background-color: #fff;
+            padding: 40px 22px;
+        }
+
+        .accessories-grid {
+            display: grid;
+            grid-template-columns: repeat(5, minmax(0, 1fr));
+            gap: 22px;
+            overflow: visible;
+        }
+
+        .accessory-card {
+            appearance: none;
+            -webkit-appearance: none;
+            display: block;
+            width: 100%;
+            min-height: 180px;
+            aspect-ratio: 1 / 1;
+            border: 1px solid rgba(0, 0, 0, .08);
+            padding: 0;
+            background: #fff;
+            cursor: pointer;
+            perspective: 900px;
+            overflow: visible;
+            text-decoration: none;
+        }
+
+        .accessory-card-inner {
+            position: relative;
+            display: block;
+            width: 100%;
+            height: 100%;
+            transform-style: preserve-3d;
+            transition: transform .45s cubic-bezier(.16, 1, .3, 1), filter .35s ease;
+        }
+
+        .accessory-card:hover .accessory-card-inner {
+            transform: scale(1.08);
+            filter: drop-shadow(0 20px 26px rgba(0, 0, 0, .22));
+        }
+
+        .accessory-face {
+            position: absolute;
+            inset: 0;
+            display: block;
+            overflow: hidden;
+            background: #fff;
+            backface-visibility: hidden;
+            -webkit-backface-visibility: hidden;
+            pointer-events: none;
+            transition: transform .7s cubic-bezier(.16, 1, .3, 1), opacity .2s ease;
+            transform-style: preserve-3d;
+        }
+
+        .accessory-face img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            display: block;
+            filter: grayscale(100%) brightness(.94);
+            transition: filter .35s ease;
+        }
+
+        .accessory-front {
+            opacity: 1;
+            transform: rotateY(0deg);
+        }
+
+        .accessory-back {
+            opacity: 0;
+            transform: rotateY(180deg);
+        }
+
+        .accessory-card:hover .accessory-front {
+            opacity: 0;
+            transform: rotateY(-180deg);
+        }
+
+        .accessory-card:hover .accessory-back {
+            opacity: 1;
+            transform: rotateY(0deg);
+        }
+
+        .accessory-card:hover .accessory-front img {
+            filter: grayscale(100%) brightness(.94);
+        }
+
+        .accessory-card:hover .accessory-back img {
+            filter: grayscale(0%) brightness(1);
+        }
+
+        /* RIDER INTERVIEW ?뱀뀡 Layout */
+        .rider-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 26px;
+        }
+
+        .rider-grid .img-wrap {
+            aspect-ratio: 1.7 / 1;
+        }
+
+        .ex-collections {
+            padding: 80px 52px;
+            background: var(--bg-body);
+            color: var(--text-main);
+        }
+
+        .ex-section-head {
+            display: grid;
+            grid-template-columns: minmax(180px, .32fr) minmax(0, 1fr);
+            gap: clamp(22px, 5vw, 80px);
+            align-items: start;
+            margin-bottom: clamp(30px, 6vw, 76px);
+        }
+
+        .ex-section-head span {
+            color: var(--text-sub);
+            font-size: 13px;
+            font-weight: 900;
+            text-transform: uppercase;
+        }
+
+        .ex-section-head h2 {
+            margin: 0;
+            font-size: clamp(36px, 6vw, 84px);
+            font-weight: normal;
+            line-height: 1.08;
+        }
+
+        .collection-mosaic {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            grid-auto-rows: auto;
+            grid-auto-flow: dense;
+            gap: 18px;
+        }
+
+        .collection-image-tile {
+            position: relative;
+            grid-column: span 1;
+            grid-row: span 1;
+            aspect-ratio: 1 / 1;
+            overflow: hidden;
+            border: 1px solid rgba(0, 0, 0, .08);
+            background: #e7e5e0;
+        }
+
+        .collection-image-tile.tile-feature {
+            grid-column: span 2;
+            grid-row: span 2;
+        }
+
+        .collection-image-tile.tile-wide,
+        .collection-image-tile.tile-tall,
+        .collection-image-tile.tile-keyring {
+            grid-column: span 1;
+            grid-row: span 1;
+        }
+
+        .collection-image-tile.tile-feature,
+        .collection-image-tile.tile-feature.tile-keyring {
+            grid-column: span 2;
+            grid-row: span 2;
+        }
+
+        .collection-image-tile.tile-portrait img {
+            object-position: center top;
+        }
+
+        .collection-image-tile.tile-keyring img {
+            object-position: center top;
+        }
+
+        .collection-image-tile.tile-square img {
+            object-position: center center;
+        }
+
+        .collection-image-tile img {
+            width: 100%;
+            height: 100%;
+            min-height: 100%;
+            object-fit: cover;
+            transition: transform .8s ease, filter .8s ease;
+        }
+
+        .collection-image-tile::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(0deg, rgba(0, 0, 0, .58), transparent 42%);
+            opacity: .72;
+            pointer-events: none;
+        }
+
+        .collection-image-tile span {
+            position: absolute;
+            left: 16px;
+            right: 16px;
+            bottom: 14px;
+            z-index: 1;
+            color: rgba(255, 255, 255, .92);
+            font-size: 12px;
+            font-weight: 900;
+            letter-spacing: .08em;
+            text-transform: uppercase;
+        }
+
+        .collection-image-tile:hover img {
+            filter: saturate(1.08);
+            transform: scale(1.04);
+        }
+
+        .collection-pagination {
+            display: none;
+        }
+
+        /* Signature lookbook */
+        .signature-book-modal {
+            position: fixed;
+            inset: 0;
+            z-index: 1000;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 34px;
+            color: #15120e;
+            background: radial-gradient(circle at 50% 28%, rgba(255, 250, 241, .96), rgba(213, 199, 176, .96) 62%, rgba(164, 143, 113, .96));
+            overflow: hidden;
+        }
+
+        .signature-book-modal::before {
+            content: "";
+            position: absolute;
+            inset: -20%;
+            pointer-events: none;
+            background: radial-gradient(ellipse at 18% 82%, rgba(48, 31, 18, .22), transparent 38%), radial-gradient(ellipse at 86% 12%, rgba(87, 58, 24, .16), transparent 34%);
+        }
+
+        .signature-book-modal.is-open {
+            display: flex;
+        }
+
+        .signature-book-close {
+            position: absolute;
+            right: 32px;
+            top: 26px;
+            width: 42px;
+            height: 42px;
+            border: 1px solid rgba(88, 64, 32, .24);
+            border-radius: 50%;
+            background: rgba(255, 250, 241, .82);
+            color: #5e421d;
+            font-size: 24px;
+            line-height: 1;
+            cursor: pointer;
+            z-index: 5;
+            box-shadow: 0 12px 30px rgba(40, 28, 18, .16);
+        }
+
+        .signature-book-shell {
+            position: relative;
+            z-index: 1;
+            width: min(92vw, 1280px);
+        }
+
+        .signature-book-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            gap: 22px;
+            margin-bottom: 18px;
+            font-weight: 900;
+            letter-spacing: .04em;
+        }
+
+        .signature-book-top small {
+            display: block;
+            margin-top: 5px;
+            font-size: 12px;
+            opacity: .75;
+        }
+
+        .signature-book-stage {
+            position: relative;
+            display: grid;
+            place-items: center;
+            width: min(88vw, 1120px);
+            aspect-ratio: 16 / 9;
+            max-height: min(66vh, 720px);
+            margin: 0 auto;
+            perspective: 1800px;
+            perspective-origin: 62% 58%;
+        }
+
+        .book.signature-book {
+            --progress: 0;
+            --curl-width: 0px;
+            --curl-height: 0px;
+            --curl-x: 0px;
+            --curl-y: 0px;
+            --curl-rot: 0deg;
+            --curl-shadow: 0;
+            position: absolute;
+            inset: 0;
+            background: #efe3d2;
+            transform-style: preserve-3d;
+            box-shadow: 0 46px 90px rgba(35, 23, 12, .36), 0 13px 30px rgba(35, 23, 12, .22);
+            overflow: hidden;
+        }
+
+        .spread.signature-spread {
+            position: absolute;
+            inset: 0;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            background: #fff;
+            overflow: hidden;
+        }
+
+        .page {
+            position: relative;
+            background-repeat: no-repeat;
+            background-size: 200% 100%;
+            background-color: #fff;
+            overflow: hidden;
+        }
+
+        .page.left {
+            z-index: 2;
+            background-position: left center;
+        }
+
+        .page.right {
+            grid-column: 2;
+            grid-row: 1;
+            background-position: right center;
+        }
+
+        .page.right.next {
+            z-index: 3;
+            opacity: calc(.08 + var(--progress) * .92);
+            filter: saturate(1.02);
+        }
+
+        .page.right.current {
+            z-index: 4;
+            transform-origin: 100% 100%;
+            transform: perspective(900px) rotateX(calc(var(--progress) * 1.15deg)) rotateZ(calc(var(--progress) * -.22deg));
+            filter: brightness(calc(1 - var(--progress) * .045));
+        }
+
+        .page::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            background: linear-gradient(90deg, rgba(0, 0, 0, .12), rgba(255, 255, 255, 0) 16%, rgba(255, 255, 255, 0) 86%, rgba(0, 0, 0, .12));
+            mix-blend-mode: multiply;
+            opacity: .28;
+        }
+
+        .page.right::after {
+            background: linear-gradient(90deg, rgba(0, 0, 0, .12), rgba(255, 255, 255, 0) 10%, rgba(255, 255, 255, 0) 78%, rgba(0, 0, 0, .16));
+        }
+
+        .curl-layer {
+            position: absolute;
+            right: calc(-1 * var(--curl-x));
+            bottom: calc(-1 * var(--curl-y));
+            width: var(--curl-width);
+            height: var(--curl-height);
+            z-index: 8;
+            pointer-events: none;
+            opacity: clamp(0, calc(var(--progress) * 1.45), 1);
+            transform-origin: 100% 100%;
+            transform: translate3d(calc(var(--progress) * -24px), calc(var(--progress) * -12px), 88px) rotate(var(--curl-rot)) skewX(calc(var(--progress) * -2.4deg));
+            border-radius: 95% 0 0 48% / 68% 0 0 36%;
+            overflow: visible;
+            clip-path: ellipse(91% 69% at 100% 58%);
+            filter: drop-shadow(calc(var(--progress) * -30px) calc(var(--progress) * 20px) calc(14px + var(--progress) * 34px) rgba(23, 14, 7, calc(var(--curl-shadow) * .56)));
+        }
+
+        .curl-front,
+        .curl-back {
+            position: absolute;
+            background-repeat: no-repeat;
+            background-size: 200% 100%;
+            background-position: right center;
+            transform-origin: 100% 100%;
+        }
+
+        .curl-front {
+            inset: 0;
+            z-index: 2;
+            border-radius: 95% 0 0 46% / 68% 0 0 34%;
+            clip-path: ellipse(91% 69% at 100% 58%);
+            -webkit-mask-image: radial-gradient(ellipse at 100% 58%, #000 0 60%, rgba(0, 0, 0, .96) 66%, transparent 83%);
+            mask-image: radial-gradient(ellipse at 100% 58%, #000 0 60%, rgba(0, 0, 0, .96) 66%, transparent 83%);
+            transform: rotate(calc(var(--progress) * -2.8deg)) scaleX(calc(1 - var(--progress) * .05)) scaleY(calc(1 + var(--progress) * .025));
+            box-shadow: inset 34px 0 42px rgba(255, 255, 255, .35), inset -24px -18px 30px rgba(38, 24, 12, .20);
+            filter: brightness(calc(1 - var(--progress) * .12));
+        }
+
+        .curl-back {
+            right: calc(var(--progress) * 18px);
+            bottom: calc(var(--progress) * 18px);
+            width: calc(42% + var(--progress) * 34%);
+            height: calc(30% + var(--progress) * 24%);
+            z-index: 3;
+            transform: rotate(calc(var(--progress) * -24deg)) skewX(calc(var(--progress) * -7deg));
+            border-radius: 88% 0 0 12% / 76% 0 0 18%;
+            clip-path: ellipse(86% 72% at 100% 100%);
+            box-shadow: inset 18px 20px 28px rgba(255, 255, 255, .54), inset -30px -26px 36px rgba(40, 24, 10, .34), -18px -16px 26px rgba(25, 15, 8, calc(var(--curl-shadow) * .18));
+            filter: brightness(1.08) saturate(.88);
+        }
+
+        .curl-back::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(ellipse at 82% 86%, rgba(255, 255, 255, .78), rgba(255, 255, 255, .22) 26%, rgba(92, 60, 26, .24) 58%, rgba(29, 18, 9, .42) 74%, transparent 80%);
+            mix-blend-mode: multiply;
+        }
+
+        .curl-shadow {
+            position: absolute;
+            left: calc(var(--progress) * -44px);
+            top: calc(var(--progress) * 18px);
+            width: 96%;
+            height: 94%;
+            z-index: 1;
+            border-radius: 92% 0 0 46% / 68% 0 0 34%;
+            background: radial-gradient(ellipse at 82% 62%, rgba(20, 12, 6, calc(var(--curl-shadow) * .50)), rgba(20, 12, 6, calc(var(--curl-shadow) * .22)) 40%, transparent 72%);
+            transform: rotate(calc(var(--progress) * -5deg)) scale(1.04);
+            filter: blur(calc(6px + var(--progress) * 16px));
+        }
+
+        .curl-layer::after {
+            content: "";
+            position: absolute;
+            right: 8%;
+            top: 2%;
+            bottom: 2%;
+            width: 22px;
+            z-index: 4;
+            background: linear-gradient(90deg, rgba(255, 255, 255, .86), rgba(104, 70, 30, .20), transparent);
+            border-radius: 50%;
+            transform: rotate(calc(var(--progress) * -6deg));
+            opacity: calc(var(--progress) * .7);
+        }
+
+        .signature-spine {
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            left: calc(50% - 12px);
+            width: 24px;
+            z-index: 10;
+            pointer-events: none;
+            background: linear-gradient(90deg, rgba(0, 0, 0, .06), rgba(0, 0, 0, .22) 38%, rgba(255, 255, 255, .32) 50%, rgba(0, 0, 0, .16) 64%, rgba(0, 0, 0, 0));
+        }
+
+        .signature-book::after {
+            content: "";
+            position: absolute;
+            inset: auto 2.5% -10px;
+            height: 18px;
+            z-index: 0;
+            pointer-events: none;
+            background: rgba(64, 43, 22, .22);
+            filter: blur(18px);
+            border-radius: 50%;
+        }
+
+        .signature-book-controls {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 14px;
+            margin-top: 22px;
+        }
+
+        .signature-book-btn {
+            height: 42px;
+            padding: 0 22px;
+            border: 1px solid #6f4d1d;
+            border-radius: 999px;
+            background: #6f4d1d;
+            color: #fff;
+            font-weight: 900;
+            cursor: pointer;
+        }
+
+        .signature-book-btn.ghost {
+            background: rgba(255, 250, 241, .78);
+            color: #6f4d1d;
+        }
+
+        .signature-book-btn:disabled {
+            opacity: .35;
+            cursor: default;
+        }
+
+        .signature-book-count {
+            min-width: 70px;
+            text-align: center;
+            font-weight: 900;
+        }
+
+        .signature-book-thumbs {
+            display: flex;
+            justify-content: center;
+            gap: 9px;
+            margin: 18px auto 0;
+            padding: 8px 12px;
+            width: max-content;
+            max-width: 100%;
+            border-radius: 12px;
+            background: rgba(255, 250, 241, .68);
+            box-shadow: 0 12px 28px rgba(40, 28, 18, .18);
+            overflow-x: auto;
+        }
+
+        .signature-thumb {
+            width: 64px;
+            height: 40px;
+            border: 0;
+            border-radius: 4px;
+            background-repeat: no-repeat;
+            background-size: cover;
+            background-position: center;
+            cursor: pointer;
+            opacity: .58;
+            box-shadow: inset 0 0 0 1px rgba(80, 58, 28, .18);
+            transition: opacity .2s, transform .2s, box-shadow .2s;
+            flex: 0 0 auto;
+        }
+
+        .signature-thumb:hover {
+            opacity: .86;
+            transform: translateY(-2px);
+        }
+
+        .signature-thumb.is-active {
+            opacity: 1;
+            box-shadow: inset 0 0 0 2px #9f6d24;
+        }
+
+        /* 紐⑤떖 ?앹뾽 李??ㅽ???*/
+        .modal {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, .68);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 3000;
+            padding: 28px;
+            cursor: pointer;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            width: 520px;
+            max-width: 100%;
+            background: #f3f1ed;
+            padding: 40px;
+            position: relative;
+            cursor: auto;
+        }
+
+        .modal-content.image-modal {
+            width: auto;
+            max-width: calc(100vw - 56px);
+            max-height: calc(100vh - 56px);
+            padding: 0;
+            background: transparent;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        .modal-content.image-modal img {
+            display: block;
+            width: auto;
+            height: auto;
+            max-width: calc(100vw - 56px);
+            max-height: calc(100vh - 56px);
+            object-fit: contain;
+            box-shadow: 0 28px 80px rgba(0, 0, 0, .38);
+            cursor: zoom-out;
+        }
+
+        .modal-content.image-modal .close {
+            right: -10px;
+            top: -42px;
+            color: #fff;
+        }
+
+        .close {
+            position: absolute;
+            top: 18px;
+            right: 22px;
+            font-size: 26px;
+            cursor: pointer;
+        }
+
+        .modal-content h3 {
+            font-size: 28px;
+            margin-bottom: 18px;
+        }
+
+        .modal-content p {
+            line-height: 1.7;
+        }
+
+        /* ?섎떒 ?명꽣 ?곸뿭 */
+        footer {
+            height: 200px;
+            background: #e7e5e0;
+            display: flex;
+            align-items: center;
+            justify-content: space-around;
+            padding: 0 50px;
+            border-top: 1px solid rgba(0, 0, 0, .05);
+        }
+
+        .footer-logo {
+            width: 88px;
+            height: 88px;
+            background: var(--bg-accent);
+            color: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            font-weight: bold;
+        }
+
+        .brand-name {
+            font-size: 25px;
+            letter-spacing: 10px;
+            margin-bottom: 8px;
+            font-weight: 700;
+        }
+
+        .brand-sub {
+            font-size: 12px;
+            color: var(--text-sub);
+        }
+
+        .divider {
+            width: 1px;
+            height: 88px;
+            background: var(--bg-accent);
+        }
+
+        .footer-text-center {
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        .copyright {
+            font-size: 12px;
+            line-height: 1.6;
+            color: #444;
+        }
+
+        /* ?ㅽ겕濡??섏씠?쒖씤 ?명꽣?숈뀡(Reveal) ?대옒??*/
+        .reveal {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: .8s ease;
+        }
+
+        .reveal.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        body.page-street .hero-fullpage {
+            margin-top: 0;
+            background: #111 url("img/street_tab.webp") center / cover no-repeat;
+        }
+
+        body.page-street .hero-fullpage video {
+            z-index: 0;
+        }
+
+        body.page-street .reveal {
+            opacity: 1;
+            transform: none;
+        }
+
+        /* 紐⑤컮??諛섏쓳?????(900px 誘몃쭔) */
+        @media(max-width:900px) {
+            nav ul {
+                gap: 20px;
+                font-size: 10px;
+            }
+
+            .hero {
+                padding: 130px 30px 70px;
+                grid-template-columns: 1fr;
+                gap: 38px;
+            }
+
+            .hero h1 {
+                font-size: 42px;
+            }
+
+            .hero-video-wrap {
+                height: clamp(280px, 48vh, 460px);
+            }
+
+            section {
+                padding: 60px 30px;
+            }
+
+            .seoul-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .graffiti-grid,
+            .rider-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .accessories-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .ex-section-head {
+                grid-template-columns: 1fr;
+            }
+
+            .collection-mosaic {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+
+            .collection-image-tile,
+            .collection-image-tile.tile-wide,
+            .collection-image-tile.tile-tall,
+            .collection-image-tile.tile-keyring,
+            .collection-image-tile.tile-feature {
+                grid-column: span 1;
+                grid-row: span 1;
+            }
+
+            footer {
+                height: auto;
+                flex-direction: column;
+                gap: 24px;
+                padding: 40px;
+                text-align: center;
+            }
+
+            .divider {
+                display: none;
+            }
+        }
+
+        @media(max-width:620px) {
+            .accessories-box {
+                width: 100%;
+                padding: 18px;
+                overflow: hidden;
+            }
+
+            .accessories-grid {
+                grid-template-columns: minmax(0, 1fr);
+                gap: 16px;
+                width: 100%;
+            }
+
+            .accessory-card {
+                width: min(100%, 360px);
+                min-height: 0;
+                margin: 0 auto;
+                aspect-ratio: 1 / 1;
+                overflow: hidden;
+            }
+
+            .accessory-card:hover .accessory-card-inner {
+                transform: none;
+                filter: none;
+            }
+
+            .collection-mosaic {
+                --mobile-gallery-width: min(84vw, calc(100vh - 150px));
+                display: flex;
+                gap: 12px;
+                width: 100%;
+                margin-inline: 0;
+                padding-inline: max(0px, calc((100% - var(--mobile-gallery-width)) / 2));
+                overflow-x: auto;
+                scroll-snap-type: x mandatory;
+                scroll-padding-inline: max(0px, calc((100% - var(--mobile-gallery-width)) / 2));
+                scroll-behavior: smooth;
+                overscroll-behavior-x: contain;
+                touch-action: pan-y;
+                scrollbar-width: none;
+                -ms-overflow-style: none;
+            }
+
+            .collection-mosaic::-webkit-scrollbar {
+                display: none;
+            }
+
+            .collection-image-tile,
+            .collection-image-tile.tile-wide,
+            .collection-image-tile.tile-tall,
+            .collection-image-tile.tile-keyring,
+            .collection-image-tile.tile-feature {
+                flex: 0 0 var(--mobile-gallery-width);
+                height: auto;
+                aspect-ratio: 1 / 1;
+                scroll-snap-align: center;
+            }
+
+            .collection-pagination {
+                width: min(220px, 68vw);
+                margin: 22px auto 0;
+                display: flex;
+                align-items: center;
+                gap: 14px;
+            }
+
+            .collection-pagination-track {
+                position: relative;
+                flex: 1;
+                height: 4px;
+                overflow: hidden;
+                border-radius: 999px;
+                background: rgba(17, 17, 17, .16);
+                cursor: pointer;
+            }
+
+            .collection-pagination-thumb {
+                position: absolute;
+                left: 0;
+                top: 0;
+                width: 20%;
+                height: 100%;
+                border-radius: inherit;
+                background: #111;
+                transform: translateX(0);
+                transition: transform .25s ease;
+            }
+
+            .collection-pagination-count {
+                min-width: 42px;
+                color: #555;
+                font-size: 11px;
+                font-weight: 900;
+                letter-spacing: .06em;
+            }
+
+            .signature-book-modal {
+                padding: 70px 14px 24px;
+                align-items: flex-start;
+                overflow-y: auto;
+            }
+
+            .signature-book-close {
+                top: 18px;
+                right: 18px;
+            }
+
+            .signature-book-top {
+                display: block;
+                font-size: 13px;
+            }
+
+            .signature-book-top>div:last-child {
+                margin-top: 10px;
+            }
+
+            .signature-book-stage {
+                width: min(92vw, 1120px);
+                max-height: none;
+            }
+
+            .signature-book-controls {
+                gap: 10px;
+            }
+
+            .signature-book-btn {
+                height: 40px;
+                padding: 0 16px;
+            }
+
+            .signature-book-thumbs {
+                width: 100%;
+                justify-content: flex-start;
+            }
+        }
+    </style>
+<link rel="stylesheet" href="css/common.css?v=cleanup-1">
+</head>
+
+<body class="page-street">
+
+    <header class="pm-site-header">
+        <div class="header-inner">
+        <a class="pm-site-logo" href="index.html#video" aria-label="PLAY MOVING home">
+        </a>
+        <nav class="pm-site-nav" aria-label="Main menu">
+            <a href="campaign.html">LOOKBOOK</a>
+            <a href="shop_collection.html">SHOP</a>
+            <a href="about.html">ABOUT</a>
+        </nav>
+        <a class="pm-cart-link" href="cart.html" aria-label="Go to cart">
+            <img src="img/shopping.webp" alt="">
+        </a>
+        <button class="mobile-menu-toggle" type="button" aria-label="Open menu" aria-expanded="false">
+            <img src="img/closemenu.webp" alt="">
+        </button>
+        </div>
+    </header>
+
+    <nav class="lookbook-tabs" aria-label="Lookbook tabs">
+        <a href="campaign.html">CAMPAIGN</a>
+        <a class="is-active" href="street.html">STREET</a>
+        <a href="detail.html">DETAIL</a>
+    </nav>
+
+    <section class="hero-fullpage">
+        <video autoplay muted loop playsinline preload="auto">
+            <source src="media/lookbook_riding_gwanghwamun.mp4" type="video/mp4">
+        </video>
+        <div class="hero-fullpage-copy">
+            <p class="hero-fullpage-eyebrow">PLAY MOVING STREET</p>
+            <h1>RIDE THE<br>HERITAGE</h1>
+        </div>
+        <div class="hero-fullpage-scroll"><span></span></div>
+    </section>
+
+    <main class="container">
+
+        <section class="reveal">
+            <h2 class="section-title">SEOUL CITY</h2>
+            <div class="line"></div>
+            <div class="seoul-grid">
+                <div class="img-wrap seoul-image" role="button" tabindex="0"
+                    data-modal-src="img/street1.webp" data-modal-alt="SEOUL CITY 01"><img
+                        src="img/street1.webp" alt="Seoul 1"></div>
+                <div class="img-wrap seoul-image" role="button" tabindex="0"
+                    data-modal-src="img/street2.webp" data-modal-alt="SEOUL CITY 02"><img
+                        src="img/street2.webp" alt="Seoul 2"></div>
+                <div class="img-wrap seoul-image" role="button" tabindex="0"
+                    data-modal-src="img/street3.webp" data-modal-alt="SEOUL CITY 03"><img
+                        src="img/street3.webp" alt="Seoul 3"></div>
+                <div class="img-wrap seoul-image" role="button" tabindex="0"
+                    data-modal-src="img/street4.webp" data-modal-alt="SEOUL CITY 04"><img
+                        src="img/street4.webp" alt="Seoul 4"></div>
+            </div>
+        </section>
+
+        <section class="reveal" id="signature-product">
+            <h2 class="section-title">SIGNATURE PRODUCT</h2>
+            <div class="line"></div>
+            <div class="graffiti-grid">
+                <a class="graffiti-card" href="pm_split_spread_lookbook_full_code.html?book=0&from=street">
+                    <span class="card-meta">LOOK 01</span>
+                    <h3 class="card-title">Tiger</h3>
+                    <div class="img-wrap"><img src="img/cover_tiger.webp" alt="Tiger signature cover"></div>
+                </a>
+                <a class="graffiti-card" href="pm_split_spread_lookbook_full_code.html?book=1&from=street">
+                    <span class="card-meta">LOOK 02</span>
+                    <h3 class="card-title">Dancheong</h3>
+                    <div class="img-wrap"><img src="img/cover_danchung.webp" alt="Dancheong signature cover"></div>
+                </a>
+                <a class="graffiti-card" href="pm_split_spread_lookbook_full_code.html?book=2&from=street">
+                    <span class="card-meta">LOOK 03</span>
+                    <h3 class="card-title">Gisaeng</h3>
+                    <div class="img-wrap"><img src="img/cover_giseang.webp" alt="Gisaeng signature cover"></div>
+                </a>
+            </div>
+        </section>
+
+        <section class="reveal">
+            <h2 class="section-title">ACCESSORIES</h2>
+            <div class="line"></div>
+            <div class="accessories-box">
+                <div class="accessories-grid">
+                    <a class="accessory-card" href="shop_goods_detail.html?id=griptok-sun-nacre" aria-label="Irworobongdo smart tok">
+                        <span class="accessory-card-inner">
+                            <span class="accessory-face accessory-front"><img src="img/acce_1wal_tok.webp"
+                                    alt="Irworobongdo smart tok"></span>
+                            <span class="accessory-face accessory-back"><img src="img/acce_1wal_tok_hover.webp"
+                                    alt="Irworobongdo smart tok hover"></span>
+                        </span>
+                    </a>
+                    <a class="accessory-card" href="shop_goods_detail.html?id=keyring-tiger-basic" aria-label="Tiger keyring">
+                        <span class="accessory-card-inner">
+                            <span class="accessory-face accessory-front"><img src="img/acce_tiger_key.webp"
+                                    alt="Tiger keyring"></span>
+                            <span class="accessory-face accessory-back"><img src="img/acce_tiger_hover_key.webp"
+                                    alt="Tiger keyring styling"></span>
+                        </span>
+                    </a>
+                    <a class="accessory-card" href="shop_goods_detail.html?id=bag-gisaeng-hip" aria-label="Gisaeng hip sack">
+                        <span class="accessory-card-inner">
+                            <span class="accessory-face accessory-front"><img src="img/acce_giseang_hip.webp"
+                                    alt="Gisaeng hip sack"></span>
+                            <span class="accessory-face accessory-back"><img src="img/acce_giseang_hip_hover.webp"
+                                    alt="Gisaeng hip sack styling"></span>
+                        </span>
+                    </a>
+                    <a class="accessory-card" href="shop_goods_detail.html?id=towel-royal-procession" aria-label="Hangul towel">
+                        <span class="accessory-card-inner">
+                            <span class="accessory-face accessory-front"><img src="img/acce_hang_towel.webp"
+                                    alt="Hangul towel"></span>
+                            <span class="accessory-face accessory-back"><img src="img/acce_hang_towel_hover.webp"
+                                    alt="Hangul towel styling"></span>
+                        </span>
+                    </a>
+                    <a class="accessory-card" href="shop_goods_detail.html?id=tshirt-tiger-pattern-graffiti" aria-label="Tiger t-shirt">
+                        <span class="accessory-card-inner">
+                            <span class="accessory-face accessory-front"><img src="img/acce_tiger_t.webp"
+                                    alt="Tiger t-shirt"></span>
+                            <span class="accessory-face accessory-back"><img src="img/acce_tiger_t_hover.webp"
+                                    alt="Tiger t-shirt styling"></span>
+                        </span>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <section class="ex-collections reveal" id="collections">
+            <h2 class="section-title">GALLERY</h2>
+            <div class="line"></div>
+
+            <div class="collection-mosaic" data-scene>
+                <article class="collection-image-tile tile-feature tile-keyring" role="link" tabindex="0" data-detail-url="shop_goods_detail.html?id=keyring-sun-graffiti" aria-label="Keyring detail goods page">
+                    <img src="img/look_w_keyling.webp" alt="Keyring street styling image" data-depth="0.05">
+                    <span>Keyring Detail / Daily Scene</span>
+                </article>
+
+                <article class="collection-image-tile tile-square" role="link" tabindex="0" data-detail-url="shop_goods_detail.html?id=deck-tiger" aria-label="Board styling goods page">
+                    <img src="img/look_w_bord.webp" alt="Board street styling image" data-depth="0.04">
+                    <span>Board Styling / Street Shot</span>
+                </article>
+
+                <article class="collection-image-tile tile-square" role="link" tabindex="0" data-detail-url="shop_goods_detail.html?id=bag-tiger-street" aria-label="Bag styling goods page">
+                    <img src="img/look_w_bag.webp" alt="Bag street styling image" data-depth="0.04">
+                    <span>Bag Styling / Street Shot</span>
+                </article>
+
+                <article class="collection-image-tile tile-tall tile-portrait" role="link" tabindex="0" data-detail-url="shop_goods_detail.html?id=griptok-tiger-signature" aria-label="Signature grip goods page">
+                    <img src="img/look_m_grip.webp" alt="Grip tape street styling image" data-depth="0.07">
+                    <span>Grip Detail / Signature Fit</span>
+                </article>
+
+                <article class="collection-image-tile tile-square" role="link" tabindex="0" data-detail-url="shop_goods_detail.html?id=blanket-tiger-graffiti" aria-label="Towel styling goods page">
+                    <img src="img/look_w_towel.webp" alt="Towel street styling image" data-depth="0.04">
+                    <span>Towel Styling / Street Shot</span>
+                </article>
+
+            </div>
+            <div class="collection-pagination" aria-label="Gallery pagination">
+                <div class="collection-pagination-track" role="button" tabindex="0" aria-label="갤러리 페이지 이동">
+                    <span class="collection-pagination-thumb"></span>
+                </div>
+                <span class="collection-pagination-count">01 / 05</span>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="pm-site-footer">
+        <div class="pm-footer-inner">
+            <div class="pm-footer-produced">
+                <img src="img/team_logo.webp" alt="FIVE:PM">
+                <div class="pm-footer-credit">
+                    <p>Designed &amp; Produced by</p>
+                    <small>Street lookbook produced for PLAY MOVING.</small>
+                </div>
+            </div>
+            <div class="pm-footer-copy">
+                <p>&copy; 2026 PLAY MOVING All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <section class="signature-book-modal" id="signatureBookModal" aria-hidden="true" aria-label="Signature lookbook">
+        <button class="signature-book-close" id="signatureBookClose" type="button"
+            aria-label="Close signature lookbook">×</button>
+        <div class="signature-book-shell">
+            <div class="signature-book-top">
+                <div>PLAY MOVING<small>SIGNATURE LOOKBOOK</small></div>
+                <div id="signatureBookTitle">SIGNATURE COLLECTION</div>
+            </div>
+            <div class="signature-book-stage" id="signatureBookStage">
+                <div class="book signature-book" id="signatureBook">
+                    <div class="spread signature-spread" id="signatureSpread">
+                        <div class="page left" id="signatureLeftPage"></div>
+                        <div class="page right next" id="signatureRightNext"></div>
+                        <div class="page right current" id="signatureRightCurrent"></div>
+                        <div class="curl-layer" id="signatureCurlLayer">
+                            <div class="curl-shadow" id="signatureCurlShadow"></div>
+                            <div class="curl-front" id="signatureCurlFront"></div>
+                            <div class="curl-back" id="signatureCurlBack"></div>
+                        </div>
+                    </div>
+                    <div class="signature-spine" aria-hidden="true"></div>
+                </div>
+            </div>
+            <div class="signature-book-thumbs" id="signatureBookThumbs" aria-label="Signature lookbook thumbnails">
+            </div>
+            <div class="signature-book-controls">
+                <button class="signature-book-btn ghost" id="signaturePrevPage" type="button">PREV</button>
+                <div class="signature-book-count" id="signatureBookCount">01 / 03</div>
+                <button class="signature-book-btn" id="signatureNextPage" type="button">NEXT</button>
+            </div>
+        </div>
+    </section>
+
+    <div class="modal" id="modal" aria-hidden="true">
+        <div class="modal-content image-modal">
+            <div class="close" onclick="closeModal()">×</div>
+            <img id="streetModalImage" src="" alt="">
+        </div>
+    </div>
+
+    <script src="js/street-modal.js?v=street-modal-standalone-1"></script>
+    <script>
+        // ?ㅽ겕濡????쒖감?곸쑝濡??섏씠?쒖씤 ?몄텧 (Reveal ?④낵)
+        const reveals = document.querySelectorAll(".reveal");
+        function checkReveal() {
+            reveals.forEach(el => {
+                const top = el.getBoundingClientRect().top;
+                if (top < window.innerHeight - 100) {
+                    el.classList.add("show");
+                }
+            });
+        }
+        window.addEventListener("scroll", checkReveal);
+        window.addEventListener("load", checkReveal); // 珥덇린 濡쒕뵫 ??泥댄겕
+
+        const signatureModal = document.querySelector("#signatureBookModal");
+        const signatureClose = document.querySelector("#signatureBookClose");
+        const signatureBookEl = document.querySelector("#signatureBook");
+        const signatureLeftPage = document.querySelector("#signatureLeftPage");
+        const signatureRightCurrent = document.querySelector("#signatureRightCurrent");
+        const signatureRightNext = document.querySelector("#signatureRightNext");
+        const signatureCurlLayer = document.querySelector("#signatureCurlLayer");
+        const signatureCurlFront = document.querySelector("#signatureCurlFront");
+        const signatureCurlBack = document.querySelector("#signatureCurlBack");
+        const signatureThumbs = document.querySelector("#signatureBookThumbs");
+        const signaturePrevBtn = document.querySelector("#signaturePrevPage");
+        const signatureNextBtn = document.querySelector("#signatureNextPage");
+        const signatureCount = document.querySelector("#signatureBookCount");
+        const signatureTitle = document.querySelector("#signatureBookTitle");
+        const signatureBooks = [
+            {
+                title: "TIGER SIGNATURE",
+                pages: [
+                    { src: "img/lookbook_sig_ti_12.webp", alt: "Tiger signature lookbook page 01" },
+                    { src: "img/lookbook_sig_ti_34.webp", alt: "Tiger signature lookbook page 02" },
+                    { src: "img/lookbook_sig_ti_56.webp", alt: "Tiger signature lookbook page 03" },
+                    { src: "img/lookbook_sig_ti_78.webp", alt: "Tiger signature lookbook page 04" },
+                    { src: "img/lookbook_sig_ti_910.webp", alt: "Tiger signature lookbook page 05" }
+                ]
+            },
+            {
+                title: "DANCHEONG SIGNATURE",
+                pages: [
+                    { src: "img/lookbook_sig_dan_12.webp", alt: "Dancheong signature lookbook page 01" },
+                    { src: "img/lookbook_sig_dan_34.webp", alt: "Dancheong signature lookbook page 02" },
+                    { src: "img/lookbook_sig_dan_56.webp", alt: "Dancheong signature lookbook page 03" },
+                    { src: "img/lookbook_sig_dan_78.webp", alt: "Dancheong signature lookbook page 04" },
+                    { src: "img/lookbook_sig_dan_910.webp", alt: "Dancheong signature lookbook page 05" }
+                ]
+            },
+            {
+                title: "GISAENG SIGNATURE",
+                pages: [
+                    { src: "img/lookbook_sig_gi_12.webp", alt: "Gisaeng signature lookbook page 01" },
+                    { src: "img/lookbook_sig_gi_34.webp", alt: "Gisaeng signature lookbook page 02" },
+                    { src: "img/lookbook_sig_gi_56.webp", alt: "Gisaeng signature lookbook page 03" },
+                    { src: "img/lookbook_sig_gi_78.webp", alt: "Gisaeng signature lookbook page 04" },
+                    { src: "img/lookbook_sig_gi_910.webp", alt: "Gisaeng signature lookbook page 05" }
+                ]
+            }
+        ];
+        let activeSignatureBook = signatureBooks[0];
+        let signatureIndex = 0;
+        let signatureAnimating = false;
+        let signatureRaf = 0;
+
+        function signaturePageTotal() {
+            return activeSignatureBook.pages.length;
+        }
+
+        function setSignatureBg(el, pageIndex, position, size = "200% 100%") {
+            const page = activeSignatureBook.pages[pageIndex];
+            el.style.backgroundImage = page ? `url('${page.src}')` : "none";
+            el.style.backgroundPosition = position;
+            el.style.backgroundSize = size;
+        }
+
+        function applySignatureCurl(progress) {
+            const p = Math.max(0, Math.min(1, progress));
+            const ease = 1 - Math.pow(1 - p, 2.2);
+            const lift = Math.sin(p * Math.PI);
+            const curlWidth = 46 + ease * 450;
+            const curlHeight = 96 + ease * 560;
+            signatureBookEl.style.setProperty("--progress", p.toFixed(4));
+            signatureBookEl.style.setProperty("--curl-width", `${curlWidth.toFixed(1)}px`);
+            signatureBookEl.style.setProperty("--curl-height", `${curlHeight.toFixed(1)}px`);
+            signatureBookEl.style.setProperty("--curl-x", `${(ease * 72).toFixed(1)}px`);
+            signatureBookEl.style.setProperty("--curl-y", `${(ease * 42).toFixed(1)}px`);
+            signatureBookEl.style.setProperty("--curl-rot", `${(-2 - ease * 12).toFixed(2)}deg`);
+            signatureBookEl.style.setProperty("--curl-shadow", Math.max(lift, p * .55).toFixed(4));
+            if (p <= 0.002) {
+                signatureRightCurrent.style.webkitMaskImage = "";
+                signatureRightCurrent.style.maskImage = "";
+                return;
+            }
+            const maskW = Math.round(28 + ease * 84);
+            const maskH = Math.round(18 + ease * 118);
+            const mask = `radial-gradient(ellipse ${maskW}% ${maskH}% at 100% 100%, transparent 0 ${Math.round(42 + ease * 20)}%, rgba(0,0,0,.18) ${Math.round(48 + ease * 18)}%, #000 ${Math.round(58 + ease * 18)}%)`;
+            signatureRightCurrent.style.webkitMaskImage = mask;
+            signatureRightCurrent.style.maskImage = mask;
+        }
+
+        function paintSignatureSpread(currentIndex, nextIndex = currentIndex) {
+            setSignatureBg(signatureLeftPage, currentIndex, "left center");
+            setSignatureBg(signatureRightCurrent, currentIndex, "right center");
+            setSignatureBg(signatureRightNext, nextIndex, "right center");
+            setSignatureBg(signatureCurlFront, currentIndex, "right bottom");
+            setSignatureBg(signatureCurlBack, nextIndex, "right bottom");
+        }
+
+        function updateSignatureUi() {
+            const total = signaturePageTotal();
+            signatureCount.textContent = String(signatureIndex + 1).padStart(2, "0") + " / " + String(total).padStart(2, "0");
+            signatureTitle.textContent = activeSignatureBook.title;
+            signaturePrevBtn.disabled = signatureIndex <= 0 || signatureAnimating;
+            signatureNextBtn.disabled = signatureIndex >= total - 1 || signatureAnimating;
+            signatureThumbs.querySelectorAll(".signature-thumb").forEach((thumb, i) => {
+                thumb.classList.toggle("is-active", i === signatureIndex);
+            });
+        }
+
+        function showSignatureFlat() {
+            paintSignatureSpread(signatureIndex, signatureIndex);
+            applySignatureCurl(0);
+            updateSignatureUi();
+        }
+
+        // 紐⑤떖 ?몃꽕??洹몃━湲?        function renderSignatureThumbs() {
+            signatureThumbs.innerHTML = activeSignatureBook.pages.map((page, i) => (
+                `<button class="signature-thumb${i === signatureIndex ? " is-active" : ""}" type="button" data-signature-page="${i}" aria-label="Go to signature page ${i + 1}" style="background-image:url('${page.src}')"></button>`
+            )).join("");
+            signatureThumbs.querySelectorAll(".signature-thumb").forEach((thumb) => {
+                thumb.addEventListener("click", () => turnSignaturePage(Number(thumb.dataset.signaturePage)));
+            });
+        }
+
+        function setupSignatureTurn(fromIndex, toIndex) {
+            paintSignatureSpread(fromIndex, toIndex);
+            applySignatureCurl(0);
+            updateSignatureUi();
+        }
+
+        function animateSignatureTurn(fromIndex, toIndex) {
+            const start = performance.now();
+            const duration = 1180;
+            const ease = (t) => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+
+            function frame(now) {
+                const raw = Math.min(1, (now - start) / duration);
+                const p = ease(raw);
+                applySignatureCurl(p);
+
+                if (raw < 1) {
+                    signatureRaf = requestAnimationFrame(frame);
+                    return;
+                }
+
+                signatureIndex = toIndex;
+                signatureAnimating = false;
+                signatureRaf = 0;
+                showSignatureFlat();
+            }
+
+            signatureRaf = requestAnimationFrame(frame);
+        }
+
+        function turnSignaturePage(nextIndex) {
+            const total = signaturePageTotal();
+            if (signatureAnimating || nextIndex === signatureIndex || nextIndex < 0 || nextIndex >= total) return;
+
+            if (signatureRaf) cancelAnimationFrame(signatureRaf);
+            const fromIndex = signatureIndex;
+            signatureAnimating = true;
+            setupSignatureTurn(fromIndex, nextIndex);
+            animateSignatureTurn(fromIndex, nextIndex);
+        }
+
+        function setSignatureBook(bookIndex) {
+            activeSignatureBook = signatureBooks[bookIndex] || signatureBooks[0];
+            signatureIndex = 0;
+            signatureAnimating = false;
+            if (signatureRaf) cancelAnimationFrame(signatureRaf);
+            renderSignatureThumbs();
+            showSignatureFlat();
+        }
+
+        function openSignatureBook(bookIndex) {
+            setSignatureBook(bookIndex);
+            signatureModal.classList.add("is-open");
+            signatureModal.setAttribute("aria-hidden", "false");
+            showSignatureFlat();
+        }
+
+        function closeSignatureBook() {
+            signatureModal.classList.remove("is-open");
+            signatureModal.setAttribute("aria-hidden", "true");
+        }
+
+        signatureClose.addEventListener("click", closeSignatureBook);
+        signatureNextBtn.addEventListener("click", () => {
+            turnSignaturePage(signatureIndex + 1);
+        });
+        signaturePrevBtn.addEventListener("click", () => {
+            turnSignaturePage(signatureIndex - 1);
+        });
+        document.querySelectorAll("[data-signature-book]").forEach((card) => {
+            card.addEventListener("click", () => openSignatureBook(Number(card.dataset.signatureBook)));
+        });
+        signatureModal.addEventListener("click", (event) => {
+            if (event.target === signatureModal) closeSignatureBook();
+        });
+        document.addEventListener("keydown", (event) => {
+            if (!signatureModal.classList.contains("is-open")) return;
+            if (event.key === "Escape") closeSignatureBook();
+            if (event.key === "ArrowRight") signatureNextBtn.click();
+            if (event.key === "ArrowLeft") signaturePrevBtn.click();
+        });
+        window.addEventListener("load", () => {
+            if (location.hash === "#signature") openSignatureBook(0);
+            if (location.hash === "#signature-curl") {
+                openSignatureBook(0);
+                setupSignatureTurn(0, Math.min(1, signaturePageTotal() - 1));
+                applySignatureCurl(.58);
+            }
+        });
+    </script>
+
+<script src="js/common.js?v=mobile-header-visible-1"></script>
+
+<script>
+(() => {
+  const mosaic = document.querySelector('.collection-mosaic');
+  const paginationTrack = document.querySelector('.collection-pagination-track');
+  const paginationThumb = document.querySelector('.collection-pagination-thumb');
+  const paginationCount = document.querySelector('.collection-pagination-count');
+  let blockTileClickUntil = 0;
+
+  if (mosaic) {
+    let startX = 0;
+    let startY = 0;
+    let startIndex = 0;
+    let tracking = false;
+
+    const tiles = () => Array.from(mosaic.querySelectorAll('.collection-image-tile'));
+    const formatPage = (value) => String(value).padStart(2, '0');
+    const currentIndex = () => {
+      const center = mosaic.scrollLeft + mosaic.clientWidth / 2;
+      return tiles().reduce((closest, tile, index, list) => {
+        const tileCenter = tile.offsetLeft + tile.offsetWidth / 2;
+        const closestTile = list[closest];
+        const closestCenter = closestTile.offsetLeft + closestTile.offsetWidth / 2;
+        return Math.abs(tileCenter - center) < Math.abs(closestCenter - center) ? index : closest;
+      }, 0);
+    };
+    const updatePagination = () => {
+      const items = tiles();
+      const index = currentIndex();
+      if (paginationThumb) {
+        paginationThumb.style.width = `${100 / items.length}%`;
+        paginationThumb.style.transform = `translateX(${index * 100}%)`;
+      }
+      if (paginationCount) {
+        paginationCount.textContent = `${formatPage(index + 1)} / ${formatPage(items.length)}`;
+      }
+    };
+    const goToTile = (index) => {
+      const items = tiles();
+      const nextIndex = Math.max(0, Math.min(index, items.length - 1));
+      const tile = items[nextIndex];
+      if (!tile) return;
+      const left = tile.offsetLeft - (mosaic.clientWidth - tile.offsetWidth) / 2;
+      mosaic.scrollTo({ left, behavior: 'smooth' });
+    };
+    let paginationFrame = 0;
+    mosaic.addEventListener('scroll', () => {
+      if (paginationFrame) return;
+      paginationFrame = requestAnimationFrame(() => {
+        paginationFrame = 0;
+        updatePagination();
+      });
+    }, { passive: true });
+
+    mosaic.addEventListener('pointerdown', (event) => {
+      if (event.pointerType === 'mouse') return;
+      tracking = true;
+      startX = event.clientX;
+      startY = event.clientY;
+      startIndex = currentIndex();
+      mosaic.setPointerCapture?.(event.pointerId);
+    });
+
+    mosaic.addEventListener('pointerup', (event) => {
+      if (!tracking || event.pointerType === 'mouse') return;
+      tracking = false;
+      const deltaX = event.clientX - startX;
+      const deltaY = event.clientY - startY;
+
+      if (Math.abs(deltaX) < 40 || Math.abs(deltaX) <= Math.abs(deltaY)) {
+        goToTile(startIndex);
+        return;
+      }
+
+      blockTileClickUntil = Date.now() + 450;
+      goToTile(startIndex + (deltaX < 0 ? 1 : -1));
+    });
+
+    mosaic.addEventListener('pointercancel', () => {
+      tracking = false;
+    });
+
+    if (paginationTrack) {
+      const moveFromPagination = (event) => {
+        const rect = paginationTrack.getBoundingClientRect();
+        const ratio = Math.max(0, Math.min(0.999, (event.clientX - rect.left) / rect.width));
+        goToTile(Math.floor(ratio * tiles().length));
+      };
+      paginationTrack.addEventListener('click', moveFromPagination);
+      paginationTrack.addEventListener('keydown', (event) => {
+        if (event.key === 'ArrowRight') {
+          event.preventDefault();
+          goToTile(currentIndex() + 1);
+        }
+        if (event.key === 'ArrowLeft') {
+          event.preventDefault();
+          goToTile(currentIndex() - 1);
+        }
+      });
+    }
+
+    requestAnimationFrame(() => {
+      goToTile(0);
+      updatePagination();
+    });
+  }
+
+  document.querySelectorAll('.collection-image-tile[data-detail-url]').forEach((tile) => {
+    tile.addEventListener('click', (event) => {
+      if (Date.now() < blockTileClickUntil) {
+        event.preventDefault();
+        return;
+      }
+      window.location.href = tile.dataset.detailUrl;
+    });
+    tile.addEventListener('keydown', (event) => {
+      if (event.key === 'Enter' || event.key === ' ') {
+        event.preventDefault();
+        window.location.href = tile.dataset.detailUrl;
+      }
+    });
+  });
+})();
+</script>
+</body>
+
+</html>

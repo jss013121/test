@@ -1,0 +1,766 @@
+﻿<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PLAY MOVING Detail</title>
+<link rel="icon" type="image/png" href="img/favi1.png">
+  <link rel="apple-touch-icon" href="img/favi1.png?v=1">
+  <style>
+   *{margin:0;padding:0;box-sizing:border-box;}
+
+:root{
+--bg-main:#e5e3dc;
+--bg-light:#f6f4ee;
+--bg-footer:#ebe9e3;
+--text-main:#111;
+--text-sub:#4b4b4b;
+--line:#aaa69c;
+}
+
+body{font-family:"Pretendard", sans-serif;background:var(--bg-light);color:var(--text-main);}
+
+a{text-decoration:none;color:inherit;}
+
+header{
+height:80px;
+padding:0 48px;
+display:flex;
+align-items:center;
+justify-content:space-between;
+background:var(--bg-main);
+position:fixed;
+top:0;
+left:0;
+width:100%;
+z-index:100;
+transition:.3s;
+}
+
+header.scrolled{
+background:rgba(246,244,238,.92);
+backdrop-filter:blur(12px);
+box-shadow:0 8px 24px rgba(0,0,0,.08);
+}
+
+.logo{
+font-size:34px;
+font-weight:900;
+font-style:italic;
+line-height:.8;
+}
+
+.logo span{
+display:block;
+font-size:8px;
+letter-spacing:4px;
+font-style:normal;
+margin-top:8px;
+}
+
+nav ul{
+display:flex;
+gap:56px;
+list-style:none;
+font-size:12px;
+font-weight:700;
+}
+
+nav a{position:relative;}
+
+nav a::after{
+content:"";
+position:absolute;
+left:0;
+bottom:-8px;
+width:0;
+height:1px;
+background:#111;
+transition:.3s;
+}
+
+nav a:hover::after{width:100%;}
+
+.hero{
+height:620px;
+padding:220px 0 0 85px;
+background:var(--bg-main);
+}
+
+.hero h1{
+font-size:58px;
+line-height:1.18;
+letter-spacing:-2px;
+margin-bottom:32px;
+}
+
+.hero p{
+font-size:24px;
+font-weight:700;
+line-height:1.7;
+}
+
+.detail{
+width:min(1660px, calc(100% - 160px));
+margin:0 auto;
+padding:90px 0 80px;
+background:var(--bg-light);
+}
+
+.row{
+display:grid;
+grid-template-columns:minmax(260px, 3fr) minmax(0, 7fr);
+gap:clamp(28px,3.5vw,56px);
+margin-bottom:36px;
+align-items:center;
+}
+
+.text h3{
+font-size:13px;
+letter-spacing:.18em;
+font-weight:900;
+margin-bottom:10px;
+color:var(--text-sub);
+}
+
+.text h4{
+font-size:22px;
+margin-bottom:16px;
+line-height:1.35;
+font-weight:800;
+letter-spacing:-.02em;
+}
+
+.text p{
+font-size:16px;
+line-height:1.85;
+color:var(--text-sub);
+font-weight:500;
+}
+
+.image-card{
+width:100%;
+height:280px;
+min-height:0;
+background-size:cover;
+background-position:center;
+overflow:hidden;
+position:relative;
+border-radius:6px;
+transition:transform .45s ease,filter .45s ease;
+}
+
+.image-card img{
+width:100%;
+height:100%;
+object-fit:cover;
+object-position:center;
+display:block;
+}
+
+.artwork{
+background-color:#fff;
+}
+
+.material{
+background-color:#fff;
+}
+
+.hardware{
+background-color:#fff;
+}
+
+.process-box{
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:18px;
+}
+
+.process-box .image-card{
+height:280px;
+min-height:0;
+background-position:center;
+}
+
+.process-1{
+background-image:url("img/detail_proc_sketch%20.webp");
+}
+
+.process-2{
+background-image:url("img/detail_proc_paint%20%20.webp");
+}
+
+.process-3{
+background-image:url("img/detail_proc_finish%20.webp");
+}
+
+.spec{
+background:var(--bg-main);
+padding:72px 48px;
+display:grid;
+grid-template-columns:minmax(260px, 330px) minmax(0, 1fr);
+gap:clamp(42px,5vw,86px);
+align-items:start;
+}
+
+.spec h2{
+font-size:32px;
+font-weight:500;
+margin-bottom:24px;
+}
+
+.spec-list{
+width:180px;
+}
+
+.spec-list li{
+list-style:none;
+padding:14px 0;
+border-bottom:1px solid var(--line);
+color:#666;
+font-size:16px;
+cursor:pointer;
+transition:.3s;
+}
+
+.spec-list li:hover{
+color:#111;
+padding-left:8px;
+}
+
+.spec-slider{
+min-width:0;
+}
+
+.spec-images{
+position:relative;
+overflow:hidden;
+width:100%;
+cursor:grab;
+user-select:none;
+touch-action:pan-y;
+}
+
+.spec-images.is-dragging{
+cursor:grabbing;
+}
+
+.spec-img{
+flex:0 0 66%;
+min-height:clamp(420px, 34vw, 620px);
+background-size:contain;
+background-position:center;
+background-repeat:no-repeat;
+background-color:transparent;
+filter:grayscale(1);
+transition:.4s;
+}
+
+.spec-track{
+display:flex;
+gap:28px;
+will-change:transform;
+transition:transform .8s cubic-bezier(.16,1,.3,1);
+}
+
+.spec-track.is-dragging{
+transition:none;
+}
+
+.spec-pagination{
+display:flex;
+align-items:center;
+gap:8px;
+margin-top:22px;
+}
+
+.spec-pagination button{
+height:4px;
+flex:1;
+border:0;
+border-radius:999px;
+background:rgba(17,17,17,.2);
+cursor:pointer;
+transition:background .3s ease, flex .3s ease;
+}
+
+.spec-pagination button.is-active{
+flex:1.8;
+background:#111;
+}
+
+.spec-img:hover{
+filter:grayscale(0);
+transform:translateY(-10px);
+}
+
+.deck-1{
+background-image:url("img/detail_spe01.webp");
+}
+
+.deck-2{
+background-image:url("img/detail_spe02.webp");
+}
+
+.deck-3{
+background-image:url("img/detail_spe03.webp");
+}
+
+.deck-4{
+background-image:url("img/detail_spe04.webp");
+}
+
+footer{
+min-height:185px;
+background:var(--bg-footer);
+padding:45px 48px;
+display:flex;
+align-items:center;
+justify-content:space-between;
+gap:28px;
+}
+
+.footer-brand{
+display:flex;
+align-items:center;
+gap:28px;
+}
+
+.footer-logo-box{
+width:82px;
+height:82px;
+background:#777;
+display:flex;
+align-items:center;
+justify-content:center;
+font-size:22px;
+font-weight:700;
+}
+
+.footer-title h2{
+font-size:26px;
+letter-spacing:12px;
+font-weight:700;
+}
+
+.footer-title p{
+font-size:10px;
+font-weight:700;
+margin-top:8px;
+}
+
+.divider{
+width:1px;
+height:80px;
+background:var(--line);
+}
+
+.footer-copy{
+text-align:center;
+line-height:1.8;
+font-size:14px;
+font-weight:700;
+}
+
+.fade-up{
+opacity:0;
+transform:translateY(40px);
+transition:opacity .8s ease,transform .8s ease;
+}
+
+.fade-up.show{
+opacity:1;
+transform:translateY(0);
+}
+
+.top-btn{
+position:fixed;
+right:28px;
+bottom:28px;
+width:48px;
+height:48px;
+border:none;
+border-radius:50%;
+background:#111;
+color:#fff;
+cursor:pointer;
+font-size:12px;
+opacity:0;
+pointer-events:none;
+transition:.3s;
+z-index:200;
+}
+
+.top-btn.show{
+opacity:1;
+pointer-events:auto;
+}
+
+@media(max-width:900px){
+
+.detail{width:calc(100% - 48px);padding:70px 0 70px;}
+
+header{padding:0 24px;}
+
+nav ul{
+gap:20px;
+font-size:10px;
+}
+
+.hero{padding-left:40px;}
+
+.hero h1{font-size:42px;}
+
+.row,.spec{
+grid-template-columns:1fr;
+gap:30px;
+}
+
+.process-box{grid-template-columns:1fr 1fr;}
+.spec-img{flex-basis:82%;}
+.image-card{height:280px;min-height:0;}
+.process-box .image-card{height:280px;min-height:0;}
+.spec-img{min-height:200px;}
+
+footer{
+flex-direction:column;
+align-items:flex-start;
+}
+
+.divider{display:none;}
+
+}
+  </style>
+<link rel="stylesheet" href="css/common.css?v=cleanup-1">
+</head>
+
+<body class="page-detail">
+
+  <header class="pm-site-header" id="header">
+  <div class="header-inner">
+  <a class="pm-site-logo" href="index.html#video" aria-label="PLAY MOVING home">
+  </a>
+  <nav class="pm-site-nav" aria-label="Main menu">
+    <a href="campaign.html">LOOKBOOK</a>
+    <a href="shop_collection.html">SHOP</a>
+    <a href="about.html">ABOUT</a>
+  </nav>
+  <a class="pm-cart-link" href="cart.html" aria-label="Go to cart">
+    <img src="img/shopping.webp" alt="">
+  </a>
+  <button class="mobile-menu-toggle" type="button" aria-label="Open menu" aria-expanded="false">
+    <img src="img/closemenu.webp" alt="">
+  </button>
+  </div>
+</header>
+
+  <nav class="lookbook-tabs" aria-label="Lookbook tabs">
+    <a href="campaign.html">CAMPAIGN</a>
+    <a href="street.html">STREET</a>
+    <a class="is-active" href="detail.html">DETAIL</a>
+  </nav>
+
+  <section class="hero-fullpage">
+    <video autoplay muted loop playsinline preload="auto">
+      <source src="media/blueprint.mp4" type="video/mp4">
+    </video>
+    <div class="hero-fullpage-copy">
+      <p class="hero-fullpage-eyebrow">PLAY MOVING — DETAIL</p>
+      <h1>CRAFTED<br>FOR MOTION</h1>
+      <p class="hero-fullpage-desc">전통 문양과 현대 구조가<br>만나는 디테일</p>
+    </div>
+    <div class="hero-fullpage-scroll"><span></span></div>
+  </section>
+
+  <main class="detail">
+
+    <section class="row fade-up">
+      <div class="text">
+        <h3>ARTWORK</h3>
+        <h4>전통을 새기다</h4>
+        <p>
+          단청문양, 일월오봉도, 민화를<br>
+          현대적인 그래픽으로 재해석해<br>
+          보드 전체에 담아냈습니다
+        </p>
+      </div>
+      <div class="image-card artwork"><img src="img/lookbook_d_01.webp" alt="Artwork"></div>
+    </section>
+
+    <section class="row fade-up">
+      <div class="text">
+        <h3>MATERIAL</h3>
+        <h4>7PLY CANADIAN MAPLE</h4>
+        <p>
+          고밀도 캐나다산 단풍나무 7겹 레이어로<br>
+          깊은 탄성과 안정적인 탄성을<br>
+          제공합니다
+        </p>
+      </div>
+      <div class="image-card material"><img src="img/lookbook_d_02.webp" alt="Material"></div>
+    </section>
+
+    <section class="row fade-up">
+      <div class="text">
+        <h3>HARDWARE</h3>
+        <h4>SILVER PRECISION TRUCK</h4>
+        <p>
+          정밀 CNC 가공 트럭으로<br>
+          부드러운 반응과 안정적인 컨트롤을<br>
+          지원합니다
+        </p>
+      </div>
+      <div class="image-card hardware"><img src="img/lookbook_d_03.webp" alt="Hardware"></div>
+    </section>
+
+    <section class="row fade-up">
+      <div class="text">
+        <h3>PROCESS</h3>
+        <h4>SKETCH - PAINT - FINISH</h4>
+        <p>
+          스케치에서 채색, 마감까지<br>
+          장인의 손길을 거쳐 완성됩니다
+        </p>
+      </div>
+
+      <div class="process-box">
+        <div class="image-card process-1"></div>
+        <div class="image-card process-2"></div>
+        <div class="image-card process-3"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <section class="spec fade-up">
+    <div>
+      <h2>SPECIFICATION</h2>
+      <ul class="spec-list">
+        <li>DECK SIZE</li>
+        <li>LENGTH</li>
+        <li>WHEEL BASE</li>
+        <li>CONCAVE</li>
+        <li>MATERIAL</li>
+      </ul>
+    </div>
+
+    <div class="spec-slider">
+      <div class="spec-images" id="specViewport" aria-label="Specification image slider">
+        <div class="spec-track" id="specTrack">
+          <div class="spec-img deck-1"></div>
+          <div class="spec-img deck-2"></div>
+          <div class="spec-img deck-3"></div>
+          <div class="spec-img deck-4"></div>
+        </div>
+      </div>
+      <div class="spec-pagination" id="specPagination" aria-label="Specification pages">
+        <button class="is-active" type="button" aria-label="Specification 1"></button>
+        <button type="button" aria-label="Specification 2"></button>
+        <button type="button" aria-label="Specification 3"></button>
+        <button type="button" aria-label="Specification 4"></button>
+      </div>
+    </div>
+  </section>
+
+  <footer class="pm-site-footer">
+  <div class="pm-footer-inner">
+    <div class="pm-footer-produced">
+      <img src="img/team_logo.webp" alt="FIVE:PM">
+      <div class="pm-footer-credit">
+        <p>Designed &amp; Produced by</p>
+        <small>포트폴리오용으로 제작된 사이트입니다.</small>
+      </div>
+    </div>
+    <div class="pm-footer-copy">
+      <p>&copy; 2026 PLAY MOVING All rights reserved.</p>
+    </div>
+  </div>
+</footer>
+
+  <button class="top-btn" id="topBtn">TOP</button>
+
+  <script>
+    const header = document.getElementById("header");
+    const topBtn = document.getElementById("topBtn");
+    const fadeItems = document.querySelectorAll(".fade-up");
+    const imageCards = document.querySelectorAll(".image-card");
+    const specViewport = document.getElementById("specViewport");
+    const specTrack = document.getElementById("specTrack");
+    const specPagination = document.getElementById("specPagination");
+
+    window.addEventListener("scroll", () => {
+      if (window.scrollY > 80) {
+        header.classList.add("scrolled");
+        topBtn.classList.add("show");
+      } else {
+        header.classList.remove("scrolled");
+        topBtn.classList.remove("show");
+      }
+    });
+
+    topBtn.addEventListener("click", () => {
+      window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+      });
+    });
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("show");
+        }
+      });
+    }, {
+      threshold: 0.2
+    });
+
+    fadeItems.forEach(item => observer.observe(item));
+
+    imageCards.forEach(card => {
+      card.addEventListener("mousemove", e => {
+        const rect = card.getBoundingClientRect();
+        const x = e.clientX - rect.left;
+        const y = e.clientY - rect.top;
+
+        const rotateX = -(y - rect.height / 2) / 120;
+        const rotateY = (x - rect.width / 2) / 120;
+
+        card.style.transform = `
+          perspective(1600px)
+          rotateX(${rotateX}deg)
+          rotateY(${rotateY}deg)
+          scale(1.01)
+        `;
+      });
+
+      card.addEventListener("mouseleave", () => {
+        card.style.transform = `
+          perspective(1600px)
+          rotateX(0deg)
+          rotateY(0deg)
+          scale(1)
+        `;
+      });
+    });
+
+    if (specViewport && specTrack) {
+      const specSlides = Array.from(specTrack.children);
+      const specBars = specPagination ? Array.from(specPagination.children) : [];
+      let specIndex = 0;
+      let specTimer;
+      let startX = 0;
+      let startOffset = 0;
+      let currentOffset = 0;
+      let isDragging = false;
+
+      const clamp = (value, min, max) => Math.min(Math.max(value, min), max);
+
+      const getSpecMetrics = () => {
+        const slide = specSlides[0];
+        if (!slide) return { step: 0, maxOffset: 0 };
+
+        const gap = parseFloat(getComputedStyle(specTrack).gap) || 0;
+        const step = slide.getBoundingClientRect().width + gap;
+        const maxOffset = Math.max(0, specTrack.scrollWidth - specViewport.clientWidth);
+
+        return { step, maxOffset };
+      };
+
+      const updateSpecBars = () => {
+        specBars.forEach((bar, index) => {
+          bar.classList.toggle("is-active", index === specIndex);
+        });
+      };
+
+      const setSpecOffset = (offset) => {
+        currentOffset = offset;
+        specTrack.style.transform = `translateX(-${offset}px)`;
+      };
+
+      const goToSpecSlide = (index) => {
+        const { step, maxOffset } = getSpecMetrics();
+        if (!step) return;
+
+        specIndex = (index + specSlides.length) % specSlides.length;
+        setSpecOffset(Math.min(specIndex * step, maxOffset));
+        updateSpecBars();
+      };
+
+      const nextSpecSlide = () => {
+        goToSpecSlide(specIndex + 1);
+      };
+
+      const restartSpecTimer = () => {
+        window.clearInterval(specTimer);
+        specTimer = window.setInterval(nextSpecSlide, 4000);
+      };
+
+      const pauseSpecTimer = () => {
+        window.clearInterval(specTimer);
+      };
+
+      specBars.forEach((bar, index) => {
+        bar.addEventListener("click", () => {
+          goToSpecSlide(index);
+          restartSpecTimer();
+        });
+      });
+
+      specViewport.addEventListener("pointerdown", (event) => {
+        isDragging = true;
+        startX = event.clientX;
+        startOffset = currentOffset;
+        specViewport.classList.add("is-dragging");
+        specTrack.classList.add("is-dragging");
+        specViewport.setPointerCapture(event.pointerId);
+        pauseSpecTimer();
+      });
+
+      specViewport.addEventListener("pointermove", (event) => {
+        if (!isDragging) return;
+
+        const { maxOffset } = getSpecMetrics();
+        const nextOffset = clamp(startOffset - (event.clientX - startX), 0, maxOffset);
+        setSpecOffset(nextOffset);
+      });
+
+      const endSpecDrag = (event) => {
+        if (!isDragging) return;
+
+        isDragging = false;
+        specViewport.classList.remove("is-dragging");
+        specTrack.classList.remove("is-dragging");
+
+        const { step } = getSpecMetrics();
+        const dragDistance = event.clientX - startX;
+        let nextIndex = Math.round(currentOffset / step);
+
+        if (Math.abs(dragDistance) > 48) {
+          nextIndex = dragDistance < 0 ? specIndex + 1 : specIndex - 1;
+        }
+
+        goToSpecSlide(nextIndex);
+        restartSpecTimer();
+      };
+
+      specViewport.addEventListener("pointerup", endSpecDrag);
+      specViewport.addEventListener("pointercancel", endSpecDrag);
+      specViewport.addEventListener("lostpointercapture", endSpecDrag);
+      specViewport.addEventListener("mouseenter", pauseSpecTimer);
+      specViewport.addEventListener("mouseleave", () => {
+        if (!isDragging) restartSpecTimer();
+      });
+
+      goToSpecSlide(0);
+      restartSpecTimer();
+      window.addEventListener("resize", () => goToSpecSlide(specIndex));
+    }
+  </script>
+
+<script src="js/common.js?v=mobile-header-visible-1"></script>
+</body>
+</html>
+
+
+

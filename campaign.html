@@ -1,0 +1,289 @@
+﻿<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>PLAY MOVING</title>
+<link rel="icon" type="image/png" href="img/favi1.png">
+  <link rel="apple-touch-icon" href="img/favi1.png?v=1">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:"Pretendard", sans-serif;color:#252525;background:#f3f1ed}
+a{text-decoration:none;color:inherit}
+ul{list-style:none}
+
+header{position:fixed;top:0;left:0;width:100%;height:72px;padding:18px 34px;display:flex;justify-content:space-between;align-items:flex-start;z-index:100;background:rgba(243,241,237,.82);backdrop-filter:blur(12px);border-bottom:1px solid rgba(0,0,0,.08)}
+
+.logo{font-size:36px;font-weight:900;font-style:italic;line-height:.75}
+.logo small{display:block;font-size:7px;letter-spacing:2px;font-style:normal;margin-top:7px}
+
+nav ul{display:flex;gap:58px;font-size:12px}
+nav li{cursor:pointer;position:relative}
+nav li::after{content:"";position:absolute;left:0;bottom:-8px;width:0;height:1px;background:#222;transition:.35s}
+nav li:hover::after{width:100%}
+
+.hero{min-height:720px;padding:150px 7vw 80px;display:grid;grid-template-columns:minmax(340px, 38%) minmax(0, 1fr);align-items:center;gap:5vw;background:#f3f1ed;overflow:hidden}
+.hero-copy{position:relative;z-index:2}
+.hero-video-wrap{position:relative;width:100%;height:clamp(360px, 58vh, 620px);border-radius:8px;overflow:hidden;background:#ebe8e1;box-shadow:0 28px 80px rgba(0,0,0,.12)}
+.hero-video-wrap::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(243,241,237,.18),rgba(243,241,237,0) 44%,rgba(243,241,237,.08));pointer-events:none}
+.hero-video-wrap video{width:100%;height:100%;display:block;object-fit:cover;object-position:center}
+
+.hero h1{font-size:58px;line-height:1.18;font-weight:500;margin-bottom:42px}
+.hero p{font-size:24px;line-height:1.55}
+
+.hero button{margin-top:38px;padding:15px 34px;border:1px solid #222;background:transparent;cursor:pointer;transition:.35s}
+.hero button:hover{background:#222;color:#fff}
+
+section{padding:80px 52px}
+
+.story h2{font-size:34px;margin-bottom:40px}
+.story-desc{font-size:20px;line-height:1.6;margin-bottom:45px}
+
+.story-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
+
+.story-card{cursor:pointer}
+.story-card h3{font-size:18px;margin-bottom:12px}
+.story-card p{font-size:12px;margin-bottom:14px}
+
+.img-box{height:clamp(470px,32vw,560px);overflow:hidden;background:#ddd}
+.img-box img{width:100%;height:100%;object-fit:cover;object-position:center;filter:grayscale(100%) brightness(.92);transition:.5s}
+.story-card:nth-child(1) .img-box img{object-position:center 46%}
+.story-card:nth-child(2) .img-box img{object-position:center 50%}
+.story-card:nth-child(3) .img-box img{object-position:center 50%}
+.story-card:hover img{transform:scale(1.035);filter:grayscale(0%) brightness(1)}
+
+.collection-title{text-align:center;font-size:34px;margin:80px 0 20px}
+
+.line{height:1px;background:#777;margin-bottom:65px}
+
+.collection-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border-top:1px solid #777}
+
+.collection-item{position:relative;min-height:680px;border-right:1px solid #999;padding:34px 28px 42px;overflow:hidden;cursor:pointer;background:#f7f5f1}
+.collection-item:last-child{border-right:none}
+
+.collection-item h3{position:relative;z-index:2;font-size:20px;margin-bottom:12px}
+.collection-item p{position:relative;z-index:2;font-size:13px;line-height:1.6;width:190px}
+
+.deck-shape{--deck-scale-x:1.03;--deck-scale-y:1.05;--deck-hover-x:1.08;--deck-hover-y:1.1;position:absolute;right:34px;bottom:72px;width:min(72%, 480px);height:480px;object-fit:contain;transition:.45s;filter:grayscale(18%) drop-shadow(0 28px 34px rgba(0,0,0,.24));transform:rotate(-45deg) scale(var(--deck-scale-x), var(--deck-scale-y));transform-origin:center}
+
+.collection-item:nth-child(2) .deck-shape{--deck-scale-x:1.08;--deck-scale-y:1.08;--deck-hover-x:1.13;--deck-hover-y:1.13;right:38px;bottom:76px}
+.collection-item:nth-child(3) .deck-shape{--deck-scale-x:1.14;--deck-scale-y:1.37;--deck-hover-x:1.19;--deck-hover-y:1.42;right:34px;bottom:76px}
+
+.collection-item:hover .deck-shape{filter:grayscale(0%) drop-shadow(0 34px 40px rgba(0,0,0,.3));transform:translateY(-18px) rotate(-45deg) scale(var(--deck-hover-x), var(--deck-hover-y))}
+.collection-item:nth-child(2):hover .deck-shape,
+.collection-item:nth-child(3):hover .deck-shape{transform:translateY(-18px) rotate(-45deg) scale(var(--deck-hover-x), var(--deck-hover-y))}
+
+.collection-shop-link{display:flex;justify-content:center;margin:38px 0 0}
+.collection-shop-link a{min-width:220px;height:48px;padding:0 28px;border:1px solid #111;border-radius:999px;display:inline-flex;align-items:center;justify-content:center;gap:14px;font-size:13px;font-weight:900;letter-spacing:.08em;transition:.3s}
+.collection-shop-link a:hover{background:#111;color:#fff}
+
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.68);display:none;justify-content:center;align-items:center;z-index:999;padding:28px;cursor:pointer}
+.modal.active{display:flex}
+
+.modal-content{width:520px;max-width:100%;background:#f3f1ed;padding:40px;position:relative;cursor:auto}
+.modal-content.image-modal{width:min(92vw,1120px);padding:0;background:transparent}
+.modal-content.image-modal img{display:block;width:100%;max-height:86vh;object-fit:contain;box-shadow:0 28px 80px rgba(0,0,0,.38)}
+.modal-content.image-modal .close{right:-10px;top:-42px;color:#fff}
+
+.close{position:absolute;top:18px;right:22px;font-size:26px;cursor:pointer}
+
+.modal-content h3{font-size:28px;margin-bottom:18px}
+.modal-content p{line-height:1.7}
+
+footer{height:200px;background:#e7e5e0;display:flex;align-items:center;justify-content:space-around;padding:0 50px}
+
+.footer-logo{width:88px;height:88px;background:#777;display:flex;align-items:center;justify-content:center;font-size:24px}
+
+.brand-name{font-size:25px;letter-spacing:10px;margin-bottom:8px}
+.brand-sub{font-size:12px}
+
+.divider{width:1px;height:88px;background:#777}
+
+.reveal{opacity:0;transform:translateY(40px);transition:.8s}
+.reveal.show{opacity:1;transform:translateY(0)}
+
+@media(max-width:900px){
+nav ul{gap:20px;font-size:10px}
+.hero{padding:130px 30px 70px;grid-template-columns:1fr;gap:38px}
+.hero h1{font-size:42px}
+.hero-video-wrap{height:clamp(280px, 48vh, 460px)}
+section{padding:60px 30px}
+.story-grid,.collection-grid{grid-template-columns:1fr}
+.collection-item{min-height:500px;border-right:none;border-bottom:1px solid #999}
+.collection-item:last-child{border-bottom:none}
+.deck-shape{right:24px;bottom:54px;width:min(78%, 360px);height:340px}
+footer{height:auto;flex-direction:column;gap:24px;padding:40px;text-align:center}
+.divider{display:none}
+}
+</style>
+<link rel="stylesheet" href="css/common.css?v=cleanup-1">
+</head>
+
+<body class="page-campaign">
+
+<header class="pm-site-header">
+  <div class="header-inner">
+  <a class="pm-site-logo" href="index.html#video" aria-label="PLAY MOVING home">
+  </a>
+  <nav class="pm-site-nav" aria-label="Main menu">
+    <a href="campaign.html">LOOKBOOK</a>
+    <a href="shop_collection.html">SHOP</a>
+    <a href="about.html">ABOUT</a>
+  </nav>
+  <a class="pm-cart-link" href="cart.html" aria-label="Go to cart">
+    <img src="img/shopping.webp" alt="">
+  </a>
+  <button class="mobile-menu-toggle" type="button" aria-label="Open menu" aria-expanded="false">
+    <img src="img/closemenu.webp" alt="">
+  </button>
+  </div>
+</header>
+
+<nav class="lookbook-tabs" aria-label="Lookbook tabs">
+  <a class="is-active" href="campaign.html">CAMPAIGN</a>
+  <a href="street.html">STREET</a>
+  <a href="detail.html">DETAIL</a>
+</nav>
+
+<main>
+  <section class="hero-fullpage">
+    <video autoplay muted loop playsinline preload="auto">
+      <source src="media/lookbook_campaign.mp4" type="video/mp4">
+    </video>
+    <div class="hero-fullpage-copy">
+      <p class="hero-fullpage-eyebrow">PLAY MOVING — CAMPAIGN</p>
+      <h1>THE BOARD<br>THAT MOVES<br>TRADITION</h1>
+      <p class="hero-fullpage-desc">전통의 아름다움을 모던한 감각으로 재해석한<br>PLAY MOVING의 스케이트보드 컬렉션</p>
+    </div>
+    <div class="hero-fullpage-scroll"><span></span></div>
+  </section>
+
+  <section class="story reveal">
+    <h2>COLLECTION STORY</h2>
+    <p class="story-desc">
+      하나의 문화가 흐르고, 예술을 움직이는 스케이트보드로 담아<br>
+      전통의 멋을 새로운 움직임으로 전합니다.
+    </p>
+
+    <div class="story-grid">
+      <div class="story-card">
+        <h3>ARTWORK</h3>
+        <p>전통 예술과 문화에서 영감을 얻다</p>
+        <div class="img-box" onclick="openImageModal('img/campaign_1.webp','ARTWORK')">
+          <img src="img/campaign_1.webp" alt="ARTWORK">
+        </div>
+      </div>
+
+      <div class="story-card">
+        <h3>REINTERPRETATION</h3>
+        <p>스케이트보드 문화로 새롭게 해석하다</p>
+        <div class="img-box" onclick="openImageModal('img/campaign_2.webp','REINTERPRETATION')">
+          <img src="img/campaign_2.webp" alt="REINTERPRETATION">
+        </div>
+      </div>
+
+      <div class="story-card">
+        <h3>MOVING</h3>
+        <p>움직임 속에서 가치를 완성하다</p>
+        <div class="img-box" onclick="openImageModal('img/campaign_3.webp','MOVING')">
+          <img src="img/campaign_3.webp" alt="MOVING">
+        </div>
+      </div>
+    </div>
+
+    <h2 class="collection-title" id="collection">COLLECTION</h2>
+    <div class="line"></div>
+
+    <div class="collection-grid">
+      <div class="collection-item" onclick="openModal('단청 컬렉션','전통 단청 문양의 강렬한 색감과 반복 패턴을 스케이트보드 데크에 재해석한 컬렉션입니다.')">
+        <h3>01 단청</h3>
+        <p>전통 단청 문양을 현대적으로 재해석한 화려하고 강렬한 컬렉션</p>
+        <img class="deck-shape" src="img/collect_dancheong.webp" alt="단청 보드">
+      </div>
+
+      <div class="collection-item" onclick="openModal('일월오봉도 컬렉션','해와 달, 다섯 봉우리의 상징성을 고급스럽고 묵직한 무드로 표현한 컬렉션입니다.')">
+        <h3>02 일월오봉도</h3>
+        <p>해와 달, 다섯 봉우리가 담긴 일월오봉도를 모티브로 한 깊이 있는 컬렉션</p>
+        <img class="deck-shape" src="img/collect_ilwol.webp" alt="일월오봉도 보드">
+      </div>
+
+      <div class="collection-item" onclick="openModal('민화 컬렉션','민화 속 호랑이, 도깨비, 인물, 상징 요소를 현대적인 보드 그래픽으로 확장한 컬렉션입니다.')">
+        <h3>03 민화</h3>
+        <p>민화 속 다양한 이야기와 생동감을 담아낸 3가지 테마 컬렉션</p>
+        <img class="deck-shape" src="img/collect_minhwa.webp" alt="민화 보드">
+      </div>
+    </div>
+
+    <div class="collection-shop-link">
+      <a href="shop_collection.html?tab=collection">SHOP COLLECTION <span aria-hidden="true">→</span></a>
+    </div>
+  </section>
+</main>
+
+<footer class="pm-site-footer">
+  <div class="pm-footer-inner">
+    <div class="pm-footer-produced">
+      <img src="img/team_logo.webp" alt="FIVE:PM">
+      <div class="pm-footer-credit">
+        <p>Designed &amp; Produced by</p>
+        <small>포트폴리오용으로 제작된 사이트입니다.</small>
+      </div>
+    </div>
+    <div class="pm-footer-copy">
+      <p>&copy; 2026 PLAY MOVING All rights reserved.</p>
+    </div>
+  </div>
+</footer>
+
+<div class="modal" id="modal">
+  <div class="modal-content">
+    <div class="close" onclick="closeModal()">×</div>
+    <h3 id="modalTitle"></h3>
+    <p id="modalText"></p>
+  </div>
+</div>
+
+<script>
+function scrollToCollection(){
+  document.querySelector("#collection").scrollIntoView({behavior:"smooth"});
+}
+
+function openModal(title,text){
+  const content = document.querySelector(".modal-content");
+  content.classList.remove("image-modal");
+  content.innerHTML = '<div class="close" onclick="closeModal()">×</div><h3 id="modalTitle"></h3><p id="modalText"></p>';
+  document.querySelector("#modalTitle").innerText = title;
+  document.querySelector("#modalText").innerText = text;
+  document.querySelector("#modal").classList.add("active");
+}
+
+function openImageModal(src, alt){
+  const content = document.querySelector(".modal-content");
+  content.classList.add("image-modal");
+  content.innerHTML = `<div class="close" onclick="closeModal()">×</div><img src="${src}" alt="${alt}">`;
+  document.querySelector("#modal").classList.add("active");
+}
+
+function closeModal(){
+  document.querySelector("#modal").classList.remove("active");
+}
+
+window.addEventListener("click", e=>{
+  if(e.target.id === "modal" || e.target.matches(".image-modal img")) closeModal();
+});
+
+const reveals = document.querySelectorAll(".reveal");
+
+window.addEventListener("scroll",()=>{
+  reveals.forEach(el=>{
+    const top = el.getBoundingClientRect().top;
+    if(top < window.innerHeight - 120){
+      el.classList.add("show");
+    }
+  });
+});
+</script>
+
+<script src="js/common.js?v=mobile-header-visible-1"></script>
+</body>
+</html>

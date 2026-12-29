@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>PLAY MOVING | SHOP CUSTOM</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Pretendard:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="icon" type="image/png" href="img/favi1.png">
+  <link rel="apple-touch-icon" href="img/favi1.png?v=1">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#fff;color:#111;font-family:"Pretendard",sans-serif}
+a{text-decoration:none;color:inherit}
+button{font:inherit;background:none;border:0;cursor:pointer}
+.wrap{width:min(1720px,90vw);margin:0 auto}
+
+/* ?? Hero ?? */
+.shop-main-hero{position:relative;min-height:calc(100vh + 220px);margin-top:-100px;overflow:visible;background:#111}
+.shop-main-hero .hero-bg{position:absolute;inset:0;z-index:0}
+.shop-main-hero .hero-bg img{width:100%;height:100%;object-fit:cover;object-position:center;filter:saturate(.96) contrast(1.02)}
+.shop-main-hero .hero-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(255,255,255,.94) 0%,rgba(255,255,255,.62) 34%,rgba(255,255,255,.12) 70%,rgba(255,255,255,.28) 100%),linear-gradient(0deg,rgba(0,0,0,.36),rgba(0,0,0,0) 44%)}
+.hero-tabs{position:absolute;top:100px;left:0;right:0;z-index:5;border:0;background:transparent}
+.shop-tabs-inner{width:min(1720px,90vw);height:64px;margin:0 auto;display:flex;align-items:center;gap:10px}
+.shop-tab{height:38px;padding:0 18px;border:1px solid rgba(255,255,255,.34);display:inline-flex;align-items:center;justify-content:center;color:#fff;background:rgba(0,0,0,.18);font-size:12px;font-weight:800;letter-spacing:.08em;backdrop-filter:blur(8px)}
+.shop-tab.is-active,.shop-tab:hover{background:#fff;color:#111;border-color:#fff}
+.shop-main-hero .hero-inner{position:relative;z-index:2;width:min(1720px,90vw);min-height:calc(100vh + 220px);margin:0 auto;padding:clamp(150px,14vh,200px) 0 clamp(210px,22vh,280px);display:flex;flex-direction:column;justify-content:flex-end}
+.shop-main-hero h1{margin:0 0 24px;color:#111;font-size:clamp(70px,9.8vw,150px);line-height:.82;letter-spacing:-.08em;font-weight:950;text-shadow:0 1px 0 rgba(255,255,255,.38)}
+.shop-main-hero p{margin:0;max-width:520px;color:#333;font-size:17px;line-height:1.75;font-weight:700;word-break:keep-all}
+
+/* ?? Builder Layout ?? */
+.custom-section{padding:72px 0 120px}
+.builder-wrap{width:min(1380px,90vw);margin:0 auto;display:grid;grid-template-columns:420px 1fr;gap:64px;align-items:start}
+
+/* ?? Board Viewer (left sticky) ?? */
+.board-viewer{position:sticky;top:110px;background:#ffffff;border:1px solid #eaeaea;border-radius:20px;overflow:hidden;min-height:600px;display:flex;flex-direction:column;align-items:center;padding:40px 28px 28px;gap:16px;box-shadow:0 10px 40px rgba(0,0,0,0.03)}
+.viewer-glow{position:absolute;inset:0;pointer-events:none;transition:background 1.2s ease;opacity:0.6}
+.viewer-label{position:relative;z-index:2;font-size:10px;font-weight:900;letter-spacing:.26em;color:#999999;align-self:flex-start}
+.viewer-stage{position:relative;z-index:2;flex:1;width:100%;display:flex;align-items:center;justify-content:center;min-height:400px}
+.viewer-name{position:relative;z-index:2;color:#111111;font-size:13px;font-weight:900;letter-spacing:.1em;text-align:center;margin:0}
+
+/* Configurator Preview & Summary */
+.custom-board-preview{
+  position:relative;
+  width:100%;
+  aspect-ratio:16/9;
+  --deck-width:104%;
+  --wheel-width:38%;
+  --wheel-x:50%;
+  --wheel-y:49%;
+}
+.board-layer{
+  position:absolute;
+  pointer-events:none;
+}
+.deck-layer{
+  left:50%;
+  top:50%;
+  width:var(--deck-width);
+  height:auto;
+  object-fit:contain;
+  transform:translate(-50%,-50%);
+  z-index:1;
+}
+.wheel-layer{
+  left:var(--wheel-x);
+  top:var(--wheel-y);
+  width:var(--wheel-width);
+  height:auto;
+  object-fit:contain;
+  transform:translate(-50%,-50%);
+  transform-origin:center;
+  z-index:2;
+}
+.custom-summary {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  margin-top: 12px;
+  padding-top: 16px;
+  border-top: 1px solid #eaeaea;
+  color: #666666;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  text-align: left;
+}
+.custom-summary div {
+  display: flex;
+  justify-content: space-between;
+}
+.custom-summary span {
+  color: #111111;
+  font-weight: 800;
+}
+
+/* ?? Right Panel ?? */
+.builder-right{display:flex;flex-direction:column}
+.builder-header{padding-bottom:36px;border-bottom:1px solid #eee;margin-bottom:36px}
+.builder-header h2{margin:0 0 10px;font-size:44px;letter-spacing:-.06em;line-height:1;font-weight:900;white-space:nowrap}
+.builder-header p{margin:0 0 24px;color:#666;font-size:15px;line-height:1.75;word-break:keep-all}
+.builder-price{font-size:28px;font-weight:900;letter-spacing:-.03em}
+.builder-price small{font-size:13px;font-weight:600;color:#888;letter-spacing:0;margin-left:8px}
+
+/* ?? Option Block ?? */
+.option-block{padding-bottom:36px;margin-bottom:36px;border-bottom:1px solid #eee}
+.option-block:last-of-type{border-bottom:0}
+.option-head{display:flex;align-items:center;gap:12px;margin-bottom:8px}
+.option-num{font-size:11px;font-weight:900;color:#bbb;letter-spacing:.12em}
+.option-head h3{margin:0;font-size:15px;font-weight:900;letter-spacing:.06em}
+.option-desc{margin:0 0 14px;color:#555;font-size:13px;line-height:1.6;word-break:keep-all}
+
+/* ?? Deck Grid ?? */
+.deck-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.deck-card{border:1.5px solid #e8e8e8;border-radius:14px;overflow:hidden;cursor:pointer;transition:border-color .25s ease,transform .25s ease,box-shadow .25s ease;background:#fff;text-align:left;padding:0;display:flex;flex-direction:column;min-height:0}
+.deck-card:hover{border-color:#bbbbbb;transform:translateY(-4px);box-shadow:0 12px 30px rgba(0,0,0,.06)}
+.deck-card.is-active{border-color:#111111;box-shadow:0 0 0 1px #111111,0 12px 30px rgba(0,0,0,.08)}
+.deck-thumb{height:118px;background:#f5f5f3;display:flex;align-items:center;justify-content:center;overflow:hidden;position:relative}
+.deck-thumb img{width:100%;height:100%;object-fit:contain;padding:10px;transition:transform .35s ease;display:block}
+.deck-thumb img.wheel-thumb-img{
+  width:76%;
+  height:76%;
+  padding:0;
+  transform:translate(var(--wheel-thumb-x, 0), var(--wheel-thumb-y, 0)) scale(var(--wheel-thumb-scale-x, 1), var(--wheel-thumb-scale-y, 1));
+}
+.deck-card:hover .deck-thumb img{transform:scale(1.06)}
+.deck-card:hover .deck-thumb img.wheel-thumb-img{
+  transform:translate(var(--wheel-thumb-x, 0), var(--wheel-thumb-y, 0)) scale(calc(var(--wheel-thumb-scale-x, 1) * 1.06), calc(var(--wheel-thumb-scale-y, 1) * 1.06));
+}
+.deck-check{position:absolute;top:8px;right:8px;width:22px;height:22px;border-radius:50%;background:#111111;display:none;align-items:center;justify-content:center;z-index:5}
+.deck-check::after{content:"";width:10px;height:8px;background:url("data:image/svg+xml,%3Csvg viewBox='0 0 10 8' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M1 4l3 3 5-6' stroke='%23fff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat}
+.deck-card.is-active .deck-check{display:flex}
+.deck-info{padding:10px 12px;border-top:1px solid #f2f2f0;display:flex;flex-direction:column;justify-content:flex-start;gap:4px;min-height:86px}
+.deck-info b{font-size:12px;font-weight:800;letter-spacing:.04em;display:block;color:#111111}
+.deck-info span{font-size:11px;color:#888888;font-weight:500;line-height:1.3;word-break:keep-all}
+.deck-info .card-price{font-size:11px;font-weight:700;color:#111111;margin-top:2px}
+
+/* ?? Price Breakdown ?? */
+.builder-price-container {
+  background: #fdfdfc;
+  border: 1px solid #f0f0ed;
+  border-radius: 14px;
+  padding: 20px 24px;
+  margin-top: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.price-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 13px;
+  font-weight: 600;
+  color: #666;
+}
+.price-row.total {
+  font-size: 18px;
+  font-weight: 900;
+  color: #111;
+  letter-spacing: -0.02em;
+}
+.price-val {
+  color: #111;
+}
+.price-divider {
+  height: 1px;
+  background: #f0f0ed;
+  margin: 4px 0;
+}
+
+/* ?? Footer Actions ?? */
+.builder-footer{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding-top:4px}
+.btn-cart{height:54px;border:1.5px solid #111;background:#fff;color:#111;font-weight:800;font-size:14px;border-radius:10px;cursor:pointer;transition:background .2s}
+.btn-cart:hover{background:#f5f5f3}
+.btn-buy{height:54px;border:0;background:#111;color:#fff;font-weight:800;font-size:14px;border-radius:10px;cursor:pointer;transition:background .2s}
+.btn-buy:hover{background:#333}
+
+/* ?? Toast ?? */
+.toast{position:fixed;right:28px;bottom:28px;background:#111;color:#fff;padding:16px 24px;border-radius:999px;font-weight:800;font-size:13px;opacity:0;transform:translateY(12px);transition:.28s;z-index:30}
+.toast.show{opacity:1;transform:translateY(0)}
+
+/* ?? Responsive ?? */
+@media(max-width:1100px){
+  .builder-wrap{grid-template-columns:1fr}
+  .board-viewer{position:static;min-height:420px;border-radius:16px}
+  .viewer-img{max-height:320px}
+  .deck-grid{grid-template-columns:repeat(4,1fr)}
+}
+@media(max-width:720px){
+  .builder-wrap{width:92vw}
+  .builder-header h2{font-size:34px}
+  .deck-grid{grid-template-columns:repeat(3,1fr)}
+  .builder-footer{grid-template-columns:1fr}
+}
+@media(max-width:980px){
+  .shop-main-hero{min-height:720px;margin-top:0}
+  .shop-main-hero .hero-inner{min-height:720px;padding-top:130px}
+  .hero-tabs{top:0}
+}
+.shop-wrap{width:min(1720px,90vw);margin:0 auto}
+.shop-benefits{margin-top:0;border-top:1px solid #e6e6e6;border-bottom:1px solid #e6e6e6;padding:56px 0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;background:#fff}
+.benefit{display:grid;grid-template-columns:76px minmax(0,1fr);align-items:center;gap:20px;padding:0 26px}
+.benefit b{font-size:14px;font-weight:900}
+.benefit p{margin:8px 0 0;color:#555;font-size:13px;line-height:1.7}
+.benefit-icon img{width:54px;height:54px;object-fit:contain;display:block}
+</style>
+<link rel="stylesheet" href="css/common.css?v=cleanup-1">
+<link rel="stylesheet" href="css/shop-mood.css?v=shop-subnav-header-1">
+</head>
+<body class="shop-mood-page shop-custom-page">
+<header class="pm-site-header">
+  <div class="header-inner">
+  <a class="pm-site-logo" href="index.html#video" aria-label="PLAY MOVING home">
+  </a>
+  <nav class="pm-site-nav" aria-label="Main menu">
+    <a href="campaign.html">LOOKBOOK</a>
+    <a href="shop_collection.html">SHOP</a>
+    <a href="about.html">ABOUT</a>
+  </nav>
+  <a class="pm-cart-link" href="cart.html" aria-label="Go to cart">
+    <img src="img/shopping.webp" alt="">
+  </a>
+  <button class="mobile-menu-toggle" type="button" aria-label="Open menu" aria-expanded="false">
+    <img src="img/closemenu.webp" alt="">
+  </button>
+  </div>
+</header>
+
+<section class="shop-main-hero">
+  <div class="hero-bg"><img src="img/shop_custom_main.webp" alt=""></div>
+  <nav class="shop-tabs hero-tabs" aria-label="Shop category">
+    <div class="shop-tabs-inner">
+      <a class="shop-tab" href="shop_collection.html">COLLECTION</a>
+      <a class="shop-tab is-active" href="shop_custom.html">CUSTOM</a>
+      <a class="shop-tab" href="shop_goods.html">ESSENTIALS</a>
+    </div>
+  </nav>
+  <div class="hero-inner">
+    <h1>BUILD YOUR<br>BOARD.</h1>
+    <p>데크 디자인과 휠 그래픽을 직접 선택해<br>PLAY MOVING만의 커스텀 보드를 완성하세요.</p>
+  </div>
+</section>
+
+<main class="custom-section">
+  <div class="builder-wrap">
+
+    <!-- 왼쪽: 보드 프리뷰 -->
+    <div class="board-viewer">
+      <div class="viewer-glow" id="viewerGlow"></div>
+      <span class="viewer-label">LIVE PREVIEW</span>
+      <div class="viewer-stage" id="viewerStage">
+        <div class="custom-board-preview">
+          <img src="img/preview_wheel_1sun_basic.webp" class="board-layer wheel-layer" id="wheelLayer" alt="Wheel Layer">
+          <img src="img/deck_d1.webp" class="board-layer deck-layer" id="deckLayer" alt="Deck Layer">
+        </div>
+      </div>
+      <p class="viewer-name" id="viewerName">BASE BOARD</p>
+      <div class="custom-summary" id="customSummary">
+        <div>DECK : <span id="summaryDeck">기본</span></div>
+        <div>WHEEL : <span id="summaryWheel">기본</span></div>
+      </div>
+    </div>
+
+    <!-- 오른쪽: 옵션 패널 -->
+    <div class="builder-right">
+
+      <div class="builder-header">
+        <h2>나만의 보드 만들기</h2>
+        <p>일월오봉도, 단청, 호랑이 계열 데크와 휠 그래픽을 조합해<br>나만의 PLAY MOVING 커스텀 보드를 완성하세요.</p>
+        <div class="builder-price-container">
+          <div class="price-row">
+            <span>기본 구성 가격 (Base Price)</span>
+            <span>KRW 198,000</span>
+          </div>
+          <div class="price-row">
+            <span>선택 옵션 추가금 (Options)</span>
+            <span id="extraPriceDisplay">+ KRW 0</span>
+          </div>
+          <div class="price-divider"></div>
+          <div class="price-row total">
+            <span>최종 합계 금액 (Total)</span>
+            <span class="price-val" id="totalPriceDisplay">KRW 198,000</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="option-block">
+        <div class="option-head">
+          <span class="option-num">01</span>
+          <h3>DECK DESIGN</h3>
+        </div>
+        <p class="option-desc">보드 전체에 적용되는 아트워크를 선택합니다. 베이직, 그래피티, 자개 무드까지 확장되었습니다.</p>
+        <div class="deck-grid" id="deckOptions"></div>
+      </div>
+
+      <div class="option-block">
+        <div class="option-head">
+          <span class="option-num">02</span>
+          <h3>WHEEL GRAPHIC</h3>
+        </div>
+        <p class="option-desc">4개의 휠에 적용할 그래픽을 선택합니다. 단청 컬러 휠과 호랑이 자개 휠이 추가되었습니다.</p>
+        <div class="deck-grid" id="wheelOptions"></div>
+      </div>
+
+      <div class="builder-footer">
+        <button class="btn-cart" onclick="addCart()">장바구니 담기</button>
+        <button class="btn-buy" onclick="buyNow()">바로 구매하기</button>
+      </div>
+
+    </div>
+  </div>
+</main>
+
+<section class="shop-wrap shop-benefits">
+  <div class="benefit"><div class="benefit-icon" aria-hidden="true"><img src="img/icon_shop_freeshipping.webp" alt=""></div><div><b>FREE SHIPPING</b><p>10만원 이상 구매 시<br>무료 배송</p></div></div>
+  <div class="benefit"><div class="benefit-icon" aria-hidden="true"><img src="img/icon_shop_return.webp" alt=""></div><div><b>EASY RETURNS</b><p>상품 수령 후 7일 이내<br>교환/반품 가능</p></div></div>
+  <div class="benefit"><div class="benefit-icon" aria-hidden="true"><img src="img/icon_shop_secure.webp" alt=""></div><div><b>SECURE PAYMENT</b><p>안전하고 다양한<br>결제 수단 지원</p></div></div>
+  <div class="benefit"><div class="benefit-icon" aria-hidden="true"><img src="img/icon_shop_service.webp" alt=""></div><div><b>CUSTOMER SERVICE</b><p>궁금한 점은 언제든<br>문의해주세요</p></div></div>
+</section>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const deckData = [
+  { key: 'basic', name: 'BASE', ko: '기본 데크', img: 'img/deck_d1.webp', layerImg: 'img/deck_d1.webp', price: 0, desc: '컬러풀한 전통 그래픽 베이스 데크', color: '#2f6fb4' },
+  { key: 'dancheong', name: 'DANCHEONG', ko: '단청 데크', img: 'img/deck_d2.webp', layerImg: 'img/deck_d2.webp', price: 15000, desc: '전통 구름 문양을 스트리트 무드로 담은 데크', color: '#143d50' },
+  { key: 'ilwol', name: 'ILWOL', ko: '일월오봉도 데크', img: 'img/deck_d4.webp', layerImg: 'img/deck_d4.webp', price: 25000, desc: '푸른 배경과 학 모티프가 어우러진 데크', color: '#0b416a' },
+  { key: 'dokkebi', name: 'DOKKAEBI', ko: '도깨비 데크', img: 'img/deck_bokkebi.webp', layerImg: 'img/deck_bokkebi.webp', price: 20000, desc: '한국 설화 속 도깨비를 산수화 무드로 담은 데크', color: '#6b5632' },
+  { key: 'horangi', name: 'TIGER', ko: '호랑이 데크', img: 'img/deck_d3.webp', layerImg: 'img/deck_d3.webp', price: 20000, desc: '민화 속 호랑이 패턴을 반복 배치한 데크', color: '#27315f' },
+  { key: 'gisaeng', name: 'GISAENG', ko: '기생 데크', img: 'img/deck_giseang.webp', layerImg: 'img/deck_giseang.webp', price: 25000, desc: '전통 인물화 기생 문양을 담은 데크', color: '#7e4232' },
+  { key: 'ilwol-graffiti', name: 'ILWOL GRAFFITI', ko: '일월오봉도 그래피티 데크', img: 'img/custom_deck_1sun_graffiti.webp', layerImg: 'img/custom_deck_1sun_graffiti.webp', price: 30000, desc: '일월오봉도의 상징을 스트리트 그래피티 질감으로 재해석한 데크', color: '#1f8ca7' },
+  { key: 'ilwol-nacre-deck', name: 'ILWOL NACRE', ko: '일월오봉도 자개 데크', img: 'img/custom_deck_1sun_nacre.webp', layerImg: 'img/custom_deck_1sun_nacre.webp', price: 35000, desc: '자개 표면의 은은한 반사감과 일월오봉도 구성을 결합한 프리미엄 데크', color: '#cfd9d7' },
+  { key: 'dancheong-nacre-flower', name: 'DANCHEONG NACRE', ko: '단청 자개 플라워 데크', img: 'img/custom_deck_dancheong_nacre_flower.webp', layerImg: 'img/custom_deck_dancheong_nacre_flower.webp', price: 32000, desc: '목재 질감 위에 단청식 꽃문양과 자개 장식을 올린 데크', color: '#d6b98a' },
+  { key: 'tiger-basic-new', name: 'TIGER BASIC', ko: '호랑이 베이직 데크', img: 'img/custom_deck_tiger_basic.webp', layerImg: 'img/custom_deck_tiger_basic.webp', price: 28000, desc: '민화 호랑이와 청색 모란을 중심으로 구성한 시그니처 데크', color: '#88c4c5' },
+  { key: 'tiger-graffiti-new', name: 'TIGER GRAFFITI', ko: '호랑이 그래피티 데크', img: 'img/custom_deck_tiger_graffiti.webp', layerImg: 'img/custom_deck_tiger_graffiti.webp', price: 33000, desc: '민화 호랑이에 과감한 그래피티 스프레이와 먹선 질감을 더한 데크', color: '#c94c7a' }
+];
+
+const wheelData = [
+  { key: 'basic', name: 'BASIC', ko: '기본 휠', img: 'img/wheel_1sun_basic.webp', previewImg: 'img/preview_wheel_1sun_basic.webp', price: 0, desc: '일월오봉도 베이직 그래픽 휠' },
+  { key: 'ilwol-nacre', name: 'ILWOL NACRE', ko: '일월오봉도 자개 휠', img: 'img/wheel_1sun_nacer.webp', previewImg: 'img/preview_wheel_1sun_nacer.webp', price: 9000, desc: '자개 무드 일월오봉도 그래픽 휠' },
+  { key: 'dokkebi', name: 'DOKKAEBI', ko: '도깨비 휠', img: 'img/wheel_dokkebi.webp', previewImg: 'img/preview_wheel_dokkebi.webp', price: 7000, desc: '도깨비 그래픽 휠' },
+  { key: 'horangi', name: 'TIGER', ko: '호랑이 휠', img: 'img/wheel_tiger.webp', previewImg: 'img/preview_wheel_tiger.webp', price: 7000, desc: '호랑이 그래픽 휠' },
+  { key: 'tiger-graffiti', name: 'TIGER GRAFFITI', ko: '호랑이 그래피티 휠', img: 'img/wheel_tiger_graffiti.webp', previewImg: 'img/preview_wheel_tiger_graffiti.webp', price: 9000, desc: '호랑이 그래피티 그래픽 휠' },
+  { key: 'tiger-nacre', name: 'TIGER NACRE', ko: '호랑이 자개 휠', img: 'img/wheel_tiger_nacre.webp', previewImg: 'img/preview_wheel_tiger_nacre.webp', price: 9000, desc: '자개 무드 호랑이 그래픽 휠' },
+  { key: 'dancheong-art-wheel', name: 'DANCHEONG ART', ko: '단청 까치 그래픽 휠', img: 'img/custom_wheel_dancheong_art.webp', previewImg: 'img/custom_wheel_dancheong_art.webp', price: 10000, desc: '노란 단청 컬러와 까치 일러스트가 들어간 그래픽 휠', fitX: 1.12, fitYScale: 1.12, previewWidth: '48%' },
+  { key: 'plain-white-wheel', name: 'PURE WHITE', ko: '화이트 휠', img: 'img/custom_wheel_white.webp', previewImg: 'img/custom_wheel_white.webp', price: 5000, desc: '어떤 데크에도 잘 어울리는 깨끗한 화이트 휠', fitX: 1.12, fitYScale: 1.12, previewWidth: '48%' },
+  { key: 'plain-yellow-wheel', name: 'HERITAGE YELLOW', ko: '옐로우 휠', img: 'img/custom_wheel_yellow.webp', previewImg: 'img/custom_wheel_yellow.webp', price: 5000, desc: '단청과 일월오봉도 계열에 잘 맞는 선명한 노랑 휠', fitX: 1.12, fitYScale: 1.12, previewWidth: '48%' },
+  { key: 'plain-black-wheel', name: 'INK BLACK', ko: '블랙 휠', img: 'img/custom_wheel_black.webp', previewImg: 'img/custom_wheel_black.webp', price: 5000, desc: '먹색처럼 차분하고 강한 인상을 주는 블랙 휠', fitX: 1.12, fitYScale: 1.12, previewWidth: '48%' },
+  { key: 'plain-blue-wheel', name: 'DANCHEONG BLUE', ko: '블루 휠', img: 'img/custom_wheel_blue.webp', previewImg: 'img/custom_wheel_blue.webp', price: 5000, desc: '청색 단청 포인트를 살린 블루 컬러 휠', fitX: 1.12, fitYScale: 1.12, previewWidth: '48%' },
+  { key: 'plain-red-wheel', name: 'DANCHEONG RED', ko: '레드 휠', img: 'img/custom_wheel_red.webp', previewImg: 'img/custom_wheel_red.webp', price: 5000, desc: '강렬한 전통 적색을 담은 레드 컬러 휠', fitX: 1.12, fitYScale: 1.12, previewWidth: '48%' },
+  { key: 'tiger-nacre-new', name: 'TIGER NACRE PLUS', ko: '호랑이 자개 프리미엄 휠', img: 'img/custom_wheel_tiger_nacre.webp', previewImg: 'img/custom_wheel_tiger_nacre.webp', price: 12000, desc: '호랑이와 꽃문양을 고광택 자개 무드로 감싼 프리미엄 휠', fitX: 1.12, fitYScale: 1.12, previewWidth: '48%' }
+];
+
+let activeDeck = deckData[0];
+let activeWheel = wheelData[0];
+
+const BASE_PRICE = 198000;
+
+function makeDeckCards() {
+  document.getElementById('deckOptions').innerHTML = deckData.map((d) => `
+    <button class="deck-card${d.key === activeDeck.key ? ' is-active' : ''}" data-key="${d.key}" onclick="selectDeck('${d.key}')">
+      <div class="deck-thumb">
+        <div class="deck-check"></div>
+        <img src="${d.img}" alt="${d.ko}" onerror="this.src='img/board1.webp'">
+      </div>
+      <div class="deck-info">
+        <b>${d.ko}</b>
+        <span>${d.desc}</span>
+        <span class="card-price">${d.price > 0 ? `+ KRW ${d.price.toLocaleString('ko-KR')}` : '기본'}</span>
+      </div>
+    </button>`).join('');
+}
+
+function makeWheelCards() {
+  document.getElementById('wheelOptions').innerHTML = wheelData.map((w) => `
+    <button class="deck-card${w.key === activeWheel.key ? ' is-active' : ''}" data-key="${w.key}" onclick="selectWheel('${w.key}')">
+      <div class="deck-thumb">
+        <div class="deck-check"></div>
+        <img class="wheel-thumb-img" src="${w.img}" alt="${w.ko}" style="--wheel-thumb-scale-x:${w.fitX || 1};--wheel-thumb-scale-y:${w.fitYScale || 1};--wheel-thumb-y:${w.offsetY || '0'}" onerror="this.src='img/wheel_1sun_basic.webp'">
+      </div>
+      <div class="deck-info">
+        <b>${w.ko}</b>
+        <span>${w.desc}</span>
+        <span class="card-price">${w.price > 0 ? `+ KRW ${w.price.toLocaleString('ko-KR')}` : '기본'}</span>
+      </div>
+    </button>`).join('');
+}
+
+function animateLayer(layerId) {
+  const layer = document.getElementById(layerId);
+  if (!layer) return;
+  layer.style.transition = 'none';
+  layer.style.opacity = '0';
+  void layer.offsetHeight; // Force reflow
+  layer.style.transition = 'opacity 300ms ease';
+  layer.style.opacity = '1';
+}
+
+function selectDeck(key) {
+  activeDeck = deckData.find(d => d.key === key) || deckData[0];
+  document.querySelectorAll('#deckOptions .deck-card').forEach(c =>
+    c.classList.toggle('is-active', c.dataset.key === key)
+  );
+  
+  const layer = document.getElementById('deckLayer');
+  if (layer) {
+    layer.src = activeDeck.layerImg || 'img/board1.webp';
+    animateLayer('deckLayer');
+  }
+  
+  updateSummaryAndPrice();
+}
+
+function selectWheel(key) {
+  activeWheel = wheelData.find(w => w.key === key) || wheelData[0];
+  document.querySelectorAll('#wheelOptions .deck-card').forEach(c =>
+    c.classList.toggle('is-active', c.dataset.key === key)
+  );
+  
+  const layer = document.getElementById('wheelLayer');
+  const preview = document.querySelector('.custom-board-preview');
+  if (layer) {
+    layer.src = activeWheel.previewImg || activeWheel.img || 'img/preview_wheel_1sun_basic.webp';
+
+    // custom_wheel_* 계열 이미지는 PNG 내부 여백이 커서 기본 휠보다 작게 보입니다.
+    // 각 휠 데이터의 previewWidth 값을 custom visual의 실제 표시 크기에 반영합니다.
+    if (preview) {
+      preview.style.setProperty('--wheel-width', activeWheel.previewWidth || '38%');
+      preview.style.setProperty('--wheel-x', activeWheel.previewX || '50%');
+      preview.style.setProperty('--wheel-y', activeWheel.previewY || '49%');
+    }
+
+    animateLayer('wheelLayer');
+  }
+  
+  updateSummaryAndPrice();
+}
+
+function updateSummaryAndPrice() {
+  const glow = document.getElementById('viewerGlow');
+  const name = document.getElementById('viewerName');
+  const summaryDeck = document.getElementById('summaryDeck');
+  const summaryWheel = document.getElementById('summaryWheel');
+  
+  const extraPriceDisplay = document.getElementById('extraPriceDisplay');
+  const totalPriceDisplay = document.getElementById('totalPriceDisplay');
+
+  // Update text summary
+  if (summaryDeck) summaryDeck.textContent = activeDeck.ko;
+  if (summaryWheel) summaryWheel.textContent = activeWheel.ko;
+  
+  if (name) name.textContent = `${activeDeck.name} CUSTOM BOARD`;
+  if (glow) {
+    glow.style.background = `radial-gradient(ellipse 80% 65% at 50% 48%, ${activeDeck.color}15, transparent 70%)`;
+  }
+
+  // Calculate prices
+  const extraPrice = activeDeck.price + activeWheel.price;
+  const totalPrice = BASE_PRICE + extraPrice;
+
+  if (extraPriceDisplay) {
+    extraPriceDisplay.textContent = `+ KRW ${extraPrice.toLocaleString('ko-KR')}`;
+  }
+  if (totalPriceDisplay) {
+    totalPriceDisplay.textContent = `KRW ${totalPrice.toLocaleString('ko-KR')}`;
+  }
+}
+
+// Initial build
+makeDeckCards();
+makeWheelCards();
+const initialPreview = document.querySelector('.custom-board-preview');
+if (initialPreview) {
+  initialPreview.style.setProperty('--wheel-width', activeWheel.previewWidth || '38%');
+}
+updateSummaryAndPrice();
+
+const CART_KEY = 'pmCartItems';
+function readCart() { try { return JSON.parse(localStorage.getItem(CART_KEY)) || []; } catch { return []; } }
+function writeCart(items) { localStorage.setItem(CART_KEY, JSON.stringify(items)); }
+
+function getCustomItem() {
+  const totalPrice = BASE_PRICE + activeDeck.price + activeWheel.price;
+  return {
+    id: `custom-${activeDeck.key}-${activeWheel.key}`,
+    title: '나만의 커스텀 보드',
+    cat: 'CUSTOM',
+    opt: `데크: ${activeDeck.ko} / 휠: ${activeWheel.ko}`,
+    price: totalPrice,
+    qty: 1,
+    type: 'deck',
+    activeDeck: activeDeck.key,
+    activeWheel: activeWheel.key,
+    deckImage: activeDeck.layerImg || activeDeck.img || 'img/skateboard_preview.webp',
+    wheelImage: activeWheel.previewImg || activeWheel.img || 'img/preview_wheel_1sun_basic.webp'
+  };
+}
+
+function saveCartItem(item) {
+  const cart = readCart();
+  const found = cart.find(c => c.id === item.id);
+  if (found) {
+    const qty = found.qty + 1;
+    Object.assign(found, item, { qty });
+  } else {
+    cart.push(item);
+  }
+  writeCart(cart);
+}
+
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 1400);
+}
+
+function addCart() {
+  saveCartItem(getCustomItem());
+  showToast('커스텀 보드가 장바구니에 담겼습니다.');
+  setTimeout(() => location.href = 'cart.html', 650);
+}
+
+function buyNow() {
+  saveCartItem(getCustomItem());
+  showToast('결제 페이지로 이동합니다.');
+  setTimeout(() => location.href = 'checkout.html', 500);
+}
+</script>
+
+<footer class="pm-site-footer">
+  <div class="pm-footer-inner">
+    <div class="pm-footer-produced">
+      <img src="img/team_logo.webp" alt="FIVE:PM">
+      <div class="pm-footer-credit">
+        <p>Designed &amp; Produced by</p>
+        <small>포트폴리오용으로 제작된 사이트입니다.</small>
+      </div>
+    </div>
+    <div class="pm-footer-copy">
+      <p>&copy; 2026 PLAY MOVING All rights reserved.</p>
+    </div>
+  </div>
+</footer>
+<script src="js/common.js?v=mobile-header-visible-1"></script>
+</body>
+</html>
+
+
+
+
+

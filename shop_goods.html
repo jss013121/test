@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PLAY MOVING | SHOP GOODS</title>
+  <link rel="stylesheet" href="css/common.css?v=cleanup-1">
+  <link rel="stylesheet" href="css/shop-goods.css?v=mobile-essentials-fit-1">
+  <link rel="stylesheet" href="css/shop-mood.css?v=mobile-essentials-fit-1">
+  <link rel="icon" type="image/png" href="img/favi1.png">
+  <link rel="apple-touch-icon" href="img/favi1.png?v=1">
+</head>
+<body class="shop-mood-page shop-essentials-page shop-goods-grid-page">
+<header class="pm-site-header">
+  <div class="header-inner">
+  <a class="pm-site-logo" href="index.html#video" aria-label="PLAY MOVING home">
+  </a>
+  <nav class="pm-site-nav" aria-label="Main menu">
+    <a href="campaign.html">LOOKBOOK</a>
+    <a href="shop_collection.html">SHOP</a>
+    <a href="about.html">ABOUT</a>
+  </nav>
+  <a class="pm-cart-link" href="cart.html" aria-label="Go to cart">
+    <img src="img/shopping.webp" alt="">
+  </a>
+  <button class="mobile-menu-toggle" type="button" aria-label="Open menu" aria-expanded="false">
+    <img src="img/closemenu.webp" alt="">
+  </button>
+  </div>
+</header>
+
+<section class="shop-main-hero">
+  <div class="hero-bg"><img src="img/shop_essential_main.webp" alt=""></div>
+  <nav class="shop-tabs hero-tabs" aria-label="Shop category">
+    <div class="shop-tabs-inner">
+      <a class="shop-tab" href="shop_collection.html">COLLECTION</a>
+      <a class="shop-tab" href="shop_custom.html">CUSTOM</a>
+      <a class="shop-tab is-active" href="shop_goods.html">ESSENTIALS</a>
+    </div>
+  </nav>
+  <div class="hero-inner">
+    <h1>ESSENTIALS.</h1>
+    <p>PLAY MOVING의 전통 회화 감성과 스트리트 무드를 일상에서 만나는 키링, 스마트톡, 그립톡, 헬멧, 데크 라인입니다.</p>
+  </div>
+</section>
+
+<main class="shop-goods-shell">
+  <div class="goods-wrap">
+    <div class="goods-toolbar">
+      <div class="goods-heading">
+        <small>PLAY MOVING DAILY GOODS</small>
+        <h2>ESSENTIALS LINE</h2>
+      </div>
+      <div class="goods-filter" id="goodsFilter" aria-label="Essentials filter"></div>
+    </div>
+    <section class="goods-grid" id="products"></section>
+  </div>
+</main>
+
+<section class="shop-wrap shop-benefits">
+  <div class="benefit"><div class="benefit-icon" aria-hidden="true"><img src="img/icon_shop_freeshipping.webp" alt=""></div><div><b>FREE SHIPPING</b><p>10만원 이상 구매 시<br>무료 배송</p></div></div>
+  <div class="benefit"><div class="benefit-icon" aria-hidden="true"><img src="img/icon_shop_return.webp" alt=""></div><div><b>EASY RETURNS</b><p>상품 수령 후 7일 이내<br>교환/반품 가능</p></div></div>
+  <div class="benefit"><div class="benefit-icon" aria-hidden="true"><img src="img/icon_shop_secure.webp" alt=""></div><div><b>SECURE PAYMENT</b><p>안전하고 다양한<br>결제 수단 지원</p></div></div>
+  <div class="benefit"><div class="benefit-icon" aria-hidden="true"><img src="img/icon_shop_service.webp" alt=""></div><div><b>CUSTOMER SERVICE</b><p>궁금한 점은 언제든<br>문의해주세요</p></div></div>
+</section>
+
+<footer class="pm-site-footer">
+  <div class="pm-footer-inner">
+    <div class="pm-footer-produced">
+      <img src="img/team_logo.webp" alt="FIVE:PM">
+      <div class="pm-footer-credit">
+        <p>Designed &amp; Produced by</p>
+        <small>포트폴리오용으로 제작된 사이트입니다.</small>
+      </div>
+    </div>
+    <div class="pm-footer-copy">
+      <p>&copy; 2026 PLAY MOVING All rights reserved.</p>
+    </div>
+  </div>
+</footer>
+
+<div class="toast" id="toast">장바구니에 담겼습니다</div>
+
+<script src="js/goods-data.js"></script>
+<script src="js/utils.js"></script>
+<script src="js/shop-goods.js"></script>
+<script src="js/common.js?v=mobile-header-visible-1"></script>
+</body>
+</html>
+
+
+

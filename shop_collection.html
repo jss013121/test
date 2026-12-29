@@ -1,0 +1,813 @@
+﻿<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PLAY MOVING | Collection Set</title>
+  <link rel="stylesheet" href="css/common.css?v=cleanup-1">
+  <link rel="icon" type="image/png" href="img/favi1.png">
+  <link rel="apple-touch-icon" href="img/favi1.png?v=1">
+  <style>
+    :root{--black:#111;--gray:#666;--line:#e6e6e6;--soft:#f7f7f5;--cream:#fbfaf6}
+    *{box-sizing:border-box}
+    body{margin:0;background:#fff;color:var(--black);font-family:"Pretendard", sans-serif}
+    a{color:inherit;text-decoration:none}
+    button,select{font:inherit}
+    button{cursor:pointer}
+    img{display:block;max-width:100%}
+    .shop-wrap{width:min(1720px,90vw);margin:0 auto}
+    .shop-collection-page{
+      --signature-page-bg:#f2eee6;
+      --signature-card-bg:#faf5ec;
+      --signature-gallery-bg:#f5efe3;
+      --signature-accent:#244f49;
+    }
+    body.theme-signature-dancheong{
+      --signature-page-bg:#f1eadb;
+      --signature-card-bg:#faf3e5;
+      --signature-gallery-bg:#f4ead8;
+      --signature-accent:#1d5160;
+    }
+    body.theme-signature-gisaeng{
+      --signature-page-bg:#f0eadf;
+      --signature-card-bg:#fbf4e9;
+      --signature-gallery-bg:#f2eadf;
+      --signature-accent:#174f4a;
+    }
+    body.theme-signature-tiger{
+      --signature-page-bg:#eee9df;
+      --signature-card-bg:#f7f2e8;
+      --signature-gallery-bg:#efe8dc;
+      --signature-accent:#34312c;
+    }
+    html body .pm-site-header ~ .shop-page,
+    html body .shop-page{margin-top:0!important;padding-top:0!important;position:relative!important}
+    .shop-page{background:linear-gradient(90deg,#f4f0e8 0%,#f9f7f2 18%,#f8f4eb 82%,#eee7da 100%)}
+    .collection-hero{position:relative;width:100%;height:100vh;min-height:720px;overflow:visible;display:block;margin:0;background:#111}
+    .hero-bg{position:absolute;inset:0;z-index:0;background:#efe7d9}
+    .hero-bg img{width:100%;height:100%;object-fit:cover;object-position:center;filter:saturate(.96) contrast(1.02)}
+    .hero-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(255,255,255,.94) 0%,rgba(255,255,255,.62) 34%,rgba(255,255,255,.12) 70%,rgba(255,255,255,.28) 100%),linear-gradient(0deg,rgba(0,0,0,.36),rgba(0,0,0,0) 44%)}
+    .hero-content{position:relative;z-index:2;min-height:100%;height:100%}
+    .hero-inner{width:100%;min-height:100%;height:100%;margin:0 auto;padding:clamp(150px,14vh,200px) clamp(34px,4vw,72px) clamp(160px,20vh,240px);display:flex;flex-direction:column;justify-content:flex-end}
+    .hero-eyebrow{font-size:12px;font-weight:900;letter-spacing:.16em;color:#555;margin-bottom:20px}
+    .hero-title{margin:0;color:#111;font-size:clamp(70px,9.8vw,150px);line-height:.82;letter-spacing:-.08em;font-weight:950;text-shadow:0 1px 0 rgba(255,255,255,.38)}
+    .hero-desc-row{display:flex;align-items:flex-end;justify-content:space-between;gap:40px;margin-top:28px}
+    .hero-desc{max-width:480px;margin:0;color:#333;font-size:15px;line-height:1.8;word-break:keep-all}
+    .hero-slogan{min-width:280px;max-width:360px;padding:24px 26px;border:1px solid rgba(0,0,0,.18);background:rgba(255,255,255,.7);box-shadow:0 18px 60px rgba(0,0,0,.08);backdrop-filter:blur(14px)}
+    .hero-slogan strong{display:block;margin-bottom:12px;color:#111;font-size:20px;line-height:1.1;letter-spacing:-.04em}
+    .hero-slogan span{color:#555;font-size:12px;line-height:1.65;word-break:keep-all}
+    .hero-tabs{position:absolute;top:100px;left:0;right:0;z-index:5;border:0;background:transparent}
+    .shop-tabs-inner{width:100%;height:64px;margin:0 auto;padding:0 clamp(34px,4vw,72px);display:flex;align-items:center;gap:10px}
+    .shop-tab{height:38px;padding:0 18px;border:1px solid rgba(255,255,255,.34);display:inline-flex;align-items:center;justify-content:center;color:#fff;background:rgba(0,0,0,.18);font-size:12px;font-weight:800;letter-spacing:.08em;backdrop-filter:blur(8px)}
+    .shop-tab.is-active,.shop-tab:hover{background:#fff;color:#111;border-color:#fff}
+    .peek-grid-section{position:relative;z-index:6;margin-top:0;padding-bottom:clamp(116px,15vh,180px)}
+    .peek-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(18px,2vw,28px)}
+    .peek-item{position:relative;height:clamp(440px,52vh,640px);padding:0;border:0;border-radius:0;background:var(--signature-gallery-bg);box-shadow:0 30px 90px rgba(0,0,0,.22);display:flex;overflow:hidden;isolation:isolate;cursor:pointer;transition:transform .35s ease,border-radius .35s ease,box-shadow .35s ease}
+    .peek-item:hover{transform:translateY(-8px);border-radius:20px;box-shadow:0 42px 110px rgba(0,0,0,.28)}
+    .peek-thumb{position:absolute;inset:0;z-index:0;background:var(--signature-gallery-bg);overflow:hidden}
+    .peek-thumb img{width:100%;height:100%;display:block;object-fit:contain;object-position:center;transform:scale(1);transition:transform 1.1s cubic-bezier(.16,1,.3,1),filter .7s ease}
+    .peek-item.peek-tiger .peek-thumb img{position:static;width:100%;height:100%;object-fit:contain;object-position:center;transform:scale(1)}
+    .peek-item:hover .peek-thumb img{transform:scale(1.09);filter:saturate(1.06) contrast(1.04)}
+    .peek-item.peek-tiger:hover .peek-thumb img{transform:scale(1.06);filter:saturate(1.06) contrast(1.04)}
+    .peek-item:after{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(0,0,0,.08) 0%,rgba(0,0,0,.03) 34%,rgba(0,0,0,.54) 100%);pointer-events:none;transition:background .35s ease}
+    .peek-item:hover:after{background:linear-gradient(180deg,rgba(0,0,0,.04) 0%,rgba(0,0,0,.02) 34%,rgba(0,0,0,.42) 100%)}
+    .peek-copy{position:relative;z-index:2;width:100%;min-width:0;padding:36px;display:flex;flex-direction:column;justify-content:flex-end;color:#fff}
+    .peek-copy small{width:48px;height:48px;margin-bottom:auto;border:1px solid rgba(255,255,255,.5);border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.12);color:#fff;font-size:12px;font-weight:900;letter-spacing:0;backdrop-filter:blur(10px)}
+    .peek-copy b{display:block;width:max-content;max-width:100%;margin:0 0 10px;padding:0;background:none;color:#fff;font-size:clamp(18px,2vw,34px);line-height:.95;letter-spacing:-.04em;font-weight:950;text-transform:uppercase;text-shadow:0 2px 12px rgba(0,0,0,.7),0 8px 28px rgba(0,0,0,.5)}
+    .peek-copy p{width:max-content;max-width:280px;margin:0 0 20px;padding:0;background:none;color:rgba(255,255,255,.82);font-size:13px;line-height:1.6;font-weight:500;word-break:keep-all;text-shadow:0 1px 8px rgba(0,0,0,.6)}
+    .peek-action{width:100%;min-height:58px;border-top:1px solid rgba(255,255,255,.34);display:flex;align-items:center;justify-content:space-between;color:#fff;font-size:12px;font-weight:950;letter-spacing:.1em}
+    .peek-action span{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:#fff;color:#111;font-size:22px;line-height:1}
+    .section{padding:72px 0 118px;background:#fff}
+    .signature-product-section{padding:72px 0 34px}
+    .section-head{margin-bottom:32px;display:flex;justify-content:space-between;gap:24px;align-items:end}
+    .section-head h2{margin:0;font-size:clamp(30px,4vw,54px);letter-spacing:-.06em}
+    .section-head p{margin:0;max-width:470px;color:#666;font-size:13px;line-height:1.7;word-break:keep-all}
+    .product-grid{display:grid;grid-template-columns:1fr;gap:18px}
+    .product-card{display:grid;grid-template-columns:minmax(320px,min(540px,40%)) minmax(0,1fr);gap:0;height:360px;min-height:0;border:1px solid var(--line);background:#fff;transition:transform .25s ease,box-shadow .25s ease;cursor:pointer;overflow:hidden}
+    .product-card:hover{transform:translateY(-5px);box-shadow:0 20px 44px rgba(0,0,0,.08)}
+    .product-visual{height:360px;min-height:0;border-right:1px solid var(--line);background:#f6f4ee;display:grid;place-items:center;overflow:hidden;position:relative}.collection-product-img{width:100%;height:100%;object-fit:contain;object-position:center}.collection-detail-img{width:100%;height:100%;object-fit:cover;object-position:center}.collection-product-img.product-square{width:100%;height:100%;object-fit:cover;object-position:center}.collection-product-img.product-danchung{width:100%;height:100%;object-fit:contain}.detail-img .collection-detail-img{min-height:520px}.detail-img.small .collection-detail-img{min-height:340px}
+    .product-copy{padding:34px;display:grid;grid-template-columns:minmax(0,1fr) 190px;gap:32px;align-items:center}
+    .tag{width:fit-content;border:1px solid #111;border-radius:999px;padding:7px 12px;display:inline-flex;font-size:11px;font-weight:800}
+    .product-copy h3{margin:18px 0 0;font-size:clamp(28px,3.6vw,48px);letter-spacing:-.07em;line-height:.95}
+    .desc{margin:18px 0 0;color:#555;font-size:14px;line-height:1.8;word-break:keep-all}
+    .price{font-size:22px;font-weight:800}
+    .product-copy-right{display:flex;flex-direction:column;justify-content:center;align-items:center}
+    .button-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+    .btn{min-height:46px;padding:0 20px;border:1px solid #111;background:#111;color:#fff;display:inline-flex;align-items:center;justify-content:center;font-size:12px;font-weight:800}
+    .product-copy-right .button-row{width:112px;display:grid;grid-template-columns:1fr;gap:10px;margin-top:26px}
+    .product-copy-right .btn{width:112px;height:46px;min-height:46px;padding:0}
+    .btn.ghost{background:#fff;color:#111}
+    .box-mockup{width:min(82%,520px);aspect-ratio:1.45/.86;border-radius:8px;background:#121212;box-shadow:26px 28px 60px rgba(0,0,0,.18);position:relative;transform:perspective(900px) rotateY(-12deg) rotateX(2deg)}
+    .box-mockup:before{content:"PM";position:absolute;top:8%;left:50%;transform:translateX(-50%);color:#d8b56d;font-weight:800;font-size:28px;letter-spacing:-.08em}
+    .window{position:absolute;left:9%;right:9%;top:28%;height:34%;border:1px solid #886f3d;border-radius:999px;overflow:hidden;background:linear-gradient(90deg,var(--c1,#ba5a2d),var(--c2,#2b6d62),#151515,var(--c3,#ba5a2d))}
+    .wheel-row{position:absolute;left:18%;right:18%;bottom:14%;display:flex;justify-content:space-between}
+    .wheel{width:38px;height:38px;border-radius:50%;border:8px solid #d9b96d;background:#171717}
+    body.detail-open #listPage{display:none}
+    #detailPage{display:none}
+    body.detail-open #detailPage{display:block}
+    body.detail-open .shop-page {
+      background:
+        radial-gradient(circle at 14% 18%, color-mix(in srgb, var(--signature-accent) 14%, transparent), transparent 34%),
+        radial-gradient(circle at 86% 10%, color-mix(in srgb, var(--signature-accent) 10%, transparent), transparent 30%),
+        linear-gradient(90deg, color-mix(in srgb, var(--signature-page-bg) 88%, #ffffff) 0%, var(--signature-page-bg) 50%, color-mix(in srgb, var(--signature-page-bg) 90%, var(--signature-accent)) 100%);
+    }
+    .detail-top {
+      padding: 42px 0 48px;
+    }
+    .back-btn {
+      margin-bottom: 28px;
+      border: 0;
+      background: transparent;
+      font-weight: 700;
+      font-size: 12px;
+      letter-spacing: 0.05em;
+      color: var(--gray);
+      display: inline-flex;
+      align-items: center;
+      transition: color 0.2s;
+    }
+    .back-btn:hover {
+      color: var(--black);
+    }
+    .detail-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 0;
+      border: 1px solid rgba(0, 0, 0, 0.08);
+      border-radius: 12px;
+      background: var(--signature-card-bg);
+      box-shadow: 0 30px 80px rgba(0, 0, 0, 0.05);
+      overflow: hidden;
+      align-items: stretch;
+    }
+    .gallery {
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+    }
+    .board-studio {
+      flex: 1;
+      background:
+        radial-gradient(circle at 50% 38%, rgba(255,255,255,.62), transparent 42%),
+        linear-gradient(135deg, color-mix(in srgb, var(--signature-gallery-bg) 84%, #fff), var(--signature-gallery-bg));
+      border-right: 1px solid rgba(0, 0, 0, 0.08);
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      gap: 32px;
+      overflow: hidden;
+      padding: 48px 40px 40px;
+    }
+    .studio-label {
+      position: relative;
+      z-index: 2;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      color: rgba(0, 0, 0, 0.35);
+      align-self: flex-start;
+      text-transform: uppercase;
+    }
+    .board-stage {
+      position: relative;
+      z-index: 2;
+      flex: 1;
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 480px;
+    }
+    .board-stage img {
+      max-height: 480px;
+      max-width: 85%;
+      object-fit: contain;
+      display: block;
+      filter: drop-shadow(0 24px 60px rgba(0, 0, 0, 0.08));
+      transition: opacity .22s ease, transform .22s ease;
+    }
+    .board-stage img.fade-out {
+      opacity: 0;
+      transform: scale(.95) translateY(8px);
+    }
+    .board-stage img.fade-in {
+      animation: boardIn .48s cubic-bezier(.16, 1, .3, 1) both;
+    }
+    @keyframes boardIn {
+      from {
+        opacity: 0;
+        transform: scale(.92) translateY(-10px);
+      }
+      to {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+      }
+    }
+    .board-rail {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+    .board-thumb {
+      width: 58px;
+      height: 58px;
+      border: 1px solid rgba(0, 0, 0, 0.08);
+      background: color-mix(in srgb, var(--signature-card-bg) 86%, #fff);
+      cursor: pointer;
+      overflow: hidden;
+      transition: all 0.3s ease;
+      border-radius: 6px;
+      padding: 4px;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.02);
+    }
+    .board-thumb:hover {
+      border-color: rgba(0, 0, 0, 0.2);
+      transform: translateY(-2px);
+    }
+    .board-thumb.is-active {
+      border-color: #111;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+      background: #ffffff;
+    }
+    .board-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+    .detail-panel {
+      background: #ffffff;
+      padding: 56px 48px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      height: 100%;
+    }
+    .detail-panel-content {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+      width: 100%;
+    }
+    .detail-panel .tag {
+      width: fit-content;
+      border: 1px solid #111;
+      border-radius: 999px;
+      padding: 6px 14px;
+      display: inline-flex;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+    .detail-panel h2 {
+      margin: 12px 0 8px;
+      font-size: clamp(28px, 2.5vw, 38px);
+      letter-spacing: -0.05em;
+      line-height: 1.1;
+      font-weight: 800;
+      color: #111;
+    }
+    .detail-panel .price {
+      font-size: 24px;
+      font-weight: 700;
+      color: #111;
+      margin: 0;
+    }
+    .detail-panel .divider {
+      height: 1px;
+      background: rgba(0, 0, 0, 0.08);
+      margin: 8px 0;
+    }
+    .detail-panel .desc {
+      margin: 0;
+      color: #555;
+      font-size: 14px;
+      line-height: 1.8;
+      word-break: keep-all;
+    }
+    .detail-panel .option-box {
+      margin: 0;
+      display: grid;
+      gap: 8px;
+    }
+    .detail-panel .option-box label {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: #666;
+    }
+    .detail-panel select {
+      width: 100%;
+      height: 48px;
+      border: 1px solid #ddd;
+      padding: 0 16px;
+      background: #fff;
+      font-size: 13px;
+      font-weight: 500;
+      border-radius: 4px;
+      transition: border-color 0.2s;
+    }
+    .detail-panel select:hover, .detail-panel select:focus {
+      border-color: #111;
+      outline: none;
+    }
+    .qty-selector {
+      display: inline-flex;
+      align-items: center;
+      border: 1px solid #ddd;
+      border-radius: 4px;
+      overflow: hidden;
+      width: 134px;
+      height: 48px;
+      background: #fff;
+    }
+    .qty-selector button {
+      width: 42px;
+      height: 100%;
+      border: 0;
+      background: transparent;
+      font-size: 18px;
+      color: #555;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      transition: background 0.2s;
+    }
+    .qty-selector button:hover {
+      background: #f7f7f5;
+      color: #111;
+    }
+    .qty-selector input {
+      flex: 1;
+      width: 100%;
+      height: 100%;
+      border: 0;
+      text-align: center;
+      font-weight: 700;
+      font-size: 14px;
+      color: #111;
+      pointer-events: none;
+    }
+    .detail-panel .button-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-top: 24px;
+      width: 100%;
+    }
+    .detail-panel .btn {
+      height: 52px;
+      border: 1px solid #111;
+      background: #111;
+      color: #fff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      border-radius: 4px;
+      transition: all 0.3s ease;
+    }
+    .detail-panel .btn:hover {
+      background: #333;
+      border-color: #333;
+      transform: translateY(-1px);
+    }
+    .detail-panel .btn.ghost {
+      background: #fff;
+      color: #111;
+      border-color: #111;
+    }
+    .detail-panel .btn.ghost:hover {
+      background: #f7f7f5;
+      color: #111;
+      transform: translateY(-1px);
+    }
+    .detail-info{padding:70px 0;background:color-mix(in srgb, var(--signature-page-bg) 92%, #fff)}
+    .info-block{border-top:1px solid var(--line);padding:42px 0;display:grid;grid-template-columns:260px 1fr;gap:40px}
+    .info-block h3{margin:0;font-size:24px;letter-spacing:-.04em}
+    .info-block p,.info-block li{margin:0;color:#555;font-size:14px;line-height:1.8;word-break:keep-all}
+    .info-block ul{margin:0;padding:0;list-style:none;display:grid;gap:8px}
+    .signature-detail-media{border-top:1px solid var(--line);padding:0 0 52px}
+    .signature-detail-media:empty{display:none}
+    .signature-detail-card{display:grid;grid-template-columns:1fr;gap:18px;align-items:start;padding-top:42px}
+    .signature-detail-card h3{margin:0;text-align:center;font-size:24px;letter-spacing:-.04em}
+    .signature-detail-copy p{max-width:640px;margin:0 auto 24px;text-align:center;color:#555;font-size:14px;line-height:1.8;word-break:keep-all}
+    .signature-detail-image-stack{width:min(96vw,1680px);margin:0 auto;display:grid;grid-template-columns:1fr;gap:18px}
+    .signature-detail-image{position:relative;width:100%;margin:0 auto;border:1px solid color-mix(in srgb, var(--signature-accent) 18%, var(--line));background:var(--signature-gallery-bg);box-shadow:0 24px 70px rgba(0,0,0,.07);overflow:hidden}
+    .signature-detail-image img{width:100%;height:auto;display:block;-webkit-user-drag:none;user-select:none}
+    .signature-detail-image.is-cart-image{cursor:pointer}
+    .signature-detail-image.is-cart-image:focus-visible,
+    .signature-cart-hotspot:focus-visible{outline:3px solid #fff;outline-offset:-6px;box-shadow:inset 0 0 0 7px var(--signature-accent)}
+    .signature-cart-hotspot{position:absolute;z-index:2;border:0;background:transparent;cursor:pointer}
+    .signature-cart-hotspot.gisaeng{left:3.7%;top:67.2%;width:23.4%;height:11.4%}
+    .signature-cart-hotspot.tiger{left:74.1%;top:84.8%;width:21.2%;height:11.3%}
+    .signature-detail-pagination{display:none}
+    .review{padding:18px 0;border-bottom:1px solid var(--line)}
+    .review b{display:block;margin-bottom:8px;font-size:14px}
+    .shop-benefits{margin-top:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:56px 0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0}
+    .benefit{display:grid;grid-template-columns:76px minmax(0,1fr);align-items:center;gap:20px;padding:0 26px}
+    .benefit b{font-size:14px}
+    .benefit p{margin:8px 0 0;color:#555;font-size:13px;line-height:1.7}
+    .benefit-icon img{width:54px;height:54px;object-fit:contain;display:block;}
+    .toast{position:fixed;right:22px;bottom:22px;z-index:1200;background:#111;color:#fff;padding:14px 18px;font-size:12px;transform:translateY(20px);opacity:0;pointer-events:none;transition:.25s ease}
+    .toast.show{transform:translateY(0);opacity:1}
+    @media(max-width:980px){
+      .collection-hero{height:100vh;min-height:720px;margin-top:0}
+      .hero-tabs{top:0}
+      .hero-desc-row,.section-head,.product-card,.product-copy,.detail-grid,.info-block,.signature-detail-card{grid-template-columns:1fr;display:grid}
+      .hero-desc-row{align-items:start}
+      .peek-grid,.shop-benefits{grid-template-columns:1fr}
+      .peek-grid-section{margin-top:0}
+      .peek-item{height:clamp(420px,58vh,560px)}
+      .product-card{height:auto}
+      .product-visual{height:320px;border-right:0;border-bottom:1px solid var(--line)}
+      .detail-panel{position:static}
+      .board-studio{border-right:0;border-bottom:1px solid rgba(0,0,0,0.08);padding:40px 24px;min-height:auto}
+      .board-stage{min-height:360px}
+      .board-stage img{max-height:340px}
+      .detail-panel{padding:40px 24px}
+    }
+    @media(max-width:720px){
+      .shop-wrap,.shop-tabs-inner,.hero-inner{width:92vw}
+      .hero-title{font-size:50px}
+      .hero-slogan{max-width:none}
+      .section{padding-top:54px}
+      .peek-grid-section{margin-top:0}
+      .peek-item{height:430px}
+      .peek-copy{padding:26px}
+      .peek-copy b{font-size:22px}
+      .peek-copy p{max-width:260px;font-size:13px}
+      .product-copy{padding:24px}
+      .detail-img{min-height:330px}
+      .detail-img.small{min-height:260px}
+      .board-stage{min-height:280px}
+      .board-stage img{max-height:280px}
+      .detail-top .shop-wrap{width:calc(100vw - 36px);margin:0 auto}
+      .detail-grid{width:100%;margin:0 auto}
+      .board-studio{align-items:center;text-align:center}
+      .studio-label{align-self:center}
+      .detail-panel{text-align:center}
+      .detail-panel .tag{margin-left:auto;margin-right:auto}
+      .detail-panel .desc{max-width:300px;margin-left:auto;margin-right:auto}
+      .detail-panel .option-box{width:100%;max-width:300px;margin-left:auto;margin-right:auto;text-align:left}
+      .detail-panel .button-row{width:100%;max-width:300px;margin-left:auto;margin-right:auto;grid-template-columns:1fr}
+      .qty-selector{margin:0 auto}
+      .signature-detail-card{gap:22px}
+      .signature-detail-image-stack{width:calc(100vw - 20px);min-height:1px;margin-left:auto;margin-right:auto;display:flex;align-items:flex-start;gap:0;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scroll-behavior:smooth;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch;touch-action:pan-x pan-y;scrollbar-width:none;-ms-overflow-style:none}
+      .signature-detail-image-stack::-webkit-scrollbar{display:none}
+      .signature-detail-image{display:block;flex:0 0 100%;min-width:100%;scroll-snap-align:start;scroll-snap-stop:always;box-shadow:none}
+      .signature-detail-image img{display:block;width:100%;height:auto;visibility:visible;opacity:1}
+      .signature-detail-pagination{margin-top:16px;display:flex;align-items:center;justify-content:center;gap:7px}
+      .signature-detail-pagination button{width:7px;height:7px;padding:0;border:0;border-radius:50%;background:color-mix(in srgb, var(--signature-accent) 25%, #fff);transition:width .2s ease,background-color .2s ease}
+      .signature-detail-pagination button.is-active{width:22px;border-radius:999px;background:var(--signature-accent)}
+      .signature-detail-media{padding-bottom:36px}
+    }
+  </style>
+  <link rel="stylesheet" href="css/shop-mood.css?v=collection-hero-100vh-1">
+</head>
+<body class="shop-mood-page shop-collection-page">
+  <header class="pm-site-header">
+    <div class="header-inner">
+    <a class="pm-site-logo" href="index.html#video" aria-label="PLAY MOVING home">
+    </a>
+    <nav class="pm-site-nav" aria-label="Main menu">
+      <a href="campaign.html">LOOKBOOK</a>
+      <a class="is-active" href="shop_collection.html">SHOP</a>
+      <a href="about.html">ABOUT</a>
+    </nav>
+    <a class="pm-cart-link" href="cart.html" aria-label="Go to cart">
+      <img src="img/shopping.webp" alt="">
+    </a>
+    <button class="mobile-menu-toggle" type="button" aria-label="Open menu" aria-expanded="false">
+      <img src="img/closemenu.webp" alt="">
+    </button>
+    </div>
+  </header>
+
+
+  <div class="shop-page">
+    <main id="listPage">
+      <section class="collection-hero">
+        <div class="hero-bg">
+          <img src="img/shop_collection_main.webp" alt="Collection Hero">
+        </div>
+        <nav class="shop-tabs hero-tabs" aria-label="Shop category">
+          <div class="shop-tabs-inner">
+            <a class="shop-tab is-active" href="shop_collection.html">COLLECTION</a>
+            <a class="shop-tab" href="shop_custom.html">CUSTOM</a>
+            <a class="shop-tab" href="shop_goods.html">ESSENTIALS</a>
+          </div>
+        </nav>
+        <div class="hero-content">
+          <div class="hero-inner">
+            <div class="hero-eyebrow">PLAY MOVING COLLECTION</div>
+            <h1 class="hero-title">HERITAGE<br>IN MOTION</h1>
+            <div class="hero-desc-row">
+              <p class="hero-desc">전통 그래픽을 일상에서 가장 가볍게 입는 방식.<br>PLAY MOVING의 시그니처 컬렉션을 먼저 보여드립니다.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section signature-product-section">
+        <div class="shop-wrap">
+          <div class="section-head">
+            <h2>SIGNATURE PRODUCT</h2>
+            <p>전통 모티프를 세트 구성으로 완성한 시그니처 컬렉션입니다.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="peek-grid-section">
+        <div class="shop-wrap">
+          <div class="peek-grid">
+            <article class="peek-item" onclick="showDetail('signature-dancheong')">
+              <div class="peek-thumb"><img src="img/cover_danchung.webp" alt="DANCHUNG SIGNATURE BOARD"></div>
+              <div class="peek-copy"><small>01</small><b>단청<br>시그니처</b><p>한국 전통 단청의 오방색과 기하학적 문양을 보드 위에 재해석한 시그니처 컬렉션입니다.</p><div class="peek-action">VIEW MORE <span aria-hidden="true">→</span></div></div>
+            </article>
+            <article class="peek-item" onclick="showDetail('signature-gisaeng')">
+              <div class="peek-thumb"><img src="img/cover_giseang.webp" alt="GISAENG SIGNATURE BOARD"></div>
+              <div class="peek-copy"><small>02</small><b>기생<br>시그니처</b><p>조선 기생의 우아한 자태와 화려한 색채 감각을 현대적인 무드로 담아낸 시그니처 컬렉션입니다.</p><div class="peek-action">VIEW MORE <span aria-hidden="true">→</span></div></div>
+            </article>
+            <article class="peek-item peek-tiger" onclick="showDetail('signature-tiger')">
+              <div class="peek-thumb"><img src="img/cover_tiger.webp" alt="TIGER SIGNATURE BOARD"></div>
+              <div class="peek-copy"><small>03</small><b>호랑이<br>시그니처</b><p>민화 속 호랑이의 익살스럽고 강인한 기운을 담아낸 시그니처 컬렉션입니다.</p><div class="peek-action">VIEW MORE <span aria-hidden="true">→</span></div></div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="shop-wrap">
+          <div class="section-head">
+            <h2>COLLECTION PRODUCT</h2>
+            <p>컬렉션 상품 카드를 클릭하면 큰 이미지, 구성, 가격, 옵션 선택 페이지로 이동합니다.</p>
+          </div>
+          <div class="product-grid" id="productGrid"></div>
+        </div>
+      </section>
+    </main>
+
+    <main id="detailPage">
+      <section class="detail-top">
+        <div class="shop-wrap">
+          <button class="back-btn" type="button" onclick="showList()">← COLLECTION으로 돌아가기</button>
+          <div class="detail-grid">
+            <div class="gallery" id="detailGallery"></div>
+            <aside class="detail-panel" id="detailPanel"></aside>
+          </div>
+        </div>
+      </section>
+      <section class="detail-info">
+        <div class="shop-wrap">
+          <div id="signatureDetailMedia" class="signature-detail-media"></div>
+          <div class="info-block"><h3>COLLECTION STORY</h3><p id="storyText"></p></div>
+          <div class="info-block"><h3>PROMOTION</h3><p>프로젝트 전시 기간 동안 세트 패키지 구매 시 지정 보드와 구성품이 함께 제공됩니다. 기본 구성 상품은 컬렉션 패키지로 안전하게 배송됩니다.</p></div>
+          <div class="info-block"><h3>REVIEWS</h3><div><div class="review"><b>패키지가 완성도 높아요</b><p>전통 그래픽이 선명하고 실제 보드 컬렉션으로 보기에도 좋습니다.</p></div><div class="review"><b>옵션 구성이 깔끔합니다</b><p>디자인과 부품 구성이 한 번에 정리되어 있어 구매 흐름이 편합니다.</p></div></div></div>
+          <div class="info-block"><h3>PACKAGE COMPONENTS</h3><ul><li>1. 보드 데크 1ea</li><li>2. 트럭 2ea</li><li>3. 휠 4ea</li><li>4. 보호 패드 2ea</li><li>5. 지정 박스 1ea</li></ul></div>
+        </div>
+      </section>
+    </main>
+    <section class="shop-wrap shop-benefits">
+      <div class="benefit"><div class="benefit-icon" aria-hidden="true"><img src="img/icon_shop_freeshipping.webp" alt=""></div><div><b>FREE SHIPPING</b><p>10만원 이상 구매 시<br>무료 배송</p></div></div>
+      <div class="benefit"><div class="benefit-icon" aria-hidden="true"><img src="img/icon_shop_return.webp" alt=""></div><div><b>EASY RETURNS</b><p>상품 수령 후 7일 이내<br>교환/반품 가능</p></div></div>
+      <div class="benefit"><div class="benefit-icon" aria-hidden="true"><img src="img/icon_shop_secure.webp" alt=""></div><div><b>SECURE PAYMENT</b><p>안전하고 다양한<br>결제 수단 지원</p></div></div>
+      <div class="benefit"><div class="benefit-icon" aria-hidden="true"><img src="img/icon_shop_service.webp" alt=""></div><div><b>CUSTOMER SERVICE</b><p>궁금한 점은 언제든<br>문의해주세요</p></div></div>
+    </section>
+  </div>
+  <footer class="pm-site-footer"><div class="pm-footer-inner"><div class="pm-footer-produced"><img src="img/team_logo.webp" alt="FIVE:PM"><div class="pm-footer-credit"><p>Designed &amp; Produced by</p><small>포트폴리오용으로 제작한 사이트입니다.</small></div></div><div class="pm-footer-copy"><p>&copy; 2026 PLAY MOVING All rights reserved.</p></div></div></footer>
+  <div class="toast" id="toast">장바구니에 담겼습니다</div>
+  <script>
+    const CART_KEY = "pmCartItems";
+    const signatureProducts = [
+      { id:"signature-dancheong", no:"01", line:"signature", name:"단청 시그니처", ko:"단청 시그니처", price:298000, desc:"한국 전통 단청의 오방색과 기하학적 문양을 보드 위에 재해석한 시그니처 컬렉션입니다.", story:"단청 시그니처는 전통 건축 문양의 질서와 컬러를 프리미엄 세트 구성으로 정리한 별도 라인입니다.", image:"img/cover_danchung.webp" },
+      { id:"signature-gisaeng", no:"02", line:"signature", name:"기생 시그니처", ko:"기생 시그니처", price:298000, desc:"조선 기생의 우아한 자태와 화려한 색채 감각을 현대적인 무드로 담아낸 시그니처 컬렉션입니다.", story:"기생 시그니처는 인물화의 우아한 선과 장식적인 색감을 프리미엄 패키지 무드로 구성한 별도 라인입니다.", image:"img/cover_giseang.webp" },
+      { id:"signature-tiger", no:"03", line:"signature", name:"호랑이 시그니처", ko:"호랑이 시그니처", price:298000, desc:"민화 속 호랑이의 익살스럽고 강인한 기운을 담아낸 시그니처 컬렉션입니다.", story:"호랑이 시그니처는 민화 호랑이의 힘 있는 인상과 세트 패키지 구성을 강조한 별도 라인입니다.", image:"img/cover_tiger.webp" }
+    ];
+    const collectionProducts = [
+      { id:"collection-basic-ilwol", no:"01", name:"일월오봉도 민화", ko:"기본 일월오봉도", price:258000, colors:["#a83a20","#1a4a60","#cc9e3c"], desc:"해와 달, 다섯 봉우리의 상징적인 균형감을 담백한 구성으로 살린 베이직 컬렉션 보드입니다.", story:"일월오봉도 모티프를 기반으로 한 기본 라인입니다. 문양의 상징과 여백을 또렷하게 보여주도록 색과 장식을 절제했습니다.", image:"img/sc_1sun_1.webp" },
+      { id:"collection-graffiti-ilwol", no:"02", name:"일월오봉도 그래피티", ko:"그래피티 일월오봉도", price:278000, colors:["#a83a20","#1a4a60","#cc9e3c"], desc:"일월오봉도 모티프에 거리의 속도감과 그래피티 레이어를 더한 스트리트 컬렉션 보드입니다.", story:"그래피티 라인은 고전 이미지 위에 거친 레이어와 움직임을 더해 현대적인 장면처럼 구성했습니다.", image:"img/sc_1sun_2.webp" },
+      { id:"collection-nacre-ilwol", no:"03", name:"일월오봉도 자개", ko:"자개 일월오봉도", price:298000, colors:["#a83a20","#1a4a60","#cc9e3c"], desc:"일월오봉도 모티프에 자개 특유의 빛감과 고급스러운 패키지 무드를 더한 프리미엄 컬렉션 보드입니다.", story:"자개 라인은 빛에 따라 달라지는 표면감과 전통 공예의 깊이를 보드 컬렉션으로 해석했습니다.", image:"img/sc_1sun_3.webp" },
+      { id:"collection-basic-dancheong-1", no:"04", name:"단청 민화 1", ko:"기본 단청 1", price:258000, colors:["#c44d2e","#1a5e58","#e6c56b"], desc:"전통 건축 단청의 반복 문양과 선명한 색감을 담백하게 살린 베이직 컬렉션 보드입니다.", story:"단청 모티프를 기반으로 한 기본 라인입니다. 문양의 질서와 여백을 또렷하게 보여주도록 구성했습니다.", image:"img/sc_danchung1.webp" },
+      { id:"collection-basic-dancheong-2", no:"05", name:"단청 민화 2", ko:"기본 단청 2", price:268000, colors:["#c44d2e","#1a5e58","#e6c56b"], desc:"전통 건축 단청의 반복 문양과 선명한 색감을 담백하게 살린 베이직 컬렉션 보드입니다.", story:"단청 모티프를 기반으로 한 기본 라인입니다. 색의 균형과 장식의 리듬을 절제된 구성으로 정리했습니다.", image:"img/sc_danchung2.webp" },
+      { id:"collection-nacre-dancheong-1", no:"06", name:"단청 자개 1", ko:"자개 단청 1", price:298000, colors:["#c44d2e","#1a5e58","#e6c56b"], desc:"단청의 반복 문양에 자개 특유의 빛감과 고급스러운 패키지 무드를 더한 프리미엄 컬렉션 보드입니다.", story:"자개 라인은 빛에 따라 달라지는 표면감과 전통 공예의 깊이를 보드 컬렉션으로 해석했습니다.", image:"img/sc_danchung3.webp" },
+      { id:"collection-graffiti-dancheong-1", no:"07", name:"단청 그래피티 1", ko:"그래피티 단청 1", price:278000, colors:["#c44d2e","#1a5e58","#e6c56b"], desc:"단청 모티프를 스트리트 그래피티 감각으로 확장한 컬렉션 보드입니다.", story:"그래피티 라인은 고전 이미지 위에 거리의 속도감과 거친 레이어를 더해 움직이는 장면처럼 구성했습니다.", image:"img/sc_danchung4.webp" },
+      { id:"collection-graffiti-dancheong-2", no:"08", name:"단청 그래피티 2", ko:"그래피티 단청 2", price:288000, colors:["#c44d2e","#1a5e58","#e6c56b"], desc:"단청 모티프를 스트리트 그래피티 감각으로 확장한 컬렉션 보드입니다.", story:"그래피티 라인은 고전 장식의 규칙성과 거리 감각의 즉흥성을 함께 보여줍니다.", image:"img/sc_danchung5.webp" },
+      { id:"collection-basic-dokkebi-1", no:"09", name:"도깨비 민화 1", ko:"기본 도깨비 1", price:258000, colors:["#6b3a22","#1e5050","#bfa040"], desc:"한국 설화 속 도깨비의 에너지와 해학을 담백한 구성으로 살린 베이직 컬렉션 보드입니다.", story:"도깨비 모티프를 기반으로 한 기본 라인입니다. 상징적인 표정과 패턴을 절제된 톤으로 정리했습니다.", image:"img/sc_dokkebi1.webp" },
+      { id:"collection-graffiti-dokkebi", no:"10", name:"도깨비 그래피티", ko:"그래피티 도깨비", price:278000, colors:["#6b3a22","#1e5050","#bfa040"], desc:"도깨비의 강한 에너지에 그래피티 감각을 더한 스트리트 컬렉션 보드입니다.", story:"그래피티 라인은 도깨비의 익살과 움직임을 거친 레이어로 확장했습니다.", image:"img/sc_dokkebi2.webp" },
+      { id:"collection-nacre-dokkebi", no:"11", name:"도깨비 자개", ko:"자개 도깨비", price:298000, colors:["#6b3a22","#1e5050","#bfa040"], desc:"도깨비 모티프에 자개 특유의 빛감과 고급스러운 패키지 무드를 더한 프리미엄 컬렉션 보드입니다.", story:"자개 라인은 설화적 이미지를 공예적인 표면감으로 재해석했습니다.", image:"img/sc_dokkebi3.webp" },
+      { id:"collection-basic-gisaeng", no:"12", name:"기생 민화", ko:"기본 기생", price:258000, colors:["#7e4232","#2a5a4e","#d2ac58"], desc:"고전 인물화의 우아한 자태와 색채를 담백한 구성으로 살린 베이직 컬렉션 보드입니다.", story:"기생 모티프를 기반으로 한 기본 라인입니다. 인물의 선과 색의 여백을 차분하게 살렸습니다.", image:"img/sc_gisaeng1.webp" },
+      { id:"collection-graffiti-gisaeng", no:"13", name:"기생 그래피티", ko:"그래피티 기생", price:278000, colors:["#7e4232","#2a5a4e","#d2ac58"], desc:"기생 모티프를 스트리트 그래피티 감각으로 확장한 컬렉션 보드입니다.", story:"그래피티 라인은 고전 인물 이미지에 거리의 리듬과 레이어를 더했습니다.", image:"img/sc_gisaeng2.webp" },
+      { id:"collection-nacre-gisaeng", no:"14", name:"기생 자개", ko:"자개 기생", price:298000, colors:["#7e4232","#2a5a4e","#d2ac58"], desc:"기생 모티프에 자개 특유의 빛감과 고급스러운 패키지 무드를 더한 프리미엄 컬렉션 보드입니다.", story:"자개 라인은 인물화의 선과 빛나는 표면감을 결합해 작은 공예품 같은 무드를 만듭니다.", image:"img/sc_gisaeng3.webp" },
+      { id:"collection-basic-tiger", no:"15", name:"호랑이 민화", ko:"기본 호랑이", price:258000, colors:["#bc5030","#1e4e66","#c8a03c"], desc:"민화 호랑이의 강한 시선과 해학적인 표정을 담백한 구성으로 살린 베이직 컬렉션 보드입니다.", story:"호랑이 모티프를 기반으로 한 기본 라인입니다. 강한 인상과 민화적 유머를 선명하게 보여줍니다.", image:"img/sc_tiger_1.webp" },
+      { id:"collection-graffiti-tiger", no:"16", name:"호랑이 그래피티", ko:"그래피티 호랑이", price:278000, colors:["#bc5030","#1e4e66","#c8a03c"], desc:"호랑이 모티프를 스트리트 그래피티 감각으로 확장한 컬렉션 보드입니다.", story:"그래피티 라인은 호랑이의 기운과 거리의 속도감을 함께 담았습니다.", image:"img/sc_tiger_2.webp" },
+      { id:"collection-nacre-tiger", no:"17", name:"호랑이 자개", ko:"자개 호랑이", price:298000, colors:["#bc5030","#1e4e66","#c8a03c"], desc:"호랑이 모티프에 자개 특유의 빛감과 고급스러운 패키지 무드를 더한 프리미엄 컬렉션 보드입니다.", story:"자개 라인은 민화 호랑이의 힘 있는 표정을 깊은 빛감으로 재해석했습니다.", image:"img/sc_tiger_3.webp" }
+    ];
+    const signatureOptions = [
+      {id:"signature-set", name:"SIGNATURE SET", price:298000},
+      {id:"deck-only", name:"DECK ONLY", price:180000}
+    ];
+    const collectionOptions = [
+      {id:"complete-set", name:"COMPLETE SET (DECK + TRUCK + WHEEL)", price:278000},
+      {id:"deck-only", name:"DECK ONLY", price:150000}
+    ];
+    const allProducts = [...signatureProducts, ...collectionProducts];
+    let activeProduct = collectionProducts[0];
+    let activeVisualProduct = activeProduct;
+    const isSignatureProduct = (product) => product?.line === "signature";
+    const getCollectionOptions = () => isSignatureProduct(activeProduct) ? signatureOptions : collectionOptions;
+    let activeOption = getCollectionOptions()[0];
+    const motifGalleries = { signatureDanCheong:["img/set_danchung.webp"], signatureGisaeng:["img/set_woman.webp"], signatureTiger:["img/tiger_set.webp"], ilwol:["img/sc_1sun_1.webp","img/sc_1sun_2.webp","img/sc_1sun_3.webp"], dancheong:["img/sc_danchung1.webp","img/sc_danchung2.webp","img/sc_danchung3.webp","img/sc_danchung4.webp","img/sc_danchung5.webp"], dokkebi:["img/sc_dokkebi1.webp","img/sc_dokkebi2.webp","img/sc_dokkebi3.webp"], gisaeng:["img/sc_gisaeng1.webp","img/sc_gisaeng2.webp","img/sc_gisaeng3.webp"], tiger:["img/sc_tiger_1.webp","img/sc_tiger_2.webp","img/sc_tiger_3.webp"] };
+    const signatureDetailImages = {
+      "signature-dancheong": [
+        "img/detaild_1.webp",
+        "img/detaild_2.webp",
+        "img/detaild_3.webp",
+        "img/detaild_4.webp",
+        "img/detaild_5.webp",
+        "img/detaild_6.webp",
+        "img/detaild_7.webp",
+        "img/detaild_8.webp"
+      ],
+      "signature-gisaeng": [
+        "img/detail_1.webp",
+        "img/detail_2.webp",
+        "img/detail_3.webp",
+        "img/detail_4.webp",
+        "img/detail_5.webp",
+        "img/detail_6.webp",
+        "img/detail_7.webp",
+        "img/detail_8.webp",
+        "img/detail_9.webp"
+      ],
+      "signature-tiger": [
+        "img/detailt_1.webp",
+        "img/detailt_2.webp",
+        "img/detailt_3.webp",
+        "img/detailt_4.webp",
+        "img/detailt_5.webp",
+        "img/detailt_6.webp"
+      ]
+    };
+    const signatureCartTargets = {
+      "signature-dancheong": { index: 7, mode: "image", productId: "signature-dancheong" },
+      "signature-gisaeng": { index: 8, mode: "hotspot", className: "gisaeng", productId: "signature-gisaeng" },
+      "signature-tiger": { index: 5, mode: "hotspot", className: "tiger", productId: "signature-tiger" }
+    };
+    let detailSwipeClickBlockedUntil = 0;
+    const won = (value) => "KRW " + value.toLocaleString("ko-KR");
+    const COLLECTION_CARD_PRICE = 278000;
+    const displayProductName = (product) => product.name.replace(/\s+[0-9]+$/, "");
+    const selectedOptionPrice = () => activeOption?.price || getCollectionOptions()[0].price;
+    const readCart = () => { try { return JSON.parse(localStorage.getItem(CART_KEY)) || []; } catch { return []; } };
+    const writeCart = (items) => localStorage.setItem(CART_KEY, JSON.stringify(items));
+    function getMotif(id){ if(id === "signature-dancheong") return "signatureDanCheong"; if(id === "signature-gisaeng") return "signatureGisaeng"; if(id === "signature-tiger") return "signatureTiger"; if(id.includes("ilwol")) return "ilwol"; if(id.includes("dancheong")) return "dancheong"; if(id.includes("dokkebi")) return "dokkebi"; if(id.includes("gisaeng")) return "gisaeng"; if(id.includes("tiger")) return "tiger"; return null; }
+    function getProductImageClass(src){ if(src.includes("sc_dokkebi") || src.includes("sc_gisaeng")) return "product-square"; if(src.includes("sc_danchung")) return "product-danchung"; return ""; }
+    function renderProducts(){ document.getElementById("productGrid").innerHTML = collectionProducts.map((product) => `<article class="product-card" onclick="showDetail('${product.id}')"><div class="product-visual"><img class="collection-product-img ${getProductImageClass(product.image)}" src="${product.image}" alt="${product.ko}"></div><div class="product-copy"><div class="product-copy-left"><span class="tag">PM COLLECTION ${product.no}</span><h3>${displayProductName(product)}</h3><p class="desc">${product.desc}</p></div><div class="product-copy-right"><div class="price">${won(COLLECTION_CARD_PRICE)}</div><div class="button-row"><button class="btn" type="button" onclick="event.stopPropagation();showDetail('${product.id}')">상세정보 보기</button></div></div></div></article>`).join(""); }
+    function switchBoard(btn, src){ activeVisualProduct = allProducts.find((product) => product.image === src) || activeProduct; const img = document.getElementById("mainBoardImg"); img.classList.remove("fade-in"); img.classList.add("fade-out"); setTimeout(() => { img.src = src; img.alt = activeVisualProduct.ko; img.classList.remove("fade-out"); void img.offsetWidth; img.classList.add("fade-in"); }, 220); document.querySelectorAll(".board-thumb").forEach(b => b.classList.remove("is-active")); btn.classList.add("is-active"); }
+    function syncSignatureTheme(){ document.body.classList.remove("theme-signature-dancheong","theme-signature-gisaeng","theme-signature-tiger"); if(activeProduct?.id === "signature-dancheong") document.body.classList.add("theme-signature-dancheong"); if(activeProduct?.id === "signature-gisaeng") document.body.classList.add("theme-signature-gisaeng"); if(activeProduct?.id === "signature-tiger") document.body.classList.add("theme-signature-tiger"); }
+    function openDetail(id, {push = true} = {}){ activeProduct = allProducts.find((product) => product.id === id) || collectionProducts[0]; activeVisualProduct = activeProduct; activeOption = getCollectionOptions()[0]; document.body.classList.add("detail-open"); syncSignatureTheme(); renderDetail(); if(push){ history.pushState({pmCollection:true, view:"detail", id:activeProduct.id}, "", `#${activeProduct.id}`); } window.scrollTo({top:0, behavior:"smooth"}); }
+    function showDetail(id){ openDetail(id); }
+    function closeDetail(){ document.body.classList.remove("detail-open","theme-signature-dancheong","theme-signature-gisaeng","theme-signature-tiger"); window.scrollTo({top:0, behavior:"smooth"}); }
+    function showList(){ if(history.state?.pmCollection && history.state.view === "detail"){ history.back(); return; } closeDetail(); }
+    function detailCartImageMarkup(src, index){
+      const target = signatureCartTargets[activeProduct.id];
+      const isTarget = target?.index === index;
+      const versionedSrc = `${src}?v=detail-images-3`;
+      const image = `<img src="${versionedSrc}" alt="${activeProduct.ko} 상세 이미지 ${index + 1}" draggable="false" loading="${index === 0 ? "eager" : "lazy"}" decoding="async"${index === 0 ? ' fetchpriority="high"' : ""}>`;
+      if(!isTarget) return `<div class="signature-detail-image">${image}</div>`;
+      if(target.mode === "image"){
+        return `<div class="signature-detail-image is-cart-image" role="button" tabindex="0" aria-label="${activeProduct.ko} 장바구니에 담고 이동" onclick="addDetailMediaCart(event,'${target.productId}')" onkeydown="handleDetailCartKey(event,'${target.productId}')">${image}</div>`;
+      }
+      return `<div class="signature-detail-image">${image}<button class="signature-cart-hotspot ${target.className}" type="button" aria-label="${activeProduct.ko} 장바구니에 담고 이동" onclick="addDetailMediaCart(event,'${target.productId}')"></button></div>`;
+    }
+    function addDetailMediaCart(event, productId){
+      event?.stopPropagation();
+      if(Date.now() < detailSwipeClickBlockedUntil) return;
+      const product = signatureProducts.find((item) => item.id === productId);
+      if(!product) return;
+      const option = signatureOptions[0];
+      const qty = Number(document.getElementById("qty")?.value || 1);
+      const item = {
+        id: `${product.id}-${option.id}`,
+        title: displayProductName(product),
+        cat: "SIGNATURE",
+        opt: option.name,
+        price: option.price,
+        qty,
+        type: "deck"
+      };
+      const cart = readCart();
+      const found = cart.find((cartItem) => cartItem.id === item.id && cartItem.opt === item.opt);
+      if(found) found.qty += item.qty;
+      else cart.push(item);
+      writeCart(cart);
+      location.href = "cart.html";
+    }
+    function handleDetailCartKey(event, productId){
+      if(event.key !== "Enter" && event.key !== " ") return;
+      event.preventDefault();
+      addDetailMediaCart(event, productId);
+    }
+    function goToDetailSlide(index){
+      const stack = document.querySelector(".signature-detail-image-stack");
+      if(!stack) return;
+      const lastIndex = stack.children.length - 1;
+      const nextIndex = Math.max(0, Math.min(index, lastIndex));
+      stack.scrollTo({left:nextIndex * stack.clientWidth, behavior:"smooth"});
+    }
+    function setupDetailCarousel(){
+      const stack = document.querySelector(".signature-detail-image-stack");
+      const dots = Array.from(document.querySelectorAll(".signature-detail-pagination button"));
+      if(!stack || !dots.length) return;
+      let frame = 0;
+      let swipeStartX = 0;
+      let swipeStartY = 0;
+      let swipeStartIndex = 0;
+      let trackingSwipe = false;
+      const update = () => {
+        frame = 0;
+        const index = Math.round(stack.scrollLeft / Math.max(stack.clientWidth, 1));
+        dots.forEach((dot, dotIndex) => dot.classList.toggle("is-active", dotIndex === index));
+      };
+      stack.addEventListener("scroll", () => {
+        if(!frame) frame = requestAnimationFrame(update);
+      }, {passive:true});
+      stack.addEventListener("pointerdown", (event) => {
+        if(event.pointerType === "mouse" && event.button !== 0) return;
+        trackingSwipe = true;
+        swipeStartX = event.clientX;
+        swipeStartY = event.clientY;
+        swipeStartIndex = Math.round(stack.scrollLeft / Math.max(stack.clientWidth, 1));
+      });
+      stack.addEventListener("pointerup", (event) => {
+        if(!trackingSwipe) return;
+        trackingSwipe = false;
+        const deltaX = event.clientX - swipeStartX;
+        const deltaY = event.clientY - swipeStartY;
+        if(Math.abs(deltaX) < 40 || Math.abs(deltaX) <= Math.abs(deltaY)){
+          goToDetailSlide(swipeStartIndex);
+          return;
+        }
+        detailSwipeClickBlockedUntil = Date.now() + 450;
+        goToDetailSlide(swipeStartIndex + (deltaX < 0 ? 1 : -1));
+      });
+      stack.addEventListener("pointercancel", () => {
+        trackingSwipe = false;
+      });
+      stack.addEventListener("dragstart", (event) => event.preventDefault());
+      requestAnimationFrame(() => {
+        stack.scrollLeft = 0;
+        const firstSlide = stack.firstElementChild;
+        if(firstSlide){
+          firstSlide.style.display = "block";
+          firstSlide.style.visibility = "visible";
+          firstSlide.style.opacity = "1";
+        }
+        update();
+      });
+      update();
+    }
+    function renderDetail(){
+      activeVisualProduct = activeProduct;
+      const thumbs = motifGalleries[getMotif(activeProduct.id)] || [activeProduct.image];
+      const detailImages = signatureDetailImages[activeProduct.id];
+      const detailImageList = Array.isArray(detailImages) ? detailImages : (detailImages ? [detailImages] : []);
+
+      document.getElementById("detailGallery").innerHTML = `<div class="board-studio"><span class="studio-label">DESIGN GALLERY</span><div class="board-stage"><img id="mainBoardImg" src="${activeProduct.image}" alt="${activeProduct.ko}" class="fade-in"></div><div class="board-rail">${thumbs.map(src => `<button class="board-thumb${src === activeProduct.image ? " is-active" : ""}" type="button" onclick="switchBoard(this,'${src}')"><img src="${src}" alt="board"></button>`).join("")}</div></div>`;
+      document.getElementById("detailPanel").innerHTML = `<div class="detail-panel-content"><div><span class="tag">${isSignatureProduct(activeProduct) ? "SIGNATURE PRODUCT" : "SET PRODUCT"}</span><h2>${displayProductName(activeProduct)}</h2><div class="price" id="detailPrice">${won(selectedOptionPrice())}</div></div><div class="divider"></div><p class="desc">${activeProduct.desc}</p><div class="divider"></div><div class="option-box"><label for="designOption">컬렉션 구성</label><select id="designOption">${getCollectionOptions().map((option) => `<option value="${option.id}" ${option.id === activeOption.id ? "selected" : ""}>${option.name}</option>`).join("")}</select></div><div class="option-box"><label>수량</label><div class="qty-selector"><button type="button" onclick="changeQty(-1)">-</button><input id="qty" value="1" readonly><button type="button" onclick="changeQty(1)">+</button></div></div><div class="button-row"><button class="btn" type="button" onclick="addCart()">장바구니 담기</button><button class="btn ghost" type="button" onclick="buyNow()">바로 구매하기</button></div></div>`;
+      document.getElementById("signatureDetailMedia").innerHTML = detailImageList.length ? `<div class="signature-detail-card"><h3>DESIGN DETAILS</h3><div class="signature-detail-copy"><p>${displayProductName(activeProduct)}의 보드, 패키지, 구성품 이미지를 한 번에 확인할 수 있는 상세 구성입니다.</p><div class="signature-detail-image-stack">${detailImageList.map(detailCartImageMarkup).join("")}</div><div class="signature-detail-pagination" aria-label="상세 이미지 페이지">${detailImageList.map((src, index) => `<button class="${index === 0 ? "is-active" : ""}" type="button" aria-label="상세 이미지 ${index + 1}로 이동" onclick="goToDetailSlide(${index})"></button>`).join("")}</div></div></div>` : "";
+      setupDetailCarousel();
+      document.getElementById("storyText").textContent = activeProduct.story;
+      document.getElementById("designOption").addEventListener("change", (event) => {
+        activeOption = getCollectionOptions().find((option) => option.id === event.target.value) || getCollectionOptions()[0];
+        const priceEl = document.getElementById("detailPrice");
+        if(priceEl) priceEl.textContent = won(selectedOptionPrice());
+      });
+    }
+    function changeQty(amount){ const input = document.getElementById("qty"); input.value = Math.max(1, Number(input.value) + amount); }
+    function selectedItem(){ const visualProduct = activeVisualProduct || activeProduct; const qty = Number(document.getElementById("qty")?.value || 1); const design = activeOption?.name || getCollectionOptions()[0].name; return {id:`${visualProduct.id}-${activeOption.id}`, title:displayProductName(visualProduct), cat:isSignatureProduct(visualProduct) ? "SIGNATURE" : "COLLECTION", opt:design, price:selectedOptionPrice(), qty, image:visualProduct.image, type:"deck"}; }
+    function addCart({redirect=false} = {}){ const item = selectedItem(); const cart = readCart(); const found = cart.find((cartItem) => cartItem.id === item.id && cartItem.opt === item.opt); if(found){ found.qty += item.qty; } else { cart.push(item); } writeCart(cart); showToast("장바구니에 담겼습니다"); if(redirect){ setTimeout(() => location.href = "cart.html", 650); } }
+    function buyNow(){ addCart({redirect:false}); showToast("결제 페이지로 이동합니다"); setTimeout(() => location.href = "checkout.html", 700); }
+    function showToast(text){ const toast = document.getElementById("toast"); toast.textContent = text; toast.classList.add("show"); setTimeout(() => toast.classList.remove("show"), 1600); }
+    const initialProductId = decodeURIComponent(location.hash.replace(/^#/, ""));
+    if(!history.state?.pmCollection){ history.replaceState({pmCollection:true, view:"list"}, "", location.pathname + location.search); }
+    window.addEventListener("popstate", (event) => { if(event.state?.pmCollection && event.state.view === "detail"){ openDetail(event.state.id, {push:false}); return; } closeDetail(); });
+    renderProducts();
+    if (initialProductId && allProducts.some((product) => product.id === initialProductId)) {
+      openDetail(initialProductId, {push:false});
+    }
+  </script>
+  <script src="js/common.js?v=mobile-header-visible-1"></script>
+</body>
+</html>

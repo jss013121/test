@@ -1,0 +1,253 @@
+﻿<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PLAY MOVING | Checkout</title>
+  <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css">
+  <link rel="icon" type="image/png" href="img/favi1.png">
+  <link rel="apple-touch-icon" href="img/favi1.png?v=1">
+  <style>
+    *{box-sizing:border-box;margin:0;padding:0}
+    html,body{font-family:"Pretendard Variable","Pretendard",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+    body{color:#050505;background:#fff;line-height:1.45}
+    a{text-decoration:none;color:inherit}
+    button,input,textarea,select,option{font:inherit}
+    .page{width:min(1780px,calc(100% - 96px));margin:0 auto}
+
+    header{height:90px;border-bottom:1px solid #bdbdbd;display:grid;grid-template-columns:220px 1fr 260px;align-items:center}
+    .logo{font-size:27px;font-weight:700;letter-spacing:-.03em}
+    nav{display:flex;justify-content:center;gap:72px;font-size:14px;font-weight:700}
+    nav a.active{border-bottom:2px solid #000;padding-bottom:8px}
+    .header-icons{display:flex;align-items:center;justify-content:flex-end;gap:34px;font-size:14px;font-weight:700}
+    .icon{width:25px;height:25px;display:inline-flex;align-items:center;justify-content:center}
+    .hamburger{width:28px;height:18px;display:flex;flex-direction:column;justify-content:space-between}
+    .hamburger span{height:2px;background:#000;width:100%}
+
+    main{padding:36px 68px 54px}
+    .title{font-family:"Pretendard", sans-serif;font-size:58px;font-weight:400;letter-spacing:-.05em;margin-bottom:28px}
+    .step{display:grid;grid-template-columns:90px 95px 104px 95px 115px 95px 110px;align-items:center;gap:20px;color:#9a9a9a;margin-bottom:40px;font-size:16px}
+    .step .on{color:#000;font-weight:700}.line{height:1px;background:#999}.dotline{height:1px;border-top:1px dashed #bdbdbd}
+
+    .checkout-grid{display:grid;grid-template-columns:minmax(0,900px) 520px;gap:130px;align-items:start}
+    h2{font-size:20px;margin:0 0 20px;font-weight:800}
+    .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px 26px}
+    .field.full{grid-column:1/-1}.field label{display:block;font-size:14px;font-weight:700;margin-bottom:8px}
+    input,textarea{width:100%;border:1px solid #999;border-radius:5px;background:#fff;height:42px;padding:0 18px;font-size:14px;color:#111;outline:none}
+    input:focus,textarea:focus{border-color:#000}
+    textarea{height:82px;padding:16px 18px;resize:none}.textarea-wrap{position:relative}.count{position:absolute;right:14px;bottom:10px;color:#777;font-size:13px}
+    .address-row{display:grid;grid-template-columns:1fr 130px;gap:12px}.find-btn{border:0;border-radius:5px;background:#000;color:#fff;font-weight:700;cursor:pointer}
+
+    .payment{margin-top:34px}.pay-options{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}.pay-card{position:relative;height:100px;border:1px solid #bbb;border-radius:5px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;font-weight:800;background:#fff;cursor:pointer}.pay-card input{position:absolute;opacity:0}.radio{position:absolute;top:12px;right:12px;width:20px;height:20px;border:1px solid #888;border-radius:50%}.pay-card:has(input:checked) .radio:after{content:'';position:absolute;left:4px;top:4px;width:10px;height:10px;background:#000;border-radius:50%}.pay-icon-image{display:block;height:38px;object-fit:contain}.pay-icon-card{width:52px}.pay-icon-bankbook{width:40px}.kakao{background:#ffe300;border-radius:16px;padding:3px 8px;font-weight:900}.naver{color:#03c75a;font-size:24px}.toss{color:#2368ff;font-size:27px;font-weight:900}
+    .agree{margin-top:22px;font-size:13px;color:#333;display:flex;align-items:center;gap:10px}.agree input{width:18px;height:18px}
+
+    aside{border:1px solid #999;padding:26px 27px 20px}.summary-title{font-size:19px;font-weight:800;margin-bottom:18px;border-bottom:1px solid #aaa;padding-bottom:16px}.item{display:grid;grid-template-columns:100px 1fr auto;gap:26px;padding:16px 0;border-bottom:1px solid #bbb}.thumb{width:100px;height:110px;border-radius:4px;background:#f1f0ee;display:flex;align-items:center;justify-content:center;overflow:hidden}.thumb>img{width:88%;height:90%;object-fit:contain}.checkout-custom-preview{position:relative;width:96px;aspect-ratio:16/9;--checkout-deck-width:104%;--checkout-wheel-width:38%;--checkout-wheel-y:49%}.checkout-custom-preview img{position:absolute;left:50%;height:auto;max-width:none;object-fit:contain}.checkout-custom-preview .checkout-deck{top:50%;z-index:1;width:var(--checkout-deck-width);transform:translate(-50%,-50%)}.checkout-custom-preview .checkout-wheel{top:var(--checkout-wheel-y);z-index:2;width:var(--checkout-wheel-width);transform:translate(-50%,-50%)}.item-name{font-size:17px;font-weight:800}.item-type{font-size:12px;letter-spacing:.06em;margin:6px 0;color:#333}.item-desc{font-size:14px;color:#222}.price{font-size:17px;font-weight:700;white-space:nowrap}.summary-line{display:flex;justify-content:space-between;font-size:16px;margin-top:14px}.total{border-top:1px solid #aaa;margin-top:16px;padding-top:14px;display:flex;justify-content:space-between;font-size:22px;font-weight:500}.checkout-btn{margin-top:32px;width:100%;height:66px;background:#000;color:#fff;border:0;font-size:18px;font-weight:800;cursor:pointer}.checkout-btn:disabled{opacity:.35;cursor:not-allowed}.secure{text-align:center;margin-top:18px;color:#555;font-size:13px}
+
+    footer{border-top:1px solid #c8c8c8;padding:32px 68px 28px;display:grid;grid-template-columns:1.5fr .7fr 1fr 1.2fr .8fr;gap:48px;font-size:13px;color:#333}footer h3{font-size:19px;color:#000;margin-bottom:22px}footer h4{font-size:13px;color:#000;margin-bottom:16px}footer p,footer a{display:block;margin-bottom:10px}.social{display:flex;gap:26px;font-size:22px}
+
+    @media(max-width:1100px){.page{width:calc(100% - 32px)}header{grid-template-columns:1fr auto;height:76px}nav{display:none}.checkout-grid{grid-template-columns:1fr;gap:40px}main{padding:28px 0}.title{font-size:46px}.step{overflow:auto;grid-template-columns:90px 70px 110px 70px 100px 70px 110px}.pay-options{grid-template-columns:repeat(2,1fr)}footer{padding:28px 0;grid-template-columns:1fr 1fr}}
+    @media(max-width:640px){.header-icons{gap:18px}.form-grid,.address-row{grid-template-columns:1fr}.pay-options{grid-template-columns:1fr}.item{grid-template-columns:78px 1fr}.price{grid-column:2}.thumb{width:78px;height:90px}.title{font-size:40px}footer{grid-template-columns:1fr}}
+  </style>
+<link rel="stylesheet" href="css/common.css?v=cleanup-1">
+</head>
+<body>
+  <div class="page">
+    <header class="pm-site-header">
+  <div class="header-inner">
+  <a class="pm-site-logo" href="index.html#video" aria-label="PLAY MOVING home">
+  </a>
+  <nav class="pm-site-nav" aria-label="Main menu">
+    <a href="campaign.html">LOOKBOOK</a>
+    <a href="shop_collection.html">SHOP</a>
+    <a href="about.html">ABOUT</a>
+  </nav>
+  <a class="pm-cart-link" href="cart.html" aria-label="Go to cart">
+    <img src="img/shopping.webp" alt="">
+  </a>
+  <button class="mobile-menu-toggle" type="button" aria-label="Open menu" aria-expanded="false">
+    <img src="img/closemenu.webp" alt="">
+  </button>
+  </div>
+</header>
+
+    <main>
+      <h1 class="title">Checkout</h1>
+      <div class="step"><span>01&nbsp; Cart</span><i class="line"></i><span class="on">02&nbsp; Payment</span><i class="line"></i><span>03&nbsp; Shipping</span><i class="dotline"></i><span>04&nbsp; Complete</span></div>
+
+      <section class="checkout-grid">
+        <div>
+          <h2>배송 정보</h2>
+          <div class="form-grid">
+            <div class="field"><label>이름</label><input placeholder="이름을 입력해주세요"></div>
+            <div class="field"><label>연락처</label><input placeholder="- 없이 숫자만 입력해주세요"></div>
+            <div class="field full"><label>이메일 (선택)</label><input placeholder="이메일을 입력해주세요"></div>
+            <div class="field full"><label>주소</label><div class="address-row"><input id="postcode" type="text" placeholder="우편번호" readonly><button class="find-btn" type="button" id="openAddressSearch">주소 찾기</button></div></div>
+            <div class="field full"><input id="address1" type="text" placeholder="기본 주소를 입력해주세요" readonly></div>
+            <div class="field full"><input id="address2" type="text" placeholder="상세 주소를 입력해주세요"></div>
+            <div class="field full"><label>배송 메모 (선택)</label><div class="textarea-wrap"><textarea maxlength="100" placeholder="배송 시 요청사항이 있으시면 입력해주세요"></textarea><span class="count">0 / 100</span></div></div>
+          </div>
+
+          <div class="payment">
+            <h2>결제 수단</h2>
+            <div class="pay-options">
+              <label class="pay-card"><input type="radio" name="pay" checked><span class="radio"></span><img class="pay-icon-image pay-icon-card" src="img/icon_creditcard.png" alt=""><span>카드결제</span></label>
+              <label class="pay-card"><input type="radio" name="pay"><span class="radio"></span><img class="pay-icon-image pay-icon-bankbook" src="img/icon_bankbook.png" alt=""><span>무통장 입금</span></label>
+              <label class="pay-card"><input type="radio" name="pay"><span class="radio"></span><span class="kakao">● pay</span><span>카카오페이</span></label>
+              <label class="pay-card"><input type="radio" name="pay"><span class="radio"></span><span class="naver">N Pay</span><span>네이버페이</span></label>
+              <label class="pay-card"><input type="radio" name="pay"><span class="radio"></span><span class="toss">toss</span><span>토스페이</span></label>
+            </div>
+            <label class="agree"><input type="checkbox"> 주문 내용을 확인하였으며, 개인정보 제공 및 결제에 동의합니다.</label>
+          </div>
+        </div>
+
+        <div>
+          <aside>
+            <div class="summary-title">ORDER SUMMARY</div>
+            <div id="checkoutItems"></div>
+            <div class="summary-line"><span>상품 금액 (<em id="checkoutCount">0</em>)</span><strong id="checkoutSubtotal">₩0</strong></div>
+            <div class="summary-line"><span>배송비</span><strong id="checkoutShipping">FREE</strong></div>
+            <div class="total"><span>TOTAL</span><strong id="checkoutTotal">₩0</strong></div>
+          </aside>
+          <button class="checkout-btn">결제하기&nbsp; ›</button>
+          <div class="secure">🔒 안전한 결제를 위해 SSL 보안이 적용되었습니다.</div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="pm-site-footer">
+  <div class="pm-footer-inner">
+    <div class="pm-footer-produced">
+      <img src="img/team_logo.webp" alt="FIVE:PM">
+      <div class="pm-footer-credit">
+        <p>Designed &amp; Produced by</p>
+        <small>포트폴리오용으로 제작된 사이트입니다.</small>
+      </div>
+    </div>
+    <div class="pm-footer-copy">
+      <p>&copy; 2026 PLAY MOVING All rights reserved.</p>
+    </div>
+  </div>
+</footer>
+  </div>
+
+  <script src="//t1.daumcdn.net/mapjsapi/bundle/postcode/prod/postcode.v2.js"></script>
+  <script src="js/goods-data.js"></script>
+  <script>
+    const CART_KEY='pmCartItems';
+    const won=n=>'₩'+n.toLocaleString('ko-KR');
+    const items=readCart();
+    const collectionImages = {
+      "signature-dancheong":"img/set_danchung.webp",
+      "signature-gisaeng":"img/set_woman.webp",
+      "signature-tiger":"img/tiger_set.webp",
+      "collection-basic-ilwol":"img/sc_1sun_1.webp",
+      "collection-graffiti-ilwol":"img/sc_1sun_2.webp",
+      "collection-nacre-ilwol":"img/sc_1sun_3.webp",
+      "collection-basic-dancheong-1":"img/sc_danchung1.webp",
+      "collection-basic-dancheong-2":"img/sc_danchung2.webp",
+      "collection-nacre-dancheong-1":"img/sc_danchung3.webp",
+      "collection-graffiti-dancheong-1":"img/sc_danchung4.webp",
+      "collection-graffiti-dancheong-2":"img/sc_danchung5.webp",
+      "collection-basic-dokkebi-1":"img/sc_dokkebi1.webp",
+      "collection-graffiti-dokkebi":"img/sc_dokkebi2.webp",
+      "collection-nacre-dokkebi":"img/sc_dokkebi3.webp",
+      "collection-basic-gisaeng":"img/sc_gisaeng1.webp",
+      "collection-graffiti-gisaeng":"img/sc_gisaeng2.webp",
+      "collection-nacre-gisaeng":"img/sc_gisaeng3.webp",
+      "collection-basic-tiger":"img/sc_tiger_1.webp",
+      "collection-graffiti-tiger":"img/sc_tiger_2.webp",
+      "collection-nacre-tiger":"img/sc_tiger_3.webp"
+    };
+    const memo = document.querySelector('textarea');
+    const count = document.querySelector('.count');
+    const openAddressBtn = document.getElementById('openAddressSearch');
+    const postcodeInput = document.getElementById('postcode');
+    const address1Input = document.getElementById('address1');
+    const address2Input = document.getElementById('address2');
+
+    openAddressBtn.addEventListener('click', function () {
+      new daum.Postcode({
+        oncomplete: function (data) {
+          let address = '';
+
+          if (data.userSelectedType === 'R') {
+            address = data.roadAddress;
+          } else {
+            address = data.jibunAddress;
+          }
+
+          postcodeInput.value = data.zonecode;
+          address1Input.value = address;
+          address2Input.focus();
+        }
+      }).open();
+    });
+
+    memo.addEventListener('input', () => count.textContent = `${memo.value.length} / 100`);
+
+    function readCart(){try{return JSON.parse(localStorage.getItem(CART_KEY))||[]}catch{return[]}}
+    function escapeHtml(value){
+      return String(value ?? '').replace(/[&<>"']/g, char => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
+    }
+    function baseCartId(id){
+      return String(id || '').replace(/-(signature-set|complete-set|deck-only|premium-package)$/,'');
+    }
+    function getGoodsProduct(item){
+      return (window.goodsProducts || []).find(product =>
+        item.id === product.id ||
+        String(item.id || '').startsWith(`${product.id}-`) ||
+        item.title === product.name ||
+        item.opt === product.eng
+      );
+    }
+    function getCheckoutImage(item){
+      if(item.image) return item.image;
+      const goods = getGoodsProduct(item);
+      if(goods) return goods.image;
+      return collectionImages[baseCartId(item.id)] || '';
+    }
+    function checkoutImage(src, fallback, alt, className=''){
+      const classAttr=className ? ` class="${escapeHtml(className)}"` : '';
+      const fallbackAttr=fallback ? ` data-fallback="${escapeHtml(fallback)}"` : '';
+      return `<img${classAttr} src="${escapeHtml(src)}" alt="${escapeHtml(alt)}"${fallbackAttr} onerror="if(this.dataset.fallback){this.src=this.dataset.fallback;this.removeAttribute('data-fallback')}else{this.style.display='none'}">`;
+    }
+    function isCustomBoard(item){
+      return String(item.id || '').startsWith('custom-') || Boolean(item.deckImage && item.wheelImage);
+    }
+    function itemThumb(item){
+      if(isCustomBoard(item)){
+        const deck=item.deckImage || getCheckoutImage(item) || 'img/skateboard_preview.webp';
+        const wheel=item.wheelImage || 'img/preview_wheel_1sun_basic.webp';
+        return `<div class="checkout-custom-preview" aria-label="${escapeHtml(item.title)}">${checkoutImage(deck,'img/skateboard_preview.webp','', 'checkout-deck')}${checkoutImage(wheel,'img/preview_wheel_1sun_basic.webp','', 'checkout-wheel')}</div>`;
+      }
+      const image=getCheckoutImage(item);
+      if(image) return checkoutImage(image,'',item.title);
+      return `<span style="font-size:32px;color:#777">${thumbLabel(item.type)}</span>`;
+    }
+    function renderCheckout(){
+      const target=document.querySelector('#checkoutItems');
+      if(!items.length){
+        target.innerHTML='<article class="item"><div class="thumb"><span style="font-size:28px;color:#999">PM</span></div><div><div class="item-name">장바구니가 비어 있습니다</div><div class="item-type">EMPTY CART</div><div class="item-desc">상품을 먼저 담아주세요.</div></div><div class="price">₩0</div></article>';
+      }else{
+        target.innerHTML=items.map(item=>`<article class="item"><div class="thumb">${itemThumb(item)}</div><div><div class="item-name">${escapeHtml(item.title)}</div><div class="item-type">${escapeHtml(item.cat)}</div><div class="item-desc">${escapeHtml(item.opt)}<br>수량: ${item.qty}</div></div><div class="price">${won(item.price*item.qty)}</div></article>`).join('');
+      }
+      const itemCount=items.reduce((sum,item)=>sum+item.qty,0);
+      const subtotal=items.reduce((sum,item)=>sum+item.price*item.qty,0);
+      const shipping=subtotal&&subtotal<100000?3000:0;
+      document.querySelector('#checkoutCount').textContent=itemCount;
+      document.querySelector('#checkoutSubtotal').textContent=won(subtotal);
+      document.querySelector('#checkoutShipping').textContent=shipping?won(shipping):'FREE';
+      document.querySelector('#checkoutTotal').textContent=won(subtotal+shipping);
+      document.querySelector('.checkout-btn').disabled=!items.length;
+    }
+    function thumbLabel(type){
+      if(type==='shirt') return 'TEE';
+      if(type==='keyring') return 'KEY';
+      if(type==='coaster') return 'W';
+      return 'PM';
+    }
+    renderCheckout();
+  </script>
+<script src="js/common.js?v=mobile-header-visible-1"></script>
+</body>
+</html>

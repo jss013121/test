@@ -1,0 +1,261 @@
+﻿<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+
+<title>PLAY MOVING</title>
+<link rel="stylesheet" href="css/common.css?v=cleanup-1">
+<link rel="stylesheet" href="css/style.css?v=mobile-collection-compact-1">
+<link rel="icon" type="image/png" href="img/favi1.png">
+  <link rel="apple-touch-icon" href="img/favi1.png?v=1">
+<script>
+  if ("scrollRestoration" in history) {
+    history.scrollRestoration = "manual";
+  }
+
+  if (window.location.hash === "#main") {
+    history.replaceState(null, "", `${window.location.pathname}${window.location.search}#video`);
+    window.addEventListener("DOMContentLoaded", () => {
+      window.scrollTo(0, 0);
+    });
+  }
+</script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+</head>
+
+<body>
+
+<header>
+  <div class="header-inner">
+    <a class="header-logo" href="#video" aria-label="Home">
+      <img src="img/site_logo.webp" alt="PLAY MOVING">
+    </a>
+    <nav class="gnb" aria-label="Main menu">
+      <a href="campaign.html">LOOKBOOK</a>
+      <a href="shop_collection.html">SHOP</a>
+      <a href="about.html">ABOUT</a>
+    </nav>
+    <a class="pm-cart-link" href="cart.html" aria-label="Go to cart">
+      <img src="img/shopping.webp" alt="">
+    </a>
+    <button class="mobile-menu-toggle" type="button" aria-label="Open menu" aria-expanded="false">
+      <img src="img/closemenu.webp" alt="">
+    </button>
+  </div>
+</header>
+
+<nav class="page-pagination" aria-label="Section pagination">
+  <a href="#main" class="is-active" data-page="01" aria-label="Go to main visual section"><span class="page-dot"></span><span class="page-preview" style="--preview-img:url('img/preview%20%281%29.webp')">MAIN - 움직임으로 다시 쓰는 전통</span></a>
+  <a href="#collection" data-page="02" aria-label="Go to collection section"><span class="page-dot"></span><span class="page-preview" style="--preview-img:url('img/preview%20%282%29.webp')">COLLECTION - 플레이 무빙 컬렉션 소개</span></a>
+  <a href="#lookbook" data-page="03" aria-label="Go to lookbook section"><span class="page-dot"></span><span class="page-preview" style="--preview-img:url('img/preview%20%283%29.webp')">LOOKBOOK - 스타일링과 착장 이미지</span></a>
+  <a href="#shop" data-page="04" aria-label="Go to shop section"><span class="page-dot"></span><span class="page-preview" style="--preview-img:url('img/preview%20%284%29.webp')">SHOP - 움직임을 위한 컬렉션 구매</span></a>
+  <a href="#custom" data-page="05" aria-label="Go to custom section"><span class="page-dot"></span><span class="page-preview" style="--preview-img:url('img/preview%20%285%29.webp')">CUSTOM - 커스텀 보드 서비스</span></a>
+</nav>
+
+<section class="intro">
+
+  <div class="word">
+    <span>P</span>
+    <span>L</span>
+    <span>A</span>
+    <span>Y</span>
+    <span class="gap"></span>
+    <span>M</span>
+    <span>O</span>
+    <span>V</span>
+    <span>I</span>
+    <span>N</span>
+    <span>G</span>
+  </div>
+
+  <div class="pm">
+    <svg viewBox="0 0 220 180">
+      <text x="110" y="72" font-size="76" font-weight="900" text-anchor="middle" fill="currentColor">PM</text>
+      <path class="board" d="M58 94 Q110 124 162 94" fill="none" stroke="currentColor" stroke-width="4"/>
+      <circle cx="82" cy="111" r="5" fill="none" stroke="currentColor" stroke-width="3"/>
+      <circle cx="138" cy="111" r="5" fill="none" stroke="currentColor" stroke-width="3"/>
+
+      <text class="small" x="110" y="145" font-size="12" letter-spacing="4" text-anchor="middle" fill="currentColor">PLAY MOVING</text>
+    </svg>
+  </div>
+
+</section>
+
+<main>
+  <section id="video" class="page-section section-video brand-story-section" data-header="light">
+    <div class="brand-stage">
+      <video class="brand-video" autoplay muted loop playsinline preload="auto" aria-hidden="true">
+        <source src="media/index_brand.mp4" type="video/mp4">
+      </video>
+      <div class="brand-slogan" aria-label="Brand slogan">
+        <p class="brand-kicker">PLAY MOVING</p>
+        <h1>
+          <span class="brand-line">전통은</span>
+          <span class="brand-line">멈춰 있지 않고</span>
+          <span class="brand-line">움직임으로</span>
+          <span class="brand-line">다시 태어난다</span>
+        </h1>
+      </div>
+    </div>
+  </section>
+
+  <section id="main" class="page-section section-main">
+    <div class="main-visual" aria-label="Main video area">
+      <video class="main-video" autoplay muted loop playsinline preload="auto" aria-hidden="true">
+        <source src="media/index_main.mp4" type="video/mp4">
+      </video>
+      <div class="main-copy">
+        <p class="main-logo-mark">PM</p>
+        <p class="main-brand-text">PLAY MOVING</p>
+        <p class="main-description">
+          전통은 멈춰 있는 그림이 아니다.<br>우리는 움직임으로 재해석한다
+        </p>
+        <div class="main-scroll-cue">
+          <span></span>
+          <p>SCROLL TO EXPLORE</p>
+          <i aria-hidden="true"></i>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="collection" class="page-section section-collection board-carousel-section">
+    <div class="board-carousel-copy">
+      <p class="board-carousel-label" id="boardHeroLabel">COLLECTION 01</p>
+      <h2 id="boardHeroTitle">민화 기생</h2>
+      <p id="boardHeroDesc">
+        고전 인물화의 부드러운 선과 여백을 보드 위에 옮겨, 기생 민화의 우아한 분위기를 현대적으로 담았습니다.
+      </p>
+      <a class="board-carousel-link" href="pm_split_spread_lookbook_full_code.html?book=2&from=index">VIEW LOOKBOOK <span aria-hidden="true">→</span></a>
+    </div>
+
+    <div class="board-carousel-stage" aria-label="PLAY MOVING board collection carousel">
+      <div class="board-carousel" id="boardCarousel">
+        <button class="board-carousel-item is-active" type="button" data-index="0" data-label="COLLECTION 01" data-title="민화 기생" data-desc="고전 인물화의 부드러운 선과 여백을 보드 위에 옮겨, 기생 민화의 우아한 분위기를 현대적으로 담았습니다." data-accent="#7e4232" data-link="pm_split_spread_lookbook_full_code.html?book=2&from=index" data-link-text="VIEW LOOKBOOK" style="--board-fit-x:.95;--board-fit-y:.95">
+          <img src="img/collection_giseang.webp" alt="민화 기생 보드">
+        </button>
+        <button class="board-carousel-item" type="button" data-index="1" data-label="COLLECTION 02" data-title="단청" data-desc="단청의 선명한 색과 반복 문양을 스케이트보드 실루엣에 맞춰 구성해, 전통 건축의 리듬을 그래픽 보드로 확장했습니다." data-accent="#d65a35" data-link="pm_split_spread_lookbook_full_code.html?book=1&from=index" data-link-text="VIEW LOOKBOOK" style="--board-fit-x:2.22;--board-fit-y:2.36">
+          <img src="img/board_bluebird_cutout02.webp" alt="단청 보드">
+        </button>
+        <button class="board-carousel-item" type="button" data-index="2" data-label="COLLECTION 03" data-title="민화 호랑이" data-desc="민화 속 호랑이의 익살스러운 표정과 강한 시선을 중심에 두고, 꽃과 여백을 더해 생동감 있는 보드 아트로 완성했습니다." data-accent="#7ccbd0" data-link="pm_split_spread_lookbook_full_code.html?book=0&from=index" data-link-text="VIEW LOOKBOOK" style="--board-fit-x:.95;--board-fit-y:.95">
+          <img src="img/sig_tiger_deck.webp" alt="민화 호랑이 보드">
+        </button>
+      </div>
+      <div class="board-carousel-arrows" aria-label="Board carousel controls">
+        <button class="board-arrow board-arrow-prev" type="button" data-step="-1" aria-label="이전 보드 보기"></button>
+        <button class="board-arrow board-arrow-next" type="button" data-step="1" aria-label="다음 보드 보기"></button>
+      </div>
+    </div>
+
+    <aside class="board-carousel-info" id="boardInfoPanel" style="--accent:#7e4232">
+      <div class="board-info-index" id="boardInfoIndex">01</div>
+      <div class="board-info-text">
+        <h3 id="boardInfoTitle">민화 기생</h3>
+        <p id="boardInfoDesc">고전 인물화의 부드러운 선과 여백을 보드 위에 옮겨, 기생 민화의 우아한 분위기를 현대적으로 담았습니다.</p>
+      </div>
+    </aside>
+  </section>
+
+  <section id="lookbook" class="page-section section-lookbook index-lookbook">
+    <div class="lookbook-hero">
+      <div class="lookbook-copy">
+        <p class="lookbook-eyebrow">TRADITION IN MOTION</p>
+        <h2>LOOKBOOK</h2>
+        <p class="lookbook-desc">
+          전통의 멋과 스트릿의 감성이 만나는 순간.<br>
+          PM의 움직임을 다양한 스타일로 제안합니다.
+        </p>
+        <a href="#lookbookCards" class="lookbook-scroll">
+          <span aria-hidden="true">↓</span>
+          SCROLL TO EXPLORE
+        </a>
+      </div>
+
+      <div class="lookbook-media">
+        <video autoplay muted loop playsinline preload="metadata" aria-hidden="true">
+          <source src="media/lookbook_main.mp4" type="video/mp4">
+        </video>
+      </div>
+
+      <aside class="lookbook-subnav" aria-label="Lookbook sub pages">
+        <a href="campaign.html">01 CAMPAIGN</a>
+        <a href="street.html">02 STREET</a>
+        <a href="detail.html">03 DETAIL</a>
+      </aside>
+    </div>
+
+    <div class="lookbook-card-grid" id="lookbookCards" aria-label="Lookbook category cards">
+      <article class="index-look-card campaign-card">
+        <a href="campaign.html" aria-label="Campaign lookbook page">
+          <span class="look-card-num">01</span>
+          <h3>CAMPAIGN</h3>
+          <p>캠페인 컷</p>
+          <strong>VIEW MORE <span aria-hidden="true">→</span></strong>
+        </a>
+      </article>
+
+      <article class="index-look-card street-card">
+        <a href="street.html" aria-label="Street lookbook page">
+          <span class="look-card-num">02</span>
+          <h3>STREET</h3>
+          <p>스트릿 스냅</p>
+          <strong>VIEW MORE <span aria-hidden="true">→</span></strong>
+        </a>
+      </article>
+
+      <article class="index-look-card detail-card">
+        <a href="detail.html" aria-label="Detail lookbook page">
+          <span class="look-card-num">03</span>
+          <h3>DETAIL</h3>
+          <p>디테일 컷</p>
+          <strong>VIEW MORE <span aria-hidden="true">→</span></strong>
+        </a>
+      </article>
+    </div>
+  </section>
+
+  <section id="shop" class="page-section promo-section section-shop">
+    <img class="promo-bg" src="img/bn_shop.webp" alt="">
+    <a class="promo-fill-link" href="shop_collection.html?tab=collection" aria-label="Go to shop"></a>
+    <div class="promo-copy promo-copy-shop">
+      <p class="promo-kicker">PLAY MOVING SHOP</p>
+      <h2><span>SHOP</span><span>THE</span><span>MOVEMENT</span></h2>
+      <p class="promo-sub">Tradition rebuilt for movement.</p>
+      <p class="promo-desc">전통을 재해석하여, 움직임으로 완성하다.</p>
+      <a class="promo-btn" href="shop_collection.html?tab=collection">ENTER SHOP <span aria-hidden="true">→</span></a>
+    </div>
+  </section>
+
+  <section id="custom" class="page-section promo-section section-custom">
+    <img class="promo-bg" src="img/bn_custom.webp" alt="">
+    <a class="promo-fill-link" href="shop_custom.html" aria-label="Go to custom shop"></a>
+    <div class="promo-copy promo-copy-custom">
+      <p class="promo-kicker">전통의 아름다움을, 나만의 스타일로</p>
+      <h2><span>MAKE IT</span><span>YOURS</span></h2>
+      <p class="promo-desc">데크 디자인과 휠 그래픽을 자유롭게 선택하고<br>세상에 하나뿐인 나만의 보드를 완성하세요.</p>
+      <a class="promo-btn promo-btn-dark" href="shop_custom.html">나만의 보드 만들기 <span aria-hidden="true">→</span></a>
+    </div>
+  </section>
+</main>
+
+<footer class="pm-site-footer">
+  <div class="pm-footer-inner">
+    <div class="pm-footer-produced">
+      <img src="img/team_logo.webp" alt="FIVE:PM">
+      <div class="pm-footer-credit">
+        <p>Designed &amp; Produced by</p>
+        <small>포트폴리오용으로 제작된 사이트입니다.</small>
+      </div>
+    </div>
+
+    <div class="pm-footer-copy">
+      <p>&copy; 2026 PLAY MOVING All rights reserved.</p>
+    </div>
+  </div>
+</footer>
+
+<script src="js/script.js?v=mobile-header-visible-1"></script>
+
+</body>
+</html>

@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PLAY MOVING | GOODS DETAIL</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Pretendard:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/common.css?v=cleanup-1">
+<link rel="stylesheet" href="css/shop-goods-detail.css?v=detail-image-contain-1">
+<link rel="stylesheet" href="css/shop-mood.css?v=goods-detail-review-1">
+<link rel="icon" type="image/png" href="img/favi1.png">
+  <link rel="apple-touch-icon" href="img/favi1.png?v=1">
+</head>
+<body class="shop-mood-page shop-essentials-page goods-detail-page">
+<header class="pm-site-header">
+  <div class="header-inner">
+  <a class="pm-site-logo" href="index.html#video" aria-label="PLAY MOVING home">
+  </a>
+  <nav class="pm-site-nav" aria-label="Main menu">
+    <a href="campaign.html">LOOKBOOK</a>
+    <a href="shop_collection.html">SHOP</a>
+    <a href="about.html">ABOUT</a>
+  </nav>
+  <a class="pm-cart-link" href="cart.html" aria-label="Go to cart"><img src="img/shopping.webp" alt=""></a>
+  <button class="mobile-menu-toggle" type="button" aria-label="Open menu" aria-expanded="false"><img src="img/closemenu.webp" alt=""></button>
+  </div>
+</header>
+<nav class="shop-tabs" aria-label="Shop category">
+  <div class="shop-tabs-inner">
+    <a class="shop-tab" href="shop_collection.html">COLLECTION</a>
+    <a class="shop-tab" href="shop_custom.html">CUSTOM</a>
+    <a class="shop-tab is-active" href="shop_goods.html">ESSENTIALS</a>
+  </div>
+</nav>
+
+<main class="detail-page">
+  <div class="detail-topline">PLAY MOVING GOODS DETAIL / WHITE NEUTRAL MOOD</div>
+  <section class="detail-hero">
+    <div class="detail-gallery">
+      <div class="detail-main-image"><img id="detailMainImage" src="img/basic_tiger.webp" alt=""></div>
+      <div class="detail-thumbs" id="detailThumbs"></div>
+    </div>
+    <article class="detail-info">
+      <div class="detail-kicker" id="detailCategory">ESSENTIALS</div>
+      <h1 class="detail-title" id="detailTitle">MINHWA GOODS</h1>
+      <div class="detail-eng" id="detailEng">PLAY MOVING GOODS</div>
+      <p class="detail-sub" id="detailSub">PLAY MOVING 상품 상세를 확인하세요.</p>
+      <div class="detail-price"><del id="detailOriginal">₩0</del><strong id="detailPrice">₩0</strong></div>
+      <div class="detail-rating"><span class="stars">★★★★★</span><span>4.8 / 1.2K REVIEWS / 1,000 SOLD</span></div>
+      <div class="detail-colors"><span>AVAILABLE MOOD</span><i class="color-dot"></i><i class="color-dot"></i><i class="color-dot"></i><i class="color-dot"></i></div>
+      <div class="detail-accordion">
+        <details open><summary>Descriptions</summary><p id="detailDesc">상품 설명을 확인하세요.</p></details>
+        <details><summary>상품 사양 Specification</summary><div id="detailSpec" class="detail-meta-list">상품 옵션을 확인하세요.</div></details>
+        <details><summary>아트워크 Artwork</summary><div id="detailArtwork" class="detail-meta-list">작품 정보를 확인하세요.</div></details>
+      </div>
+      <div class="detail-actions">
+        <button class="detail-cart" type="button" id="detailCart">ADD TO CART</button>
+        <button class="detail-checkout" type="button" id="detailCheckout">CHECKOUT NOW</button>
+      </div>
+    </article>
+  </section>
+
+  <section class="detail-section">
+    <h2 class="detail-section-title">RATING & REVIEWS</h2>
+    <div class="review-grid">
+      <div class="review-score">
+        <strong>4.8</strong> <span>/ 5</span>
+        <p>(50 New Reviews)</p>
+      </div>
+      <div class="review-cards">
+        <article class="review-card"><b>Diana Amelia</b><span class="stars">★★★★★</span><p>이미지가 화면보다 더 선명해서 데일리로 쓰기 좋습니다.</p></article><article class="review-card"><b>Raya Kitty</b><span class="stars">★★★★★</span><p>상품 사진이 크게 보여 선택하기 편했고 그래픽 디테일도 마음에 들어요.</p></article><article class="review-card"><b>Sophiah</b><span class="stars">★★★★★</span><p>전통 그래픽인데 과하지 않아서 평소에도 자연스럽게 사용할 수 있습니다.</p></article><article class="review-card"><b>Jin Park</b><span class="stars">★★★★★</span><p>전체적인 무드가 깔끔해서 선물용으로도 좋았습니다.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="detail-section">
+    <h2 class="detail-section-title">RECOMMENDED FOR YOU</h2>
+    <div class="recommend-grid" id="recommendGrid"></div>
+  </section>
+
+  <section class="detail-section detail-banner"><div><small>PLAY MOVING DAILY GOODS</small><h2>MINHWA IN<br>YOUR ROUTINE</h2><p>전통 그래픽을 일상 속에서 자연스럽게 사용할 수 있도록 정리한 굿즈 라인입니다.</p></div><img src="img/shop_essential_main.webp" alt=""></section>
+</main>
+
+<footer class="pm-site-footer">
+  <div class="pm-footer-inner">
+    <div class="pm-footer-produced">
+      <img src="img/team_logo.webp" alt="FIVE:PM">
+      <div class="pm-footer-credit">
+        <p>Designed &amp; Produced by</p>
+        <small>포트폴리오용으로 제작된 사이트입니다.</small>
+      </div>
+    </div>
+    <div class="pm-footer-copy">
+      <p>&copy; 2026 PLAY MOVING All rights reserved.</p>
+    </div>
+  </div>
+</footer>
+
+<script src="js/goods-data.js"></script>
+<script src="js/utils.js"></script>
+<script src="js/shop-goods-detail.js"></script>
+<script src="js/common.js?v=mobile-header-visible-1"></script>
+</body>
+</html>
